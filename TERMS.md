@@ -2,29 +2,32 @@
 
 **Türkçe** | [English](TERMS.en.md)
 
-Yayıncı: plyGround · Son güncelleme: 4 Kasım 2026
+Yayıncı: plyGround · Son güncelleme: 14 Aralık 2026
 
-Bu koşullar DroidServer uygulamasının (Google Play ve GitHub sürümleri) ve plyground.org/droidserver sitesinin
+Bu koşullar DroidServer uygulamasının (Google Play sürümü) ve plyground.org/droidserver sitesinin
 kullanımına uygulanır. Uygulamayı kurarak veya kullanarak bu koşulları kabul etmiş olursunuz.
 
 ## Uygulama ve lisans
 
-DroidServer, Android telefonu bir sunucuya çeviren bir uygulamadır. Kaynak kodu GNU Genel Kamu Lisansı sürüm 3 veya
-sonrası (GPL-3.0-or-later) ile yayınlanır; bu koşullar GPL'nin size tanıdığı hakları kısıtlamaz. "DroidServer" adı ve
+DroidServer, Android telefonu bir sunucuya çeviren bir uygulamadır. Uygulama ve kaynak kodu plyGround'a aittir; tüm
+hakları saklıdır. Size, uygulamayı bu koşullar çerçevesinde kendi cihazlarınızda kullanmanız için kişisel, münhasır
+olmayan ve devredilemez bir kullanım hakkı verilir. Uygulamayı ya da bir parçasını kopyalayıp dağıtamaz, satamaz veya
+kiralayamazsınız; yürürlükteki yasanın açıkça izin verdiği durumlar dışında tersine mühendislik yapamazsınız.
+Uygulamanın içerdiği açık kaynak bileşenler kendi lisanslarına tabidir. 1.0.2 ve önceki sürümler GNU Genel Kamu
+Lisansı sürüm 3 veya sonrası (GPL-3.0-or-later) ile yayımlanmıştı; o sürümlerin lisansı değişmez. "DroidServer" adı ve
 simgesi plyGround'a aittir.
 
 ## Deneme ve satın alma (Play sürümü)
 
 - Google Play sürümü, uygulamanın ilk açılışından itibaren 7 gün ücretsiz denenebilir. Deneme Google hesabınıza bağlıdır;
   uygulamayı kaldırıp yeniden kurmak denemeyi yenilemez.
-- Deneme bittikten sonra uygulamanın kullanılmaya devam edilmesi için tek seferlik bir satın alma gerekir. Abonelik
+- Deneme bittikten sonra sunucuda değişiklik yapmaya devam etmek için tek seferlik bir satın alma gerekir. Abonelik
   yoktur; fiyat satın almadan önce Google Play'de gösterilir.
-- Deneme bittiğinde ve satın alma yapılmadığında sunucu, siteler ve otomasyonlar çalışmaya devam eder; uygulamanın
-  arayüzü satın alma yapılana kadar kilitlenir. Verileriniz silinmez.
+- Deneme bittiğinde ve satın alma yapılmadığında sunucu, siteler ve otomasyonlar çalışmaya devam eder; uygulama ve web
+  paneli salt okunur olur ve cihaz açılınca sunucu kendiliğinden başlamaz. Verileriniz silinmez.
 - Ödeme Google Play tarafından işlenir ve Google Play'in koşulları geçerlidir. Satın alma, onu yaptığınız Google
   hesabına bağlıdır; aynı hesapla kurduğunuz telefonlarda "Satın alımı geri yükle" ile kullanılabilir.
 - İadeler Google Play'in iade politikasına göre yapılır. İade edilen satın alımda tam sürüm kapanır.
-- GitHub sürümünde satın alma ve deneme yoktur.
 
 ## Sizin sorumluluklarınız
 

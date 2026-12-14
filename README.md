@@ -2425,35 +2425,14 @@ sürümünde satın alma ve deneme yoktur. Play Console'daki ürün: [docs/play-
 çıkar: **İndir** (Play onayıyla arka planda iner, sunucu çalışmaya devam eder), inince **Yeniden başlat ve kur**
 (çalışıyorsa sunucu kurulumdan sonra yeniden başlar). Uygulama bir haftadır kuruluysa ve sunucu çalışıyorsa Play'in
 değerlendirme penceresi bir kez istenir (Play göstermeyebilir); Ayarlar → Google Play → **Play'de değerlendir** Play
-sayfasını açar. Aşağısı GitHub sürümü içindir.
+sayfasını açar.
 
-Durum ekranındaki **Uygulama güncellemesi** kartı yeni sürümü GitHub Releases'ta (`kasimtmc/droidserver`) arar: ayar
-açıksa günde bir (sunucu çalışırken arka planda, yeni sürüm bir kez bildirilir; uygulama açılınca da), ayrıca "Şimdi
-denetle" ile. Ön sürümler (beta) yalnızca seçilirse önerilir; otomatik denetim kapatılabilir.
+## Gizlilik
 
-"İndir ve kur": APK indirilir, sürümdeki `.sha256` dosyasıyla özeti doğrulanır (özet dosyası olmayan sürüm kurulmaz),
-paket adı, sürüm kodu ve **imza sertifikası** kurulu uygulamayla karşılaştırılır, sonra Android'in `PackageInstaller`'ı
-ile kurulur; Android her kurulumu ayrıca onaylatır ("bilinmeyen uygulamaları yükleme" izni yalnızca bu uygulama için
-bir kez istenir). Kurulumda uygulama kapanır; sunucu çalışıyorsa yeni sürüm açılınca kendiliğinden yeniden başlar
-(`MY_PACKAGE_REPLACED`), veriler ve ayarlar korunur.
-
-Android Studio'dan kurulan **debug** sürümü farklı anahtarla imzalıdır; yayın sürümleri onun üzerine kurulamaz (kart
-bunu söyler). Yayın sürümüne geçmek için Yedekler'den yedek alıp dışa aktarın, uygulamayı kaldırın, sürüm sayfasındaki
-APK'yı kurun ve yedeği geri yükleyin.
-
-## Gizlilik ve tekrarlanabilir derleme
-
-Play mağaza kaydı `fastlane/metadata/android/` altındadır (başlık, açıklamalar, simge, öne çıkan görsel, ekran
-görüntüleri; görsel kaynakları `fastlane/graphics/`). F-Droid yayını bırakıldı (`docs/fdroid/` kayıt için duruyor). Yayın derlemesi tekrarlanabilir olacak şekilde ayarlıdır
-(APK'ya derleme ortamının Git bilgisi ve Google'ın şifreli bağımlılık bloğu yazılmaz): aynı kaynaktan iki temiz derleme
-bayt bayt aynı APK'yı verir. Gizlilik politikası ve izin gerekçeleri: [plyground.org/droidserver/tr/gizlilik.html](https://plyground.org/droidserver/tr/gizlilik.html);
+Gizlilik politikası ve izin gerekçeleri: [plyground.org/droidserver/tr/gizlilik.html](https://plyground.org/droidserver/tr/gizlilik.html);
 kullanım koşulları: [plyground.org/droidserver/tr/kosullar.html](https://plyground.org/droidserver/tr/kosullar.html). Web sitesi, bu metinler ve
-bileşen paketleri belge deposundadır: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). Lisans: GPL-3.0-or-later ([LICENSE](LICENSE)).
-
-**Play sürümü:** aynı iş akışı `play` AAB'sini de üretir (Artifacts) ve `PLAY_SERVICE_ACCOUNT_JSON` secret'ı varsa Play'e
-yükler: kararlı sürüm kapalı test (alpha), ön sürüm dahili test kanalına; üretime geçiş Play Console'dan elle. İlk paket,
-Play Uygulama İmzalama, mağaza kaydı, beyanlar ve servis hesabı: [docs/play-yayin.md](docs/play-yayin.md) ve
-[docs/play-console.md](docs/play-console.md). GitHub sürümünün neden 28'de kaldığı: Neden targetSdk 28?
+bileşen paketleri belge deposundadır: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). Lisans: © plyGround, tüm hakları saklıdır;
+kullanım hakkı [kullanım koşullarında](https://plyground.org/droidserver/tr/kosullar.html). 1.0.2 ve önceki sürümler GPL-3.0-or-later ile yayımlanmıştı.
 
 ## Bileşenler (yan servisler)
 
@@ -2501,7 +2480,7 @@ uygulamayla birlikte güncellenir.
   Java) paket klasörünü görür; Postgres'in paylaşılan belleği Android'in izin verdiği aygıtla açılır.
 - **Kendi uygulamalarınızda** derlenmiş kod (npm/pip yerel eklentileri `.node`/`.so`, derlenmiş programlar) Play
   sürümünde çalışmaz; böyle bir uygulama nedeni Loglar'da yazılarak başlatılmaz. Yalnızca JavaScript, Python ve Java
-  kodu kullanın ya da GitHub sürümünü kurun.
+  kodu kullanın ya da uygulamayı DroidServer Runner'la container olarak çalıştırın.
 
 ### Bileşen kataloğu
 
@@ -2588,15 +2567,6 @@ Kendi PostgreSQL sunucunuzu kullanmak için Veritabanı adımında bağlantı ad
 `postgres` bileşenini JSON'da `"enabled": false` yapın. Sertifikayı doğrulamayan SSL (`sslfactory=...NonValidatingFactory`)
 adreste reddedilir; uzak sunucu için `sslmode=verify-full` kullanın. (pgjdbc jar'ındaki bu sınıf için lint uyarısı
 `app/lint.xml`'de yalnızca o jar için bastırılır.)
-
-## Neden targetSdk 28?
-
-Android 10+ ile hedeflenen uygulamalar, yazılabilir klasörlerden (`filesDir`) binary çalıştıramaz (W^X).
-`targetSdk 28` bu kısıtı kaldırır; Termux da aynı yöntemi kullanır. Bedeli: Play Store'a yüklenemez ve
-Android 14+ kurulumda "eski sürüm için tasarlandı" uyarısı gösterir. Uygulama Android 8.0'dan (`minSdk 26`)
-güncel sürümlere kadar kurulabilir. Bu yüzden GitHub sürümü (`full` türü) 28'de kalır; Play sürümü (`play` türü)
-Play'in istediği güncel hedefi kullanır ve bileşenleri indirmez: programlar isteğe bağlı Play modülleriyle
-uygulamanın yerel kitaplık klasörüne (`lib<ad>.so`) kurulur ve oradan çalışır (`PLAN.md` Faz 19).
 
 ## Bilinen Android kısıtları ve çözümleri
 

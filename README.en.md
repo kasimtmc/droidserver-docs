@@ -2470,37 +2470,14 @@ Play is unreachable. The GitHub version has no purchase or trial.
 appears on the Status screen: **Download** (downloads in the background after Play's confirmation, the server keeps
 running), then **Restart and install** (a running server is restarted after the install). Once the app has been installed
 for a week and the server is running, Play's review dialog is requested once (Play may not show it); Settings → Google
-Play → **Rate on Play** opens the Play page. The rest of this section is about the GitHub version.
+Play → **Rate on Play** opens the Play page.
 
-The **App update** card on the Status screen looks for a new version on GitHub Releases (`kasimtmc/droidserver`): once a
-day if the setting is on (in the background while the server runs, a new version is notified once; also when the app
-opens), and on demand with "Check now". Pre-releases (beta) are offered only if selected; automatic checking can be turned off.
+## Privacy
 
-"Download and install": the APK is downloaded, its digest is verified against the release's `.sha256` file (a release
-without a digest file is not installed), the package name, version code and **signing certificate** are compared with the
-installed app, and then it is installed with Android's `PackageInstaller`; Android asks for confirmation on every install
-(the "install unknown apps" permission is requested only once, for this app only). The app closes during installation; if
-the server was running, it restarts automatically when the new version opens (`MY_PACKAGE_REPLACED`), and data and
-settings are kept.
-
-The **debug** build installed from Android Studio is signed with a different key; release builds cannot be installed over
-it (the card says so). To switch to a release build, back up and export from Backups, uninstall the app, install the APK
-from the release page and restore the backup.
-
-## Privacy and reproducible builds
-
-The Play store listing is in `fastlane/metadata/android/` (title, descriptions, icon, feature graphic, screenshots; graphic
-sources in `fastlane/graphics/`). The F-Droid release was dropped (`docs/fdroid/` is kept for the record). The release build is set up to be reproducible (the build machine's Git
-info and Google's encrypted dependency block are not written into the APK): two clean builds from the same source give a
-byte-identical APK. Privacy policy and permission rationale: [plyground.org/droidserver/en/privacy.html](https://plyground.org/droidserver/en/privacy.html);
+Privacy policy and permission rationale: [plyground.org/droidserver/en/privacy.html](https://plyground.org/droidserver/en/privacy.html);
 terms of use: [plyground.org/droidserver/en/terms.html](https://plyground.org/droidserver/en/terms.html). The website, these texts and the
-component packages live in the documentation repository: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). License: GPL-3.0-or-later ([LICENSE](LICENSE)).
-
-**Play version:** the same workflow also builds the `play` AAB (Artifacts) and, if the `PLAY_SERVICE_ACCOUNT_JSON` secret is
-set, uploads it to Play: stable releases to closed testing (alpha), pre-releases to internal testing; promotion to
-production is done by hand in Play Console. First upload, Play App Signing, store listing, declarations and the service
-account: [docs/play-yayin.md](docs/play-yayin.md) and [docs/play-console.md](docs/play-console.md) (in Turkish, with the
-English texts for Console). Why the GitHub build stays at 28: see Why targetSdk 28?
+component packages live in the documentation repository: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). License: © plyGround, all rights reserved;
+the right to use is in the [terms of use](https://plyground.org/droidserver/en/terms.html). Versions 1.0.2 and earlier were released under GPL-3.0-or-later.
 
 ## Components (side services)
 
@@ -2548,7 +2525,7 @@ the modules are updated together with the app.
   (Postgres, Java) see the package folder, and Postgres's shared memory is opened through the device Android allows.
 - In **your own apps**, compiled code (npm/pip native add-ons `.node`/`.so`, compiled programs) doesn't run in the Play
   version; such an app isn't started and the reason is written to Logs. Use only JavaScript, Python and Java code, or
-  install the GitHub version.
+  run the app as a container with DroidServer Runner.
 
 ### Component catalog
 
@@ -2638,15 +2615,6 @@ To use your own PostgreSQL server, change the connection URL and user in the Dat
 `"enabled": false` for the `postgres` component in the JSON. SSL that does not verify the certificate
 (`sslfactory=...NonValidatingFactory`) is rejected in the URL; use `sslmode=verify-full` for a remote server. (The lint
 warning for this class in the pgjdbc jar is suppressed in `app/lint.xml` for that jar only.)
-
-## Why targetSdk 28?
-
-Apps targeting Android 10+ cannot execute binaries from writable folders (`filesDir`) (W^X).
-`targetSdk 28` lifts this restriction; Termux uses the same approach. The cost: it cannot be published on the Play Store,
-and Android 14+ shows a "built for an older version" warning on install. The app can be installed on Android 8.0
-(`minSdk 26`) up to current versions. So the GitHub build (`full` flavor) stays at 28; the Play build (`play` flavor)
-uses the current target Play requires and does not download components: the programs are installed by on-demand Play
-modules into the app's native library folder (`lib<name>.so`) and run from there (`PLAN.md` phase 19).
 
 ## Known Android limitations and workarounds
 

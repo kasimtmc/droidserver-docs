@@ -2,29 +2,31 @@
 
 [Türkçe](TERMS.md) | **English**
 
-Publisher: plyGround · Last updated: 4 November 2026
+Publisher: plyGround · Last updated: 14 December 2026
 
-These terms apply to the use of the DroidServer app (the Google Play and GitHub versions) and of the
+These terms apply to the use of the DroidServer app (the Google Play version) and of the
 plyground.org/droidserver site. By installing or using the app you accept these terms.
 
 ## The app and its license
 
-DroidServer is an app that turns an Android phone into a server. Its source code is published under the GNU General
-Public License version 3 or later (GPL-3.0-or-later); these terms don't restrict the rights the GPL gives you. The
-"DroidServer" name and icon belong to plyGround.
+DroidServer is an app that turns an Android phone into a server. The app and its source code belong to plyGround; all
+rights reserved. You are granted a personal, non-exclusive, non-transferable right to use the app on your own devices
+under these terms. You may not copy, distribute, sell or rent the app or any part of it, and you may not reverse
+engineer it except where applicable law expressly allows. Open-source components included in the app are subject to
+their own licenses. Versions 1.0.2 and earlier were released under the GNU General Public License version 3 or later
+(GPL-3.0-or-later); the license of those versions doesn't change. The "DroidServer" name and icon belong to plyGround.
 
 ## Trial and purchase (Play version)
 
 - The Google Play version can be tried for free for 7 days from the app's first launch. The trial is tied to your Google
   account; uninstalling and reinstalling the app doesn't renew it.
-- After the trial, a one-time purchase is required to keep using the app. There is no subscription; the price is shown
-  on Google Play before you buy.
-- When the trial has ended and no purchase has been made, the server, sites and automations keep running; the app's
-  interface is locked until a purchase is made. Your data isn't deleted.
+- After the trial, a one-time purchase is required to keep making changes to the server. There is no subscription; the
+  price is shown on Google Play before you buy.
+- When the trial has ended and no purchase has been made, the server, sites and automations keep running; the app and
+  the web panel become read-only, and the server doesn't start by itself when the device boots. Your data isn't deleted.
 - Payment is processed by Google Play and Google Play's terms apply. The purchase is tied to the Google account you made
   it with and can be used on phones set up with the same account through "Restore purchase".
 - Refunds follow Google Play's refund policy. A refunded purchase turns the full version off.
-- The GitHub version has no purchase or trial.
 
 ## Your responsibilities
 
