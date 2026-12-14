@@ -153,6 +153,10 @@ manage the server remotely with the bot's `/status`, `/backup`, `/logs`, `/start
 - **Minecraft:** first install Java from Components, then Apps → **Set up a Minecraft server**. Java players connect
   directly, Bedrock players through Geyser; the world is included in backups.
 
+![Music screen](../img/en/music.jpg)
+
+![Setting up a Minecraft server](../img/en/minecraft.jpg)
+
 ## 14. DroidServer Player and Runner
 
 Two free companion apps are installed from GitHub:
@@ -162,6 +166,8 @@ Two free companion apps are installed from GitHub:
 - **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** does two things Google Play's rules don't allow the Play app to do: sending SMS from
   the SIM automatically and running Docker images as containers. When Runner is installed, the SMS and container options
   appear in DroidServer; otherwise there is only an info card at the bottom of the Status screen.
+
+![Add app: running as a container in Runner](../img/en/container.jpg)
 
 ## Help and support
 

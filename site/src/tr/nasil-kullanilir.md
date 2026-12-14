@@ -151,6 +151,10 @@ telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yön
 - **Minecraft:** önce Bileşenler'den Java'yı kurun, sonra Uygulamalar → **Minecraft sunucusu kur**. Java oyuncuları
   doğrudan, Bedrock oyuncuları Geyser ile bağlanır; dünya yedeklere girer.
 
+![Müzik ekranı](../img/tr/muzik.jpg)
+
+![Minecraft sunucusu kurulumu](../img/tr/minecraft.jpg)
+
 ## 14. DroidServer Player ve Runner
 
 İki ücretsiz eşlik uygulaması GitHub'dan kurulur:
@@ -160,6 +164,8 @@ telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yön
 - **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** Google Play kurallarının Play uygulamasına izin vermediği iki işi yapar: SIM'den
   kendiliğinden SMS gönderme ve Docker imajlarını container olarak çalıştırma. Runner kuruluysa DroidServer'da SMS ve
   container seçenekleri görünür; kurulu değilse Durum ekranının altında yalnızca bilgi kartı vardır.
+
+![Uygulama ekle: Runner'da container olarak çalıştırma](../img/tr/container.jpg)
 
 ## Yardım ve destek
 
