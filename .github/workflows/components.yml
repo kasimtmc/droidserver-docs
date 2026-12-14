@@ -1,0 +1,120 @@
+# Bileşen paketlerini (PostgreSQL, cloudflared, NetherNet ve katalog: Redis, Node.js, Python, OpenJDK) üretip bu deponun "components" sürümüne (GitHub Releases) yükler.
+# Uygulamadaki bileşen deposu adresi:
+#   https://github.com/<sahip>/<depo>/releases/download/components/components.json
+# Not: uygulama indirirken kimlik doğrulamaz; depo (veya sürümler) herkese açık olmalı.
+name: Bileşen paketleri
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - tools/package-postgres.sh
+      - tools/package-cloudflared.sh
+      - tools/package-termux.sh
+      - tools/package-nethernet.sh
+      - tools/patch-termux-paths.py
+      - tools/make-manifest.sh
+      - docs/components.example.json
+      - .github/workflows/components.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: components-release
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: components
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Araçlar
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends patchelf binutils xz-utils zip jq python3 ninja-build
+
+      # NetherNet: libdatachannel-java'nın Java derlemesi JNI başlıklarını üretir (JDK 17 araç zinciri), yerel kod NDK ile.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" > /dev/null
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+
+      - name: PostgreSQL (arm64-v8a, armeabi-v7a, x86_64)
+        run: |
+          for arch in aarch64 arm x86_64; do
+            ARCH="$arch" tools/package-postgres.sh dist
+          done
+          ls -l dist
+
+      - name: cloudflared (arm64-v8a, armeabi-v7a, x86_64)
+        run: |
+          for arch in aarch64 arm x86_64; do
+            ARCH="$arch" tools/package-cloudflared.sh dist
+          done
+          ls -l dist
+
+      - name: Katalog (Redis, Node.js, Python, OpenJDK)
+        run: |
+          for profile in redis nodejs python openjdk; do
+            for arch in aarch64 arm x86_64; do
+              # Çıkış 3: paket bu mimaride yok (atlanır); diğer hatalar iş akışını durdurur.
+              ARCH="$arch" tools/package-termux.sh "$profile" dist || { rc=$?; [ "$rc" = 3 ] || exit "$rc"; }
+            done
+          done
+          ls -l dist
+
+      - name: NetherNet (Minecraft Bedrock için libdatachannel-java; arm64-v8a, armeabi-v7a, x86_64)
+        run: |
+          export WORK="$RUNNER_TEMP/nethernet"
+          for arch in aarch64 arm x86_64; do
+            ARCH="$arch" tools/package-nethernet.sh dist
+          done
+          ls -l dist
+
+      # Geyser yeni bir libdatachannel-java'ya geçince yerel kod uyuşmayabilir: JNI fonksiyonları karşılaştırılır, fark varsa
+      # uyarı verilir (tools/package-nethernet.sh'teki LDJ_COMMIT güncellenmeli). Paketler yine yüklenir.
+      - name: NetherNet uyumu (güncel Geyser)
+        run: |
+          jni() { readelf -Ws --dyn-syms "$1" | awk '$8 ~ /^Java_|^JNI_/ {sub(/@.*/, "", $8); print $8}' | sort -u; }
+          curl -fsSL -o "$RUNNER_TEMP/geyser.jar" https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+          unzip -q -o "$RUNNER_TEMP/geyser.jar" 'linux-glibc-aarch64/native/libdatachannel-java.so' -d "$RUNNER_TEMP/geyser"
+          unzip -q -o dist/nethernet-*-arm64-v8a.zip lib/libdatachannel-java.so -d "$RUNNER_TEMP/ours"
+          if ! diff <(jni "$RUNNER_TEMP/geyser/linux-glibc-aarch64/native/libdatachannel-java.so") <(jni "$RUNNER_TEMP/ours/lib/libdatachannel-java.so"); then
+            echo "::warning::Güncel Geyser'in libdatachannel-java'sı NetherNet paketinden farklı; tools/package-nethernet.sh güncellenmeli"
+          fi
+
+      - name: Manifest
+        run: tools/make-manifest.sh dist "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+
+      - name: Sürüme yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Bileşen paketleri" --latest=false \
+              --notes "DroidServer bileşen deposu. Uygulamada adres: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/components.json"
+          fi
+          gh release upload "$TAG" dist/*.zip dist/*.sha256 dist/components.json --clobber
+
+      # Sürümü değişen paketin eski zip'leri birikmesin: bu çalıştırmada üretilmeyen paket dosyaları silinir
+      # (components.json yalnızca güncelleri gösterir; kurulu bileşenler yeniden indirilmeden çalışır).
+      - name: Eski paketleri sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" --json assets -q '.assets[].name' | while read -r name; do
+            case "$name" in *.zip|*.zip.sha256) ;; *) continue ;; esac
+            if [ ! -f "dist/$name" ]; then
+              echo "Siliniyor: $name"
+              gh release delete-asset "$TAG" "$name" -y
+            fi
+          done

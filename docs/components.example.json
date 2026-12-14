@@ -1,0 +1,277 @@
+{
+  "packages": [
+    {
+      "id": "cloudflared",
+      "version": "2026.10.0",
+      "description": "Cloudflare tüneli: sunucuyu router'da port açmadan internete HTTPS ile yayınlar. Sihirbaz → Erişim'den yönetilir.",
+      "descriptions": {
+        "en": "Cloudflare Tunnel: publishes the server to the internet over HTTPS without opening a port on the router. Managed from Wizard → Access."
+      },
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/cloudflared-2026.10.0-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "bin/cloudflared"
+      ],
+      "command": [
+        "${PKG}/bin/cloudflared",
+        "tunnel",
+        "--no-autoupdate",
+        "run"
+      ],
+      "env": {
+        "HOME": "${DATA}",
+        "GODEBUG": "netdns=cgo"
+      }
+    },
+    {
+      "id": "postgres",
+      "version": "18.6",
+      "description": "PostgreSQL veritabanı: eşzamanlı yazma ve büyük veri için. Yalnızca telefonun içinden erişilir (127.0.0.1); Sihirbaz → Veritabanı'ndan yönetilir.",
+      "descriptions": {
+        "en": "PostgreSQL database: for concurrent writes and large data. Reachable only from the phone itself (127.0.0.1); managed from Wizard → Database."
+      },
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/postgres-18.6-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "bin/postgres",
+        "bin/initdb",
+        "bin/pg_ctl",
+        "bin/psql",
+        "bin/pg_dump",
+        "bin/pg_restore",
+        "bin/pg_isready"
+      ],
+      "setupFiles": {
+        "${DATA}/.pwfile": "${env:PGPASSWORD}"
+      },
+      "setup": [
+        [
+          "${PKG}/bin/initdb",
+          "-D",
+          "${DATA}/pgdata",
+          "-U",
+          "droid",
+          "--auth=scram-sha-256",
+          "--pwfile=${DATA}/.pwfile",
+          "-E",
+          "UTF8",
+          "--no-locale",
+          "--set",
+          "dynamic_shared_memory_type=mmap"
+        ]
+      ],
+      "command": [
+        "${PKG}/bin/postgres",
+        "-D",
+        "${DATA}/pgdata",
+        "-p",
+        "5432",
+        "-k",
+        "${DATA}",
+        "-c",
+        "listen_addresses=127.0.0.1",
+        "-c",
+        "dynamic_shared_memory_type=mmap"
+      ],
+      "stopCommand": [
+        "${PKG}/bin/pg_ctl",
+        "stop",
+        "-D",
+        "${DATA}/pgdata",
+        "-m",
+        "fast"
+      ],
+      "lockFiles": [
+        "${DATA}/pgdata/postmaster.pid"
+      ],
+      "readiness": {
+        "tcpPort": 5432,
+        "timeoutSec": 60
+      },
+      "env": {
+        "LD_LIBRARY_PATH": "${PKG}/lib"
+      },
+      "tasks": {
+        "set-password": {
+          "title": "Parolayı sıfırla",
+          "description": "Eski parola bilinmese de ana kullanıcının (droid) parolasını konfigürasyondakiyle değiştirir. Postgres kısa süre durur.",
+          "command": [
+            "${PKG}/bin/postgres",
+            "--single",
+            "-D",
+            "${DATA}/pgdata",
+            "-c",
+            "dynamic_shared_memory_type=mmap",
+            "postgres"
+          ],
+          "stdin": "ALTER ROLE CURRENT_USER PASSWORD ${sqlstr:PGPASSWORD};\n"
+        }
+      }
+    },
+    {
+      "id": "redis",
+      "version": "8.10.2",
+      "description": "Redis: bellek içi anahtar-değer deposu, önbellek ve kuyruk. Yalnızca telefonun içinden erişilir (127.0.0.1:6379); parolası ortak ortamdaki REDIS_PASSWORD (çalıştırınca üretilir).",
+      "descriptions": {
+        "en": "Redis: in-memory key-value store, cache and queue. Reachable only from the phone itself (127.0.0.1:6379); its password is REDIS_PASSWORD in the shared environment (generated when you run it)."
+      },
+      "kind": "service",
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/redis-8.10.2-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "bin/redis-server",
+        "bin/redis-cli"
+      ],
+      "command": [
+        "${PKG}/bin/redis-server",
+        "--bind",
+        "127.0.0.1",
+        "--port",
+        "6379",
+        "--dir",
+        "${DATA}",
+        "--protected-mode",
+        "yes",
+        "--requirepass",
+        "${env:REDIS_PASSWORD}",
+        "--save",
+        "300 10",
+        "--daemonize",
+        "no"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${PKG}/lib"
+      },
+      "readiness": {
+        "tcpPort": 6379,
+        "timeoutSec": 20
+      },
+      "secrets": [
+        "REDIS_PASSWORD"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "version": "24.18.0.1",
+      "description": "Node.js LTS ve npm: kendi JavaScript sunucunuz için. Uygulamalar ekranında başlatma komutu örn. \"node server.js\", kurulum komutu örn. \"npm ci --omit=dev\".",
+      "descriptions": {
+        "en": "Node.js LTS and npm: for your own JavaScript server. On the Apps screen the start command is e.g. \"node server.js\" and the setup command e.g. \"npm ci --omit=dev\"."
+      },
+      "kind": "runtime",
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/nodejs-24.18.0.1-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "bin/node",
+        "bin/npm",
+        "bin/npx",
+        "bin/corepack"
+      ],
+      "paths": [
+        "${PKG}/bin"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${PKG}/lib",
+        "SSL_CERT_FILE": "${PKG}/etc/tls/cert.pem",
+        "npm_config_cache": "${DATA}/npm-cache",
+        "npm_config_update_notifier": "false",
+        "NODE_ENV": "production"
+      }
+    },
+    {
+      "id": "python",
+      "version": "3.14.6.1",
+      "description": "Python 3 ve pip: kendi Python sunucunuz için. Uygulamalar ekranında başlatma komutu örn. \"python3 app.py\"; bağımlılıklar için kurulum komutu örn. \"pip install -r requirements.txt --target .deps\" ve PYTHONPATH=.deps.",
+      "descriptions": {
+        "en": "Python 3 and pip: for your own Python server. On the Apps screen the start command is e.g. \"python3 app.py\"; for dependencies the setup command is e.g. \"pip install -r requirements.txt --target .deps\" with PYTHONPATH=.deps."
+      },
+      "kind": "runtime",
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/python-3.14.6.1-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "bin/python3",
+        "bin/python",
+        "bin/pip",
+        "bin/pip3"
+      ],
+      "paths": [
+        "${PKG}/bin"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${PKG}/lib",
+        "PYTHONHOME": "${PKG}",
+        "SSL_CERT_FILE": "${PKG}/etc/tls/cert.pem",
+        "PIP_CACHE_DIR": "${DATA}/pip-cache",
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "id": "openjdk",
+      "version": "25.0.5.1",
+      "description": "OpenJDK 25: Java, Kotlin ve diğer JVM sunucuları için, örn. \"java -jar app.jar\". Bellek için komuta -Xmx256m gibi bir sınır ekleyin.",
+      "descriptions": {
+        "en": "OpenJDK 25: for Java, Kotlin and other JVM servers, e.g. \"java -jar app.jar\". Add a memory limit such as -Xmx256m to the command."
+      },
+      "kind": "runtime",
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/openjdk-25.0.5.1-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "executables": [
+        "jdk/bin/java",
+        "jdk/bin/javac",
+        "jdk/bin/jar",
+        "jdk/bin/keytool",
+        "jdk/lib/jspawnhelper"
+      ],
+      "paths": [
+        "${PKG}/jdk/bin"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${PKG}/lib",
+        "JAVA_HOME": "${PKG}/jdk"
+      }
+    },
+    {
+      "id": "nethernet",
+      "version": "0.24.6.0.20261201",
+      "description": "NetherNet: Minecraft sunucusunda Bedrock (telefon, konsol) oyuncuları için Geyser'in WebRTC kütüphanesi (libdatachannel-java). Minecraft sunucusu kurulumunda Bedrock seçilince gerekir.",
+      "descriptions": {
+        "en": "NetherNet: Geyser's WebRTC library (libdatachannel-java) for Bedrock (phone, console) players on a Minecraft server. Needed when Bedrock is enabled in the Minecraft server setup."
+      },
+      "kind": "runtime",
+      "library": true,
+      "builds": {
+        "arm64-v8a": {
+          "url": "https://ornek-sunucunuz.com/components/nethernet-0.24.6.0.20261201-arm64-v8a.zip",
+          "sha256": "BURAYA_ZIP_DOSYASININ_SHA256_DEGERI"
+        }
+      },
+      "env": {
+        "NETHERNET_LIB": "${PKG}/lib"
+      }
+    }
+  ]
+}
