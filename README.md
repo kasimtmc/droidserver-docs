@@ -2446,8 +2446,9 @@ APK'yı kurun ve yedeği geri yükleyin.
 Play mağaza kaydı `fastlane/metadata/android/` altındadır (başlık, açıklamalar, simge, öne çıkan görsel, ekran
 görüntüleri; görsel kaynakları `fastlane/graphics/`). F-Droid yayını bırakıldı (`docs/fdroid/` kayıt için duruyor). Yayın derlemesi tekrarlanabilir olacak şekilde ayarlıdır
 (APK'ya derleme ortamının Git bilgisi ve Google'ın şifreli bağımlılık bloğu yazılmaz): aynı kaynaktan iki temiz derleme
-bayt bayt aynı APK'yı verir. Gizlilik politikası ve izin gerekçeleri: [PRIVACY.md](PRIVACY.md); kullanım koşulları: [TERMS.md](TERMS.md); web sitesi
-(plyground.org/droidserver) `python3 site/build.py` ile `site/dist/` altına üretilir. Lisans: GPL-3.0-or-later ([LICENSE](LICENSE)).
+bayt bayt aynı APK'yı verir. Gizlilik politikası ve izin gerekçeleri: [plyground.org/droidserver/tr/gizlilik.html](https://plyground.org/droidserver/tr/gizlilik.html);
+kullanım koşulları: [plyground.org/droidserver/tr/kosullar.html](https://plyground.org/droidserver/tr/kosullar.html). Web sitesi, bu metinler ve
+bileşen paketleri belge deposundadır: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). Lisans: GPL-3.0-or-later ([LICENSE](LICENSE)).
 
 **Play sürümü:** aynı iş akışı `play` AAB'sini de üretir (Artifacts) ve `PLAY_SERVICE_ACCOUNT_JSON` secret'ı varsa Play'e
 yükler: kararlı sürüm kapalı test (alpha), ön sürüm dahili test kanalına; üretime geçiş Play Console'dan elle. İlk paket,
@@ -2457,7 +2458,7 @@ Play Uygulama İmzalama, mağaza kaydı, beyanlar ve servis hesabı: [docs/play-
 ## Bileşenler (yan servisler)
 
 Uygulama, sizin barındırdığınız bir `components.json` manifestinden paket indirir
-(örnek: `docs/components.example.json`; Postgres için bu deponun GitHub Releases'ı, bkz. PostgreSQL). Her paket için:
+(örnek: `docs/components.example.json`; Postgres için belge deposunun GitHub Releases'ı, bkz. PostgreSQL). Her paket için:
 
 1. ABI'ye uygun zip indirilir, **sha256 doğrulanır** (uyuşmazsa kurulmaz).
 2. Zip-slip korumalı açılır, `executables` dosyalarına çalıştırma izni verilir.

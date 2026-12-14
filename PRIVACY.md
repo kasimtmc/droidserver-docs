@@ -37,8 +37,8 @@ OCR açıksa görseller de), webhook'lar ve canlı kopya (sizin sunucularınız)
 adres veya GitHub deposu).
 
 - **SMS:** üç yol vardır ve hangisinin açık olduğunu siz seçersiniz. SMS sağlayıcısı (Netgsm, İleti Merkezi, Twilio):
-  alıcının numarası ve SMS metni sağlayıcıya gönderilir. SIM'den doğrudan (yalnızca GitHub sürümü): SMS kendi
-  hattınızdan gider. SIM'den onayınızla: her SMS için bir bildirim çıkar, "SMS'i gönder"e dokunursanız telefonunuzun SMS
+  alıcının numarası ve SMS metni sağlayıcıya gönderilir. SIM'den doğrudan (DroidServer Runner ile; GitHub sürümünde
+  yerleşik izinle de): SMS kendi hattınızdan gider. SIM'den onayınızla: her SMS için bir bildirim çıkar, "SMS'i gönder"e dokunursanız telefonunuzun SMS
   uygulaması numara ve metinle açılır ve SMS'i siz gönderirsiniz; bu kipte numara ve metin yalnızca bildirimde ve SMS
   uygulamanızda görünür, başka yere gönderilmez. Denetim kaydında numaranın son dört hanesi gizlenir, metin yazılmaz.
 - **Telegram (kullanıcılarınız):** kullanıcıların Telegram hesabını bağlamasını açarsanız, bağlayan kullanıcının Telegram
@@ -58,6 +58,19 @@ adres veya GitHub deposu).
   müzik klasörlerine yalnızca okuma izni alınır. İnternet radyosunda akış dinleyicinin uygulamasından doğrudan istasyona
   gider. Eklediğiniz podcast akışları ve bölümleri telefondan yayıncının sunucusundan indirilir (yayıncı IP adresinizi
   görür). Oluşturduğunuz bir paylaşım bağlantısına sahip olan herkes paylaşılan şarkıları girişsiz dinleyebilir.
+- **Video:** video dizini ve izleyicilerin kaldığı yer telefonda kalır; seçtiğiniz video klasörlerine yalnızca okuma
+  izni alınır. Bir klasörü herkese açtığınızda adresine sahip olan herkes o klasörü girişsiz izleyebilir; **Adresi
+  yenile** eski adresi hemen kapatır.
+- **Akıllı TV (DLNA):** **TV'de göster** açıksa DroidServer yerel ağda kendini duyurur. DLNA'da parola yoktur: aynı
+  ağdaki her cihaz paylaşılan müzik ve video klasörlerini görüp oynatabilir. İnternetten gelen DLNA istekleri reddedilir.
+- **Minecraft sunucusu:** kurulumda Paper PaperMC'den (`fill.papermc.io`), Bedrock desteği açıksa Geyser ve Floodgate
+  GeyserMC'den (`download.geysermc.org`) indirilir. Sunucu çalışırken oyuncu girişleri Mojang/Microsoft'un
+  hizmetleriyle, Bedrock oyuncuları GeyserMC'nin hizmetleriyle doğrulanır. Paper, Geyser ve Floodgate varsayılan olarak
+  bStats'e (`bstats.org`) anonim sunucu istatistikleri gönderir; bunu sunucu klasöründeki eklenti ayarlarından
+  kapatabilirsiniz. Dünya ve oyuncu listeleri telefonda kalır.
+- **DroidServer Runner:** ayrı olarak kurduğunuz Runner uygulaması varsa SIM'den SMS ve container'lar onunla çalışır.
+  DroidServer ile Runner arasındaki iletişim telefonun içinde kalır. Container imajları, belirttiğiniz imaj deposundan
+  (Docker Hub, GHCR, Quay…) Runner tarafından indirilir.
 
 Sırlar (API anahtarları, parolalar, token'lar) telefonun şifreli deposunda tutulur ve konfigürasyon dosyasına ya da
 yedeklere yazılmaz.
@@ -79,4 +92,4 @@ yedeklere yazılmaz.
 
 Play sürümünde pil iyileştirmesinden muafiyet izni de yoktur; muafiyeti Android'in pil ayarlarından siz verirsiniz.
 
-Soru ve bildirimler için: GitHub'daki proje sayfasında bir konu açın.
+Soru ve bildirimler için: GitHub'da [bir konu açın](https://github.com/kasimtmc/droidserver-docs/issues).

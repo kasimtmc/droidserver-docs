@@ -2,7 +2,7 @@
 
 This guide is for people setting up DroidServer for the first time: it covers the basic steps from installing the app
 to opening your server to the internet. The detailed technical documentation is on the
-[project page](https://github.com/kasimtmc/droidserver-docs) on GitHub; the **Help** icon in the app opens the same documents
+[documentation repository](https://github.com/kasimtmc/droidserver-docs) on GitHub; the **Help** icon in the app opens the same documents
 offline.
 
 ## 1. Installing
@@ -11,8 +11,6 @@ DroidServer runs on Android 8.0 and later; no root is needed.
 
 - **Google Play:** search for DroidServer on the Play Store and install it. You can try it free for a week from the
   first launch, then continue with a one-time purchase.
-- **GitHub:** download `droidserver-<version>.apk` from the [Releases](https://github.com/kasimtmc/droidserver-docs/releases)
-  page and install it. The app finds new versions by itself (Settings → Update).
 
 So that the server keeps running with the screen off, keep the phone on the charger and on Wi-Fi if you can.
 
@@ -145,6 +143,25 @@ autostart setting yourself.
 **Wizard → General → Health alerts**: you get a phone notification, an email or a Telegram message when the disk is
 nearly full, errors increase, the battery gets hot or a backup fails. If you set up an admin chat on Telegram, you can
 manage the server remotely with the bot's `/status`, `/backup`, `/logs`, `/startserver` and `/stopserver` commands.
+
+## 13. Music, video and games
+
+- **Music:** in Server → **Music**, pick your music folders and add a music user. Listen at home and over the internet
+  with Subsonic-compatible apps such as Symfonium, Tempo or DSub (or with DroidServer Player).
+- **Video:** in Server → **Video**, pick your video folders. Watch in a browser, in Kodi or in DroidServer Player; your
+  position is remembered. Turn on **Show on TV** on the Music or Video screen and smart TVs find DroidServer over DLNA.
+- **Minecraft:** first install Java from Components, then Apps → **Set up a Minecraft server**. Java players connect
+  directly, Bedrock players through Geyser; the world is included in backups.
+
+## 14. DroidServer Player and Runner
+
+Two free companion apps are installed from GitHub:
+
+- **[DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest):** a player for DroidServer's music and videos. It runs on Android and Linux, with
+  background playback, continue watching and downloads for listening without internet.
+- **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** does two things Google Play's rules don't allow the Play app to do: sending SMS from
+  the SIM automatically and running Docker images as containers. When Runner is installed, the SMS and container options
+  appear in DroidServer; otherwise there is only an info card at the bottom of the Status screen.
 
 ## Help and support
 

@@ -42,8 +42,10 @@ görünür; deneme bitmeden de oradan satın alabilirsiniz.
 
 ### Deneme bitince ne olur?
 
-Sunucunuz, siteleriniz ve otomasyonlarınız çalışmaya devam eder, verileriniz silinmez. Uygulama açıldığında satın alma
-penceresi çıkar; tam sürümü satın alınca uygulama kaldığı yerden açılır.
+Sunucunuz, siteleriniz, API'niz ve otomasyonlarınız çalışmaya devam eder, verileriniz silinmez. Uygulama ve web paneli
+**salt okunur** olur: durum, loglar ve ayarlar görünür, ama değişiklik yapan her düğme (kaydet, deploy, bileşen kurma,
+yedekten geri yükleme…) satın alma penceresini açar. Telefon yeniden başlayınca sunucu kendiliğinden açılmaz;
+uygulamadan başlatabilirsiniz. Satın alınca her şey hemen açılır.
 
 ### Abonelik mi?
 
@@ -65,24 +67,23 @@ Hayır. Denemenin başladığı an Google hesabınızla bağlantılı olarak sak
 
 ## Sürümler
 
-### Google Play ve GitHub sürümleri arasındaki fark nedir?
+### DroidServer nereden kurulur?
 
-İkisi de aynı sunucuyu çalıştırır. Play sürümü güncellemeleri ve bileşenleri Google Play'den alır, bir haftalık
-denemeden sonra tek seferlik satın alma ister. GitHub sürümü APK olarak kurulur, güncellemelerini ve bileşenlerini
-GitHub'dan indirir, SIM'den doğrudan SMS gönderebilir; satın alma ve deneme yoktur. Aynı telefonda ikisi birlikte
-kurulamaz.
+DroidServer şimdilik yalnızca [Google Play](https://play.google.com/store/apps/details?id=com.plyg.droidserver)'den dağıtılıyor; güncellemeler ve bileşenler de oradan gelir.
+Eşlik uygulamaları [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) ve [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) ücretsizdir ve GitHub'dan kurulur.
+
+### SIM'den SMS ve Docker container'ları neden doğrudan Play sürümünde yok?
+
+Google Play'in kuralları bir uygulamanın SIM'den kendiliğinden SMS göndermesine ve indirdiği programları
+çalıştırmasına izin vermez. Bu iki iş DroidServer Runner'dadır: Runner kurulunca DroidServer'da SMS ve container
+seçenekleri görünür.
 
 ### Play sürümünde kullanıcılarıma kodları ücretsiz nasıl gönderirim?
 
-Google'ın kuralları gereği Play sürümü SIM'den kendiliğinden SMS gönderemez. Ücretsiz ve otomatik yol Telegram:
+SIM'den SMS için DroidServer Runner'ı kurun (yukarıya bakın). Runner'sız ücretsiz ve otomatik yol Telegram:
 Sihirbaz → Kullanıcılar → **Telegram**'da kendi botunuzu ekleyin; kullanıcılar hesaplarını bir kez bağlar, giriş kodları
 ve bildirimler bu botla gider. E-postayla kod, doğrulayıcı uygulama (iki adımlı doğrulama) ve SMS sağlayıcıları (Netgsm,
 İleti Merkezi, Twilio) da kullanılabilir.
-
-### Kaynak kodu açık mı?
-
-Evet. DroidServer GPL-3.0-or-later lisansıyla yayınlanır; kaynak kodu
-[GitHub'da](https://github.com/kasimtmc/droidserver-docs).
 
 ## Yedek ve taşıma
 

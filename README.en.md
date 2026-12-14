@@ -2492,8 +2492,9 @@ from the release page and restore the backup.
 The Play store listing is in `fastlane/metadata/android/` (title, descriptions, icon, feature graphic, screenshots; graphic
 sources in `fastlane/graphics/`). The F-Droid release was dropped (`docs/fdroid/` is kept for the record). The release build is set up to be reproducible (the build machine's Git
 info and Google's encrypted dependency block are not written into the APK): two clean builds from the same source give a
-byte-identical APK. Privacy policy and permission rationale: [PRIVACY.en.md](PRIVACY.en.md); terms of use: [TERMS.en.md](TERMS.en.md); the
-website (plyground.org/droidserver) is generated into `site/dist/` with `python3 site/build.py`. License: GPL-3.0-or-later ([LICENSE](LICENSE)).
+byte-identical APK. Privacy policy and permission rationale: [plyground.org/droidserver/en/privacy.html](https://plyground.org/droidserver/en/privacy.html);
+terms of use: [plyground.org/droidserver/en/terms.html](https://plyground.org/droidserver/en/terms.html). The website, these texts and the
+component packages live in the documentation repository: [kasimtmc/droidserver-docs](https://github.com/kasimtmc/droidserver-docs). License: GPL-3.0-or-later ([LICENSE](LICENSE)).
 
 **Play version:** the same workflow also builds the `play` AAB (Artifacts) and, if the `PLAY_SERVICE_ACCOUNT_JSON` secret is
 set, uploads it to Play: stable releases to closed testing (alpha), pre-releases to internal testing; promotion to
@@ -2504,7 +2505,7 @@ English texts for Console). Why the GitHub build stays at 28: see Why targetSdk 
 ## Components (side services)
 
 The app downloads packages from a `components.json` manifest that you host
-(example: `docs/components.example.json`; for Postgres, this repository's GitHub Releases, see PostgreSQL). For each package:
+(example: `docs/components.example.json`; for Postgres, the documentation repository's GitHub Releases, see PostgreSQL). For each package:
 
 1. The zip matching the ABI is downloaded and **its sha256 verified** (not installed on mismatch).
 2. It is extracted with zip-slip protection, and the `executables` files are made executable.

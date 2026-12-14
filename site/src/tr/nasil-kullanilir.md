@@ -1,7 +1,7 @@
 # Nasıl kullanılır?
 
 Bu rehber DroidServer'ı ilk kez kuranlar içindir: kurulumdan sunucunuzu internete açmaya kadar temel adımları anlatır.
-Ayrıntılı teknik belgeler GitHub'daki [proje sayfasında](https://github.com/kasimtmc/droidserver-docs) bulunur; uygulamadaki
+Ayrıntılı teknik belgeler GitHub'daki [belge deposunda](https://github.com/kasimtmc/droidserver-docs) bulunur; uygulamadaki
 **Yardım** simgesi de aynı belgeleri çevrimdışı açar.
 
 ## 1. Kurulum
@@ -10,8 +10,6 @@ DroidServer Android 8.0 ve üstünde çalışır; root gerekmez.
 
 - **Google Play:** Play Store'da DroidServer'ı arayıp kurun. İlk açılıştan itibaren bir hafta ücretsiz denersiniz,
   sonra tek seferlik satın almayla devam edersiniz.
-- **GitHub:** [Releases](https://github.com/kasimtmc/droidserver-docs/releases) sayfasından `droidserver-<sürüm>.apk`
-  dosyasını indirip kurun. Uygulama yeni sürümleri kendisi bulur (Ayarlar → Güncelleme).
 
 Sunucunun ekran kapalıyken de çalışabilmesi için telefonu mümkünse şarjda ve Wi-Fi'da tutun.
 
@@ -142,6 +140,26 @@ kendiniz denetleyin.
 **Sihirbaz → Genel → Sağlık uyarıları**: disk dolmak üzereyken, hatalar artınca, pil ısınınca veya yedek alınamayınca
 telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yönetici sohbetini ayarlarsanız bottan
 `/durum`, `/yedek`, `/loglar`, `/baslat` ve `/durdur` komutlarıyla sunucuyu uzaktan yönetebilirsiniz.
+
+## 13. Müzik, video ve oyun
+
+- **Müzik:** Sunucu → **Müzik**'te müzik klasörlerinizi seçin ve bir müzik kullanıcısı ekleyin. Symfonium, Tempo, DSub
+  gibi Subsonic uyumlu uygulamalarla (ya da DroidServer Player ile) evde ve internetten dinlersiniz.
+- **Video:** Sunucu → **Video**'da video klasörlerinizi seçin. Tarayıcıdan, Kodi'den ya da DroidServer Player'dan
+  izlersiniz; kaldığınız yer hatırlanır. Müzik ya da Video ekranında **TV'de göster** açılırsa akıllı TV'ler
+  DroidServer'ı DLNA ile bulur.
+- **Minecraft:** önce Bileşenler'den Java'yı kurun, sonra Uygulamalar → **Minecraft sunucusu kur**. Java oyuncuları
+  doğrudan, Bedrock oyuncuları Geyser ile bağlanır; dünya yedeklere girer.
+
+## 14. DroidServer Player ve Runner
+
+İki ücretsiz eşlik uygulaması GitHub'dan kurulur:
+
+- **[DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest):** DroidServer'ın müziği ve videoları için çalar. Android ve Linux'ta çalışır; arka
+  planda çalma, izlemeye devam ve internetsiz dinlemek için indirme.
+- **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** Google Play kurallarının Play uygulamasına izin vermediği iki işi yapar: SIM'den
+  kendiliğinden SMS gönderme ve Docker imajlarını container olarak çalıştırma. Runner kuruluysa DroidServer'da SMS ve
+  container seçenekleri görünür; kurulu değilse Durum ekranının altında yalnızca bilgi kartı vardır.
 
 ## Yardım ve destek
 

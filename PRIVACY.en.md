@@ -37,8 +37,8 @@ services), social login (Google, GitHub), AI (Claude, OpenAI, Gemini; images too
 webhooks and the live replica (your own servers), SMS (see below), packages (the address or GitHub repository you give).
 
 - **SMS:** there are three ways and you choose which are on. SMS provider (Netgsm, İleti Merkezi, Twilio): the
-  recipient's number and the SMS text are sent to the provider. Directly from the SIM (GitHub version only): the SMS goes
-  from your own line. From the SIM with your confirmation: a notification appears for each SMS; if you tap "Send SMS",
+  recipient's number and the SMS text are sent to the provider. Directly from the SIM (with DroidServer Runner; in the GitHub
+  version also with the built-in permission): the SMS goes from your own line. From the SIM with your confirmation: a notification appears for each SMS; if you tap "Send SMS",
   your phone's SMS app opens with the number and text and you send it; in this mode the number and text are only shown
   in the notification and your SMS app and aren't sent anywhere else. In the audit log the last four digits of the
   number are hidden and the text isn't written.
@@ -59,6 +59,20 @@ webhooks and the live replica (your own servers), SMS (see below), packages (the
   to the music folders you pick. For internet radio the stream goes from the listener's app straight to the station.
   Podcast feeds and episodes you add are downloaded by the phone from the publisher's server (the publisher sees your IP
   address). Anyone who has a share link you created can listen to the shared songs without logging in.
+- **Video:** the video index and viewers' resume positions stay on the phone; only read access is taken to the video
+  folders you pick. When you make a folder public, anyone with its address can watch that folder without logging in;
+  **Renew address** closes the old address right away.
+- **Smart TV (DLNA):** when **Show on TV** is on, DroidServer announces itself on the local network. DLNA has no
+  password: every device on the same network can see and play the shared music and video folders. DLNA requests from
+  the internet are rejected.
+- **Minecraft server:** during setup Paper is downloaded from PaperMC (`fill.papermc.io`), and if Bedrock support is on,
+  Geyser and Floodgate from GeyserMC (`download.geysermc.org`). While the server runs, player logins are verified with
+  Mojang/Microsoft's services, and Bedrock players with GeyserMC's services. Paper, Geyser and Floodgate send anonymous
+  server statistics to bStats (`bstats.org`) by default; you can turn this off in the plugin settings in the server
+  folder. The world and player lists stay on the phone.
+- **DroidServer Runner:** if you install the separate Runner app, SMS from the SIM and containers run through it.
+  Communication between DroidServer and Runner stays inside the phone. Container images are downloaded by Runner from
+  the image registry you specify (Docker Hub, GHCR, Quay…).
 
 Secrets (API keys, passwords, tokens) are kept in the phone's encrypted store and are never written to the
 configuration file or to backups.
@@ -81,4 +95,4 @@ configuration file or to backups.
 The Play version doesn't have the battery optimization exemption permission either; you grant the exemption in
 Android's battery settings.
 
-For questions and reports, open an issue on the project's GitHub page.
+For questions and reports, [open an issue](https://github.com/kasimtmc/droidserver-docs/issues) on GitHub.

@@ -42,8 +42,10 @@ Google Play → Full version**; you can also buy there before the trial ends.
 
 ### What happens when the trial ends?
 
-Your server, sites and automations keep running and your data isn't deleted. When you open the app a purchase screen
-appears; once you buy the full version the app opens where you left off.
+Your server, sites, API and automations keep running and your data isn't deleted. The app and the web panel become
+**read-only**: status, logs and settings are visible, but every button that changes something (save, deploy, install a
+component, restore a backup…) opens the purchase screen instead. After a reboot the server doesn't start by itself;
+you can start it from the app. Once you buy, everything opens right away.
 
 ### Is it a subscription?
 
@@ -65,24 +67,22 @@ No. The moment the trial started is stored with your Google account.
 
 ## Versions
 
-### What's the difference between the Google Play and GitHub versions?
+### Where do I get DroidServer?
 
-Both run the same server. The Play version gets updates and components from Google Play and asks for a one-time
-purchase after a one-week trial. The GitHub version is installed as an APK, downloads its updates and components from
-GitHub and can send SMS directly from the SIM; it has no purchase or trial. The two can't be installed on the same phone
-at the same time.
+For now DroidServer is distributed only on [Google Play](https://play.google.com/store/apps/details?id=com.plyg.droidserver); updates and components come from there too. The
+companion apps [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) and [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) are free and installed from GitHub.
+
+### Why doesn't the Play version send SMS from the SIM or run Docker containers by itself?
+
+Google Play's rules don't let an app send SMS from the SIM automatically or run programs it downloads. Those two jobs
+live in DroidServer Runner: once Runner is installed, the SMS and container options appear in DroidServer.
 
 ### How do I send codes to my users for free in the Play version?
 
-Google's rules don't let the Play version send SMS from the SIM automatically. The free, automatic way is Telegram: add
+For SMS from the SIM, install DroidServer Runner (see above). Without Runner, the free, automatic way is Telegram: add
 your own bot in Wizard → Users → **Telegram**; users link their account once, and sign-in codes and notifications go
 through this bot. You can also use e-mail codes, an authenticator app (two-step verification) and SMS providers (Netgsm,
 İleti Merkezi, Twilio).
-
-### Is the source code open?
-
-Yes. DroidServer is published under GPL-3.0-or-later; the source code is
-[on GitHub](https://github.com/kasimtmc/droidserver-docs).
 
 ## Backups and moving
 
