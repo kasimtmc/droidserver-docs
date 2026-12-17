@@ -1811,8 +1811,18 @@ The phone has its own MQTT server; no separate broker is needed.
 - **Credentials:** a shared username and password for all devices (if the password is left empty one is generated,
   kept in encrypted storage) and/or **per-device credentials** (`mqtt.devices`): each device's name is its username and it
   has its own password; deleting one doesn't affect the others. With a device list, shared sign-in can be turned off (empty
-  shared password). The status shows each connection's identity. Failed attempts count towards the firewall. MQTT works **on the local network only**:
+  shared password). The status shows each connection's identity. Failed attempts count towards the firewall. By default MQTT works **on the local network only**:
   connections from the internet are rejected (the home network, the phone's IPv6 network and Tailscale are accepted).
+- **Access from the internet (optional):** open it on a route under Access routes → Services → MQTT, with an explicit
+  choice and confirmation like the web panel. Only encrypted connections are accepted from the internet: with direct
+  access (port forwarding) the TLS port (8883, opened on the router automatically; a device connecting by domain name gets
+  the Let's Encrypt certificate, one connecting by IP gets the local root), through a Cloudflare tunnel WebSocket
+  (`wss://<address>/mqtt`, subprotocol `mqtt`; in Home Assistant MQTT → Advanced → transport "websockets", path `/mqtt`,
+  port 443, TLS on). The unencrypted port (1883) is never opened to the internet. From the internet only **per-device
+  credentials** or a **full-access API key** in the password field (`dsk_…`, any username) are accepted; the shared
+  username/password works only on the local network. At most 20 connections from the internet at once and 10 attempts
+  per address per minute. The WebSocket endpoint is also open on the local network (`ws://<phone>:8080/mqtt`). The playit
+  route isn't available yet.
 - **TLS (encrypted connection):** with `mqtt.tls` on, `mqtts://` on 8883 (`tlsPort`). The phone creates a **local root
   certificate** once; the server certificate is signed by this root for the phone's local IP addresses and renewed
   automatically (with the same key) when the address changes or 30 days before it expires. Install the root on devices

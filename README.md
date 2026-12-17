@@ -1784,8 +1784,17 @@ Telefonun kendi MQTT sunucusu vardır; ayrı bir broker gerekmez.
 - **Kimlik:** tüm cihazlar için ortak kullanıcı adı ve parola (parola boş bırakılırsa üretilir, şifreli depoda) ve/veya
   **cihaz başına kimlik** (`mqtt.devices`): her cihazın adı kullanıcı adıdır, parolası ayrıdır; birini silmek diğerlerini
   etkilemez. Cihaz listesi varken ortak giriş kapatılabilir (ortak parola boş). Durumda her bağlantının kimliği görünür.
-  Hatalı denemeler güvenlik duvarına sayılır. MQTT **yalnızca yerel ağda** çalışır: internetten gelen bağlantılar
-  reddedilir (ev ağı, telefonla aynı IPv6 ağı ve Tailscale kabul edilir).
+  Hatalı denemeler güvenlik duvarına sayılır. MQTT varsayılan olarak **yalnızca yerel ağda** çalışır: internetten gelen
+  bağlantılar reddedilir (ev ağı, telefonla aynı IPv6 ağı ve Tailscale kabul edilir).
+- **İnternetten erişim (isteğe bağlı):** Erişim yolları → Hizmetler → MQTT'den, web paneli gibi açık seçim ve onayla
+  bir yola açılır. İnternetten yalnız şifreli bağlantı kabul edilir: doğrudan erişimde (port açma) TLS portu (8883,
+  modemde kendiliğinden açılır; alan adıyla bağlanan cihaza Let's Encrypt sertifikası, IP ile bağlanana yerel kök
+  sunulur), Cloudflare tünelinde WebSocket (`wss://<adres>/mqtt`, alt protokol `mqtt`; Home Assistant'ta MQTT →
+  Gelişmiş → taşıyıcı "websockets", yol `/mqtt`, port 443, TLS açık). Şifresiz port (1883) internetten hiç açılmaz.
+  İnternetten yalnız **cihaz başına kimlik** ya da parola alanında **tam yetkili API anahtarı** (`dsk_…`, kullanıcı adı
+  herhangi) kabul edilir; ortak kullanıcı adı/parola yalnız yerel ağda geçer. İnternetten aynı anda en çok 20 bağlantı,
+  adres başına dakikada en çok 10 deneme. WebSocket ucu yerel ağda da açıktır (`ws://<telefon>:8080/mqtt`). playit
+  yolu henüz yok.
 - **TLS (şifreli bağlantı):** `mqtt.tls` açıkken 8883'te (`tlsPort`) `mqtts://`. Telefon bir kez **yerel kök sertifika**
   üretir; sunucu sertifikası bu kökle telefonun yerel IP adresleri için imzalanır ve adres değişince ya da bitişine 30
   gün kalınca kendiliğinden yenilenir (aynı anahtarla). Kökü cihazlara bir kez yükleyin (MQTT ekranında **Kökü paylaş**,
