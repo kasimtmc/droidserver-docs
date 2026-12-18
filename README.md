@@ -2151,6 +2151,7 @@ Sunucu → **Uygulamalar**: kendi yazdığınız sunucuyu (Node.js, Python, Java
 | `restart`, `keepReleases`, `maxBodyMb`, `websockets` | Çökünce (`on_failure`, `always`, `never`), saklanan sürüm (3), istek gövdesi sınırı (10 MB, yüklemeler dahil), WebSocket iletimi |
 | `ports` | Diğer portlar: `[{"name": "game", "protocol": "tcp", "port": 25566, "publicPort": 25565}]` (`http`, `tcp`, `udp`). Her biri `PORT_<AD>` ile verilir (`game` → `PORT_GAME`). Port başka bir servisin, sunucunun ya da MQTT'nin portuyla aynı olamaz. `publicPort` dışarıya açılacak port (aşağıda Dış portlar). TCP ve UDP aynı numarayı ayrı ayrı kullanabilir |
 | `volumes` | Kalıcı klasörler: `[{"name": "world", "backup": true}, {"name": "music", "path": "/storage/…", "readOnly": true}]`. `path` yoksa uygulamanın `volumes/<ad>` klasörü, varsa paylaşılan bir klasör. Yolu `VOLUME_<AD>` ile verilir. `backup: true` ise klasör yedeğe girer (paylaşılan klasör girmez); dosyalar servis çalışırken kopyalanır, tutarlı yedek için servisi önce durdurun. Geri yüklemede servis durdurulur, deploy'da yeniden başlar |
+| `volumes[].media` | Müzik ya da video klasörü birim olarak: `{"name": "muzik", "media": "music:Arşiv"}` (`music:` ya da `video:` ve klasörün adı). Salt okunurdur, yedeğe girmez; yolu deploy'da klasörün telefondaki gerçek yoluna çevrilir (telefon belleği ya da SD kart; bulut sağlayıcısından seçilen klasör olmaz). DroidServer'ın müzik ve video izni gerekir: birim seçilince sorulur |
 
 Sunucunun uygulamaya verdikleri: `PORT`, `HOST=127.0.0.1`, `BASE_PATH`, `DATA_DIR` (sürümler arası kalıcı klasör; SQLite
 dosyanızı buraya koyun), `HOME`, `TMPDIR`, `DROIDSERVER_APP` ve çalışma ortamının değişkenleri. İstekler akış halinde
@@ -2216,7 +2217,7 @@ sha256 ile doğrulanır), [PRoot](https://proot-me.github.io) ile kendi kök diz
 | `backend`, `image` | `container` ve imaj (`nginx:alpine`, `ghcr.io/sahip/uygulama:1.2`, `kayit.ornek.com:5000/ad@sha256:…`). Her deploy'da etiketin yeni sürümü varsa çekilir; çekilemezse (çevrimdışı) indirilmiş imaj kullanılır |
 | `command` | Boşsa imajın kendi `ENTRYPOINT`/`CMD`'si; verilirse `CMD`'nin yerine geçer |
 | `containerPort` | İmajın dinlediği HTTP portu; telefonda `port`'a eşlenir (boşsa aynı numara). `ports[].containerPort` ek portlar için aynısı |
-| `volumes[].mount` | Birimin container içindeki yolu. Birimler Runner'da tutulur, imaj güncellense de korunur, uygulama silinince silinir; paylaşılan klasör (`path`) ve yedek (`backup`) kullanılamaz |
+| `volumes[].mount` | Birimin container içindeki yolu. Birimler Runner'da tutulur, imaj güncellense de korunur, uygulama silinince silinir; paylaşılan klasör (`path`) ve yedek (`backup`) kullanılamaz. Müzik ya da video klasörü (`media`) container'a salt okunur bağlanabilir: Runner 0.3.0 ve Runner'ın medya izni gerekir |
 
 Container'ın ağı DroidServer'ın arkasındadır: dinlemek istediği her port `127.0.0.1`'e çevrilir (yerel ağa kendi portunu
 açamaz), yayın, HTTPS, güvenlik duvarı ve dış portlar sıradan uygulamalardaki gibi DroidServer üzerinden olur. İnternet

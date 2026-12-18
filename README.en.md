@@ -2189,6 +2189,7 @@ Example: an API written with Express.
 | `restart`, `keepReleases`, `maxBodyMb`, `websockets` | On crash (`on_failure`, `always`, `never`), releases kept (3), request body limit (10 MB, including uploads), WebSocket forwarding |
 | `ports` | Other ports: `[{"name": "game", "protocol": "tcp", "port": 25566, "publicPort": 25565}]` (`http`, `tcp`, `udp`). Each is passed as `PORT_<NAME>` (`game` → `PORT_GAME`). A port cannot equal another service's, the server's or MQTT's port. `publicPort` is the port to open to the outside (see External ports below). TCP and UDP can use the same number separately |
 | `volumes` | Persistent folders: `[{"name": "world", "backup": true}, {"name": "music", "path": "/storage/…", "readOnly": true}]`. Without `path`, the app's `volumes/<name>` folder; with it, a shared folder. Its path is passed as `VOLUME_<NAME>`. With `backup: true` the folder is included in backups (shared folders are not); files are copied while the service runs, so stop it first for a consistent backup. On restore the service is stopped and starts again on deploy |
+| `volumes[].media` | A music or video folder as a volume: `{"name": "music", "media": "music:Archive"}` (`music:` or `video:` and the folder's name). Read-only and not backed up; on deploy it becomes the folder's real path on the phone (phone storage or an SD card; a folder picked from a cloud provider can't be used). DroidServer needs music and video permission: it is asked when you pick the volume |
 
 What the server gives the app: `PORT`, `HOST=127.0.0.1`, `BASE_PATH`, `DATA_DIR` (a folder that persists across releases;
 put your SQLite file here), `HOME`, `TMPDIR`, `DROIDSERVER_APP` and the runtime's variables. Requests are proxied as
@@ -2256,7 +2257,7 @@ sha256) and started in its own root directory with [PRoot](https://proot-me.gith
 | `backend`, `image` | `container` and the image (`nginx:alpine`, `ghcr.io/owner/app:1.2`, `registry.example.com:5000/name@sha256:…`). Each deploy pulls the tag's newer version if there is one; if it can't (offline) the downloaded image is used |
 | `command` | If empty, the image's own `ENTRYPOINT`/`CMD`; if given, it replaces `CMD` |
 | `containerPort` | The HTTP port the image listens on; mapped to `port` on the phone (same number if empty). `ports[].containerPort` does the same for extra ports |
-| `volumes[].mount` | The volume's path inside the container. Volumes live in Runner, survive image updates and are deleted with the app; a shared folder (`path`) and backup (`backup`) can't be used |
+| `volumes[].mount` | The volume's path inside the container. Volumes live in Runner, survive image updates and are deleted with the app; a shared folder (`path`) and backup (`backup`) can't be used. A music or video folder (`media`) can be mounted read-only into the container: needs Runner 0.3.0 and Runner's media permission |
 
 The container's network sits behind DroidServer: every port it listens on is rewritten to `127.0.0.1` (it can't open its
 own port on the local network); publishing, HTTPS, the firewall and public ports go through DroidServer as for regular
