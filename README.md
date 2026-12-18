@@ -1667,10 +1667,10 @@ Sihirbaz → Genel → **Telefon özellikleri** (`phone`): her biri ayrı açıl
   olmazsa SIM yolu:
   - **SMS sağlayıcısı**: Netgsm, İleti Merkezi ya da Twilio; otomatik, sağlayıcının ücretiyle. Gizli anahtar şifreli
     depoda tutulur.
-  - **SIM'den doğrudan** (`direct`): onaysız, operatörünüzün ücretiyle. Play sürümünde yalnızca
+  - **SIM'den doğrudan** (`direct`): onaysız, operatörünüzün ücretiyle. Yalnızca
     [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner) kuruluysa (Play dışından kurulan eşlik
-    uygulaması; SMS iznini o taşır, DroidServer'la aynı anahtarla imzalı olmalı). GitHub sürümünde geçiş döneminde
-    yerleşik SMS izni de çalışır: Runner kurulu ve izinliyse SMS onunla, değilse yerleşik yolla gider. Runner
+    uygulaması; SMS iznini o taşır, DroidServer'la aynı anahtarla imzalı olmalı). GitHub sürümündeki yerleşik SMS izni
+    kaldırıldı; bu ayar açıkken Runner yoksa ana ekranda bir kez bilgi kartı çıkar. Runner
     kaldırılırsa ayar silinmez; uyarı çıkar, SMS sağlayıcıya düşer. Ana ekranın altındaki ve Ayarlar'ın üstündeki Runner
     kartı bağlantıyı ve SMS iznini gösterir.
   - **SIM'den onayınızla** (`confirm`, Play sürümünde de): her SMS için bildirim çıkar; "SMS'i gönder"e dokununca SMS

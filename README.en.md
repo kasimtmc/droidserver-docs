@@ -1690,11 +1690,11 @@ Wizard → General → **Phone features** (`phone`): each is turned on separatel
   set, then the SIM:
   - **SMS provider**: Netgsm, İleti Merkezi or Twilio; automatic, at the provider's rates. The secret key is kept in
     encrypted storage.
-  - **Directly from the SIM** (`direct`): without confirmation, at your carrier's rates. In the Play version only when
+  - **Directly from the SIM** (`direct`): without confirmation, at your carrier's rates. Only when
     [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner) is installed (a companion app installed from
-    outside Play; it holds the SMS permission and must be signed with DroidServer's key). In the GitHub version the
-    built-in SMS permission also works during the transition: if Runner is installed and has the permission, SMS goes
-    through it, otherwise through the built-in path. If Runner is removed the setting is kept; a warning appears and SMS
+    outside Play; it holds the SMS permission and must be signed with DroidServer's key). The GitHub version's built-in
+    SMS permission was removed; if this setting is on and Runner is missing, a one-time card appears on the home screen.
+    If Runner is removed the setting is kept; a warning appears and SMS
     falls back to the provider. The Runner card at the bottom of the home screen and at the top of Settings shows the
     connection and the SMS permission.
   - **From the SIM with your confirmation** (`confirm`, also in the Play version): a notification appears for each SMS;
