@@ -106,7 +106,7 @@ yer tutucu anahtar yerine yeni üretilmiş bir anahtarla). Sonrasında **Sunucu*
 | `music` | Müzik sunucusu: `enabled`, `folders` (`name`, `path`: klasör seçicinin `content://` adresi ya da dosya yolu), `users` (`name`, `password` (`secret:`), `admin`), `scanEveryHours` (24), `podcastKeep` (5), `podcastMaxMb` (2048) (bkz. Müzik sunucusu) |
 | `video` | Video: `enabled`, `folders` (`name`, `path`, `access`: `apiKey` ya da `link`), `scanEveryHours` (24) (bkz. Video) |
 | `dlna` | Akıllı TV'ler için DLNA medya sunucusu: `enabled`, `name` (TV'de görünen ad; boşsa sunucu adı), `folders` (paylaşılan müzik/video klasörlerinin adları; boşsa hepsi) (bkz. Video) |
-| `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (cihaz başına kimlik), `scenes`, `homeAssistant` (bkz. MQTT) |
+| `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (cihaz başına kimlik; `restricted`, `topics`: konu izni), `scenes`, `homeAssistant`, `area` (Alanım) (bkz. MQTT) |
 | `sensors` | Sensör panosu: `collection`, `field`, `name`, `unit`, `deviceClass`, `min`, `max` (eşik uyarısı; bkz. MQTT → Ev otomasyonu) |
 | `replication` | Canlı kopya: `source`, `keepDays` (7), `replicaOf` (`url`, `key`, `intervalSec`), `failover` (`auto`, `afterSec` (120), `witness`, `failback`), `formerPrimary` (bkz. Canlı kopya) |
 
@@ -1823,10 +1823,57 @@ Telefonun kendi MQTT sunucusu vardır; ayrı bir broker gerekmez.
   ekrandaki **DroidServer sahneler** widget'ından (ilk dördü), panelden veya `POST /api/_mqtt/scenes/<ad>` ile çalışır.
 - **Sensör panosu** (`sensors`; Sunucu → **Sensör panosu**, panelde Servisler): koleksiyondaki sayı veya evet/hayır alanı
   için son 6 saat / 24 saat / 7 gün grafiği; `min`/`max` dışındaki yeni değer sağlık uyarısı verir (Telegram, e-posta,
-  bildirim). `GET /api/_sensors?hours=24`.
+  bildirim). Alanım'da **Geçmişi kaydet** seçilen kontroller de burada çizilir (aşağıda). `GET /api/_sensors?hours=24`.
 - **Home Assistant** (`mqtt.homeAssistant.enabled`): Home Assistant'ın MQTT entegrasyonunu telefona bağlayın; sensörler
   keşif mesajlarıyla (`homeassistant/sensor/…/config`, tutulan) kendiliğinden eklenir, değerler her yeni kayıtta
   `droidserver/<koleksiyon>/state` konusuna gider. Listeden çıkarılan sensör Home Assistant'tan da kalkar.
+
+**Alanım (cihazlar ve bölümler):** MQTT ekranındaki **Alanım** (`mqtt.area`) bu sunucunun alanındaki cihazları
+tanımlar: ne olduklarını, işlevlerini ve nasıl kontrol edildiklerini. Adlar sizindir; hiçbir oda ya da cihaz adı
+varsayılmaz. Düzenleme yalnız uygulamadan yapılır.
+
+- **Cihaz:** ad, tür (ışık, LED şerit, anahtar, priz, sensör, ikili sensör, termostat, perde, fan, kilit, vana,
+  nemlendirici, su ısıtıcı, süpürge, siren, alarm paneli, düğme, kamera, hoparlör, televizyon, ev aleti, köprü, diğer),
+  isteğe bağlı açıklama ve işlevler. Cihaz isterse bir **cihaz kimliğine** bağlanır (`login`); o kimlik bağlı değilken
+  istemciler cihazı "bağlı değil" gösterir. Bir köprü (Zigbee2MQTT gibi) tek kimlikle birçok cihaz taşıyabilir.
+- **İşlev ve kontrol:** her işlevin (ışık, LED şerit, anahtar, sensör, ikili sensör, termostat, perde, fan, kilit,
+  vana, nemlendirici, su ısıtıcı, süpürge, siren, alarm paneli, düğme, sayı, seçim, metin, sahne, olay ya da özel işlev)
+  bir veya daha çok kontrolü vardır. Kontrol şekli: anahtar, kaydırıcı, renk, seçim, düğme, metin, değer ya da durum.
+  Kontrolün durum konusu (okunur), isteğe bağlı JSON alanı (`a.b`), komut konusu ve içerik şablonu olur: `{value}`
+  değerin kendisi, renkte ayrıca `{r}` `{g}` `{b}` `{hex}` `{h}` `{s}`; düğmenin içeriği olduğu gibi gider. Işıkta
+  aç/kapa, parlaklık, renk sıcaklığı, renk ve efekt (WS2812 şeritler dahil) hazır gelir; konular elle değiştirilebilir.
+- **Bölümler:** alanı kendi adlandırdığınız bölümlere ayırın. Bölümler alt alta kartlardır; düzenlemede eklenmemiş
+  cihazlar yan yana listelenir ("+" ile eklenir). Cihaz tek bir bölümdedir; bölüme eklenen cihaz o bölümde durduğu
+  sürece alanın genel listesinden çıkar.
+- **Önerilen cihazlar:** Home Assistant MQTT keşfi yayınlayan cihazlar (Zigbee2MQTT, MQTT'si açık ESPHome) türü ve
+  kontrolleriyle hazır önerilir; keşifteki bölüm adı sizdeki bir bölümle aynıysa oraya girer. Keşfi olmayan konular
+  içerikten tahminle önerilir (`on`/`off` anahtar, sayı ölçüm, JSON nesnesinde her alan ayrı ölçüm); ayrıntıları
+  düzenleyicide tamamlayın. Eklenen öneri bir daha çıkmaz. Tasmota'nın kendi keşfi (`tasmota/discovery`) okunmaz,
+  Tasmota cihazları konu önerisi olarak gelir. Home Assistant'a MQTT dışından bağlı cihazlar (ZHA, Wi-Fi
+  entegrasyonları) görünmez.
+- **Geçmiş:** ölçüm, durum, anahtar ve kaydırıcı kontrolünde **Geçmişi kaydet** (`record`; durum konusu gerekir):
+  değer değişince ya da aynı kalsa en geç dakikada bir yazılır (açık/kapalı 1/0), 90 gün saklanır ve yedeğe girer.
+  Sensör panosunda grafik olarak görünür; alt/üst eşik (`alertBelow`, `alertAbove`) dışındaki değer sağlık uyarısı
+  verir.
+- **Konu izni:** cihaz kimliğinde **Yalnız izinli konular** (`restricted`) seçilirse kimlik yalnız Alanım'da kendisine
+  bağlı cihazların konularına (durum ve komut) ve elle eklenen süzgeçlere (`topics`; `+` ve `#` olur) yazar, yalnız
+  onlardan mesaj alır. İzinsiz yayın düşürülür, son mesajlarda "izin yok" görünür. Seçilmeyen kimlik her konuda
+  çalışır. Kendini Home Assistant keşfiyle tanıtan cihaz için `homeassistant/#` ekleyin.
+- **Model:** alan, tutulan mesaj olarak `<eventPrefix>/area` (varsayılan `droidserver/area`) konusuna JSON yayınlanır
+  (`{"v":1,"name":…,"sections":[…],"devices":[…]}`); istemciler bölümleri ve kontrolleri buradan çizer, değerleri
+  cihazların konularından okur. Alan boşsa mesaj silinir.
+
+```json
+"mqtt": { "devices": [{ "name": "esp-salon", "password": "secret:mqtt_device_9f3a1c2b", "restricted": true, "topics": ["homeassistant/#"] }],
+  "area": { "sections": ["Salon"], "devices": [
+    { "id": "serit", "name": "TV arkası", "type": "led_strip", "section": "Salon", "login": "esp-salon",
+      "functions": [{ "id": "isik", "type": "led_strip", "controls": [
+        { "key": "power", "widget": "toggle", "state": "ev/serit", "field": "state", "command": "ev/serit/set", "payload": "{\"state\":\"{value}\"}" },
+        { "key": "brightness", "widget": "slider", "state": "ev/serit", "field": "brightness", "command": "ev/serit/set", "payload": "{\"brightness\":{value}}", "min": 0, "max": 255 } ] }] },
+    { "id": "salon_hava", "name": "Salon havası", "type": "sensor", "section": "Salon", "login": "esp-salon",
+      "functions": [{ "id": "sicaklik", "type": "sensor", "name": "Sıcaklık", "controls": [
+        { "key": "value", "widget": "value", "state": "ev/salon/hava", "field": "temp", "unit": "°C", "deviceClass": "temperature", "record": true, "alertAbove": 28 } ] }] } ] } }
+```
 
 ```json
 "sensors": [{ "collection": "readings", "field": "temp", "name": "Salon", "unit": "°C", "deviceClass": "temperature", "min": 15, "max": 28 }],

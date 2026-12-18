@@ -104,7 +104,7 @@ with **Advanced (JSON)**; both share the same draft, and the draft is saved to `
 | `music` | Music server: `enabled`, `folders` (`name`, `path`: the folder picker's `content://` address or a file path), `users` (`name`, `password` (`secret:`), `admin`), `scanEveryHours` (24), `podcastKeep` (5), `podcastMaxMb` (2048) (see Music server) |
 | `video` | Video: `enabled`, `folders` (`name`, `path`, `access`: `apiKey` or `link`), `scanEveryHours` (24) (see Video) |
 | `dlna` | DLNA media server for smart TVs: `enabled`, `name` (name shown on the TV; server name if empty), `folders` (names of the shared music/video folders; all if empty) (see Video) |
-| `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (per-device credentials), `scenes`, `homeAssistant` (see MQTT) |
+| `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (per-device credentials; `restricted`, `topics`: topic permissions), `scenes`, `homeAssistant`, `area` (My area) (see MQTT) |
 | `sensors` | Sensor dashboard: `collection`, `field`, `name`, `unit`, `deviceClass`, `min`, `max` (threshold alerts; see MQTT → Home automation) |
 | `replication` | Live copy: `source`, `keepDays` (7), `replicaOf` (`url`, `key`, `intervalSec`), `failover` (`auto`, `afterSec` (120), `witness`, `failback`), `formerPrimary` (see Live copy) |
 | `components[].sharedEnv` | true: the component also receives the shared environment variables (its own `env` takes precedence) |
@@ -1853,10 +1853,60 @@ The phone has its own MQTT server; no separate broker is needed.
   screen, the **DroidServer scenes** home screen widget (first four), the panel or `POST /api/_mqtt/scenes/<name>`.
 - **Sensor dashboard** (`sensors`; Server → **Sensor dashboard**, Services in the panel): a 6-hour / 24-hour / 7-day chart
   for a number or yes/no field of a collection; a new value outside `min`/`max` raises a health alert (Telegram, e-mail,
-  notification). `GET /api/_sensors?hours=24`.
+  notification). Controls with **Record history** in My area are charted here too (see below). `GET /api/_sensors?hours=24`.
 - **Home Assistant** (`mqtt.homeAssistant.enabled`): connect Home Assistant's MQTT integration to the phone; sensors are added
   automatically with discovery messages (`homeassistant/sensor/…/config`, retained) and values go to
   `droidserver/<collection>/state` on every new record. A sensor removed from the list disappears from Home Assistant too.
+
+**My area (devices and sections):** **My area** on the MQTT screen (`mqtt.area`) describes the devices in this
+server's area: what they are, their functions and how they are controlled. The names are yours; no room or device name
+is assumed. Editing happens only in the app.
+
+- **Device:** name, type (light, LED strip, switch, outlet, sensor, binary sensor, thermostat, cover, fan, lock, valve,
+  humidifier, water heater, vacuum, siren, alarm panel, button, camera, speaker, television, appliance, bridge, other),
+  an optional description and functions. A device can be linked to a **device login** (`login`); while that login is
+  not connected, clients show the device as "not connected". A bridge (such as Zigbee2MQTT) can carry many devices with
+  one login.
+- **Function and control:** each function (light, LED strip, switch, sensor, binary sensor, thermostat, cover, fan,
+  lock, valve, humidifier, water heater, vacuum, siren, alarm panel, button, number, select, text, scene, event or a
+  custom function) has one or more controls. Control types: toggle, slider, color, select, button, text, value or
+  state. A control has a state topic (read), an optional JSON field (`a.b`), a command topic and a payload template:
+  `{value}` is the value itself, colors also take `{r}` `{g}` `{b}` `{hex}` `{h}` `{s}`; a button sends its payload as
+  is. Lights come with on/off, brightness, color temperature, color and effects (WS2812 strips included); the topics
+  can be changed by hand.
+- **Sections:** split the area into sections you name yourself. Sections are cards stacked vertically; while editing,
+  unassigned devices are listed side by side (add them with "+"). A device lives in one section; while it is in a
+  section it leaves the area's general list.
+- **Suggested devices:** devices that publish Home Assistant MQTT discovery (Zigbee2MQTT, ESPHome with MQTT enabled) are
+  suggested ready-made with their type and controls; if the area name in the discovery matches one of your sections, the
+  device goes there. Topics without discovery are suggested by guessing from the payload (`on`/`off` a switch, a number
+  a reading, each field of a JSON object a separate reading); complete the details in the editor. An added suggestion
+  does not come back. Tasmota's own discovery (`tasmota/discovery`) is not read; Tasmota devices come as topic
+  suggestions. Devices connected to Home Assistant other than over MQTT (ZHA, Wi-Fi integrations) do not appear.
+- **History:** **Record history** on a reading, state, toggle or slider control (`record`; needs a state topic): the
+  value is written when it changes, or at least once a minute if it stays the same (on/off as 1/0), kept for 90 days and
+  included in backups. It is charted on the sensor dashboard; a value outside the lower/upper threshold (`alertBelow`,
+  `alertAbove`) raises a health alert.
+- **Topic permissions:** with **Allowed topics only** (`restricted`) on a device login, the login can publish only to
+  the topics (state and command) of the devices linked to it in My area and to filters added by hand (`topics`; `+` and
+  `#` allowed), and receives messages only from those. A publish that is not allowed is dropped and shows as "not
+  allowed" in recent messages. A login without this option works on every topic. For a device that announces itself
+  with Home Assistant discovery, add `homeassistant/#`.
+- **Model:** the area is published as a retained JSON message on `<eventPrefix>/area` (default `droidserver/area`)
+  (`{"v":1,"name":…,"sections":[…],"devices":[…]}`); clients draw sections and controls from it and read values from
+  the devices' topics. When the area is empty the message is cleared.
+
+```json
+"mqtt": { "devices": [{ "name": "esp-living", "password": "secret:mqtt_device_9f3a1c2b", "restricted": true, "topics": ["homeassistant/#"] }],
+  "area": { "sections": ["Living room"], "devices": [
+    { "id": "strip", "name": "Behind the TV", "type": "led_strip", "section": "Living room", "login": "esp-living",
+      "functions": [{ "id": "light", "type": "led_strip", "controls": [
+        { "key": "power", "widget": "toggle", "state": "home/strip", "field": "state", "command": "home/strip/set", "payload": "{\"state\":\"{value}\"}" },
+        { "key": "brightness", "widget": "slider", "state": "home/strip", "field": "brightness", "command": "home/strip/set", "payload": "{\"brightness\":{value}}", "min": 0, "max": 255 } ] }] },
+    { "id": "living_air", "name": "Living room air", "type": "sensor", "section": "Living room", "login": "esp-living",
+      "functions": [{ "id": "temperature", "type": "sensor", "name": "Temperature", "controls": [
+        { "key": "value", "widget": "value", "state": "home/living/air", "field": "temp", "unit": "°C", "deviceClass": "temperature", "record": true, "alertAbove": 28 } ] }] } ] } }
+```
 
 ```json
 "sensors": [{ "collection": "readings", "field": "temp", "name": "Living room", "unit": "°C", "deviceClass": "temperature", "min": 15, "max": 28 }],
