@@ -2,7 +2,7 @@
 
 **Türkçe** | [English](PRIVACY.en.md)
 
-Yayıncı: plyGround · Son güncelleme: 14 Aralık 2026
+Yayıncı: plyGround · Son güncelleme: 22 Aralık 2026
 
 DroidServer telefonunuzda çalışan bir sunucudur. Geliştirici hiçbir veri toplamaz: uygulamada analiz, reklam, hata
 raporu gönderme veya kullanım takibi yoktur. Sunucunuzun verileri (kayıtlar, dosyalar, kullanıcı hesapları, loglar,
@@ -71,6 +71,10 @@ adres veya GitHub deposu).
 - **DroidServer Runner:** ayrı olarak kurduğunuz Runner uygulaması varsa SIM'den SMS ve container'lar onunla çalışır.
   DroidServer ile Runner arasındaki iletişim telefonun içinde kalır. Container imajları, belirttiğiniz imaj deposundan
   (Docker Hub, GHCR, Quay…) Runner tarafından indirilir.
+- **DroidServer Remote:** Remote'u açıp bir istemci eşleştirirseniz o istemci, açtığınız erişim yollarından telefona
+  uçtan uca şifreli bir kanalla bağlanır; aradaki aktarıcılar (Cloudflare, playit) içeriği göremez. Eşleştirilmiş
+  istemcilerin adı, açık anahtarı, eklenme ve son görülme zamanı ile sunucunun anahtarı yalnız telefonda tutulur; konfigürasyon
+  dosyasına yazılmaz.
 
 Sırlar (API anahtarları, parolalar, token'lar) telefonun şifreli deposunda tutulur ve konfigürasyon dosyasına ya da
 yedeklere yazılmaz.

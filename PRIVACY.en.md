@@ -2,7 +2,7 @@
 
 [Türkçe](PRIVACY.md) | **English**
 
-Publisher: plyGround · Last updated: 14 December 2026
+Publisher: plyGround · Last updated: 22 December 2026
 
 DroidServer is a server that runs on your phone. The developer collects no data: the app has no analytics, ads, crash
 report uploads or usage tracking. Your server's data (records, files, user accounts, logs, backups) stays on your phone;
@@ -73,6 +73,10 @@ webhooks and the live replica (your own servers), SMS (see below), packages (the
 - **DroidServer Runner:** if you install the separate Runner app, SMS from the SIM and containers run through it.
   Communication between DroidServer and Runner stays inside the phone. Container images are downloaded by Runner from
   the image registry you specify (Docker Hub, GHCR, Quay…).
+- **DroidServer Remote:** if you turn Remote on and pair a client, that client connects to the phone over the access
+  paths you opened through an end-to-end encrypted channel; relays in between (Cloudflare, playit) cannot read the
+  content. The paired clients' names, public keys, pairing and last-seen times and the server's key are kept only on the phone
+  and are not written to the configuration file.
 
 Secrets (API keys, passwords, tokens) are kept in the phone's encrypted store and are never written to the
 configuration file or to backups.

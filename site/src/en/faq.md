@@ -70,7 +70,7 @@ No. The moment the trial started is stored with your Google account.
 ### Where do I get DroidServer?
 
 For now DroidServer is distributed only on [Google Play](https://play.google.com/store/apps/details?id=com.plyg.droidserver); updates and components come from there too. The
-companion apps [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) and [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) are free and installed from GitHub.
+companion apps [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) , [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) and [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest) are free and installed from GitHub.
 
 ### Why doesn't the Play version send SMS from the SIM or run Docker containers by itself?
 

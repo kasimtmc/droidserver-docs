@@ -157,15 +157,19 @@ manage the server remotely with the bot's `/status`, `/backup`, `/logs`, `/start
 
 ![Setting up a Minecraft server](../img/en/minecraft.jpg)
 
-## 14. DroidServer Player and Runner
+## 14. DroidServer Player, Runner and Remote
 
-Two free companion apps are installed from GitHub:
+Three free companion apps are installed from GitHub:
 
 - **[DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest):** a player for DroidServer's music and videos. It runs on Android and Linux, with
   background playback, continue watching and downloads for listening without internet.
 - **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** does two things Google Play's rules don't allow the Play app to do: sending SMS from
   the SIM automatically and running Docker images as containers. When Runner is installed, the SMS and container options
   appear in DroidServer; otherwise there is only an info card at the bottom of the Status screen.
+- **[DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest):** connects to the phone from outside your home over an end-to-end encrypted
+  channel. It shows and controls your MQTT devices in My area by section and watches messages live. Cloudflare or
+  playit in between cannot read the content. It runs on Android and Linux. On the phone, open Server → **DroidServer
+  Remote**, tap "Create pairing code" and paste the text into "Add server" in Remote; only devices you pair can connect.
 
 ![Add app: running as a container in Runner](../img/en/container.jpg)
 

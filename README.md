@@ -107,6 +107,7 @@ yer tutucu anahtar yerine yeni üretilmiş bir anahtarla). Sonrasında **Sunucu*
 | `video` | Video: `enabled`, `folders` (`name`, `path`, `access`: `apiKey` ya da `link`), `scanEveryHours` (24) (bkz. Video) |
 | `dlna` | Akıllı TV'ler için DLNA medya sunucusu: `enabled`, `name` (TV'de görünen ad; boşsa sunucu adı), `folders` (paylaşılan müzik/video klasörlerinin adları; boşsa hepsi) (bkz. Video) |
 | `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (cihaz başına kimlik; `restricted`, `topics`: konu izni), `scenes`, `homeAssistant`, `area` (Alanım) (bkz. MQTT) |
+| `remote` | DroidServer Remote: `enabled`, `port` (8885), `onlyPaired` |
 | `sensors` | Sensör panosu: `collection`, `field`, `name`, `unit`, `deviceClass`, `min`, `max` (eşik uyarısı; bkz. MQTT → Ev otomasyonu) |
 | `replication` | Canlı kopya: `source`, `keepDays` (7), `replicaOf` (`url`, `key`, `intervalSec`), `failover` (`auto`, `afterSec` (120), `witness`, `failback`), `formerPrimary` (bkz. Canlı kopya) |
 
@@ -1894,6 +1895,30 @@ curl -X POST -H "Authorization: Bearer <anahtar>" -d '{"topic":"ev/salon/lamba",
 ```
 
 Durum: `GET /_mqtt` (bağlı cihazlar, abonelikleri, son mesajlar ve sonuçları). Uygulamadaki ekran da aynısını gösterir.
+
+### DroidServer Remote
+
+Sunucu → **DroidServer Remote**: ücretsiz [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
+uygulaması (Android ve Linux) evin dışından telefona **uçtan uca şifreli** bir kanalla bağlanır. Alanım'daki cihazları
+bölümleriyle gösterir ve kontrol eder, MQTT mesajlarını canlı izler, komut gönderir. Aradaki Cloudflare ya da playit
+içeriği göremez. Alanım için DroidServer 1.2 ve Remote 0.2 ya da üstü gerekir.
+
+- **Kanal:** TCP portu 8885 (`remote.port`); yerel ağ, doğrudan erişim, playit ve Tailscale bu portu kullanır.
+  Cloudflare'de WebSocket'tir (`wss://<adres>/remote`). Remote varsayılan olarak her açık erişim yolundan ulaşılır.
+- **Eşleştirme:** "Eşleştirme kodu oluştur"a dokunun, "Metni kopyala" ile aldığınız metni Remote'ta "Sunucu ekle"ye
+  yapıştırın. Kod 10 dakika geçerlidir ve bir kez kullanılır. İstemcinin anahtarı kendi cihazında üretilir ve orada
+  kalır; yalnız eşleştirilmiş istemciler bağlanabilir. Listeden iptal edilen istemcinin açık bağlantısı hemen kapanır.
+- **İnternetten MQTT'ye yalnız eşleştirilmiş istemci** (`remote.onlyPaired`): açıkken MQTT'ye internetten yalnız bu
+  kanaldan bağlanılır; MQTT'nin TLS portu ve `wss://<adres>/mqtt` internetten kapanır (yerel ağ ve Tailscale
+  etkilenmez). Güvence uygulamanın kendisi değil, eşleştirilmiş anahtardır: kayıtsız bir anahtar reddedilir.
+- **Şifreleme:** [Noise](https://noiseprotocol.org/) `IK` (`25519`, `ChaChaPoly`, `BLAKE2s`). Uçtan uca şifrelemenin
+  ucu DroidServer'dır: ESP gibi cihazlar broker'a yine yerel ağdan bağlanır. Sunucunun ve istemcilerin anahtarları
+  konfigürasyonda değil, telefonda durur.
+- MQTT kapalıysa Remote bağlanır ama gösterecek cihaz olmaz.
+
+```json
+"remote": { "enabled": true, "port": 8885, "onlyPaired": true }
+```
 
 ### Ağ sürücüsü (WebDAV)
 

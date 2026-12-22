@@ -105,6 +105,7 @@ with **Advanced (JSON)**; both share the same draft, and the draft is saved to `
 | `video` | Video: `enabled`, `folders` (`name`, `path`, `access`: `apiKey` or `link`), `scanEveryHours` (24) (see Video) |
 | `dlna` | DLNA media server for smart TVs: `enabled`, `name` (name shown on the TV; server name if empty), `folders` (names of the shared music/video folders; all if empty) (see Video) |
 | `mqtt` | MQTT (IoT): `enabled`, `port` (1883), `plain`, `tls`, `tlsPort` (8883), `username`, `password` (`secret:`), `routes` (`topic`, `collection`, `valueField`, `topicField`), `events`, `eventPrefix`, `maxClients`, `devices` (per-device credentials; `restricted`, `topics`: topic permissions), `scenes`, `homeAssistant`, `area` (My area) (see MQTT) |
+| `remote` | DroidServer Remote: `enabled`, `port` (8885), `onlyPaired` |
 | `sensors` | Sensor dashboard: `collection`, `field`, `name`, `unit`, `deviceClass`, `min`, `max` (threshold alerts; see MQTT → Home automation) |
 | `replication` | Live copy: `source`, `keepDays` (7), `replicaOf` (`url`, `key`, `intervalSec`), `failover` (`auto`, `afterSec` (120), `witness`, `failback`), `formerPrimary` (see Live copy) |
 | `components[].sharedEnv` | true: the component also receives the shared environment variables (its own `env` takes precedence) |
@@ -1928,6 +1929,31 @@ curl -X POST -H "Authorization: Bearer <key>" -d '{"topic":"home/lamp","payload"
 
 Status: `GET /_mqtt` (connected devices, their subscriptions, recent messages and their results). The app screen shows
 the same.
+
+### DroidServer Remote
+
+Server → **DroidServer Remote**: the free [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
+app (Android and Linux) connects to the phone from outside your home over an **end-to-end encrypted** channel. It shows
+and controls the devices in My area by section, watches MQTT messages live and sends commands. Cloudflare or playit in
+between cannot read the content. My area needs DroidServer 1.2 and Remote 0.2 or later.
+
+- **Channel:** TCP port 8885 (`remote.port`); the local network, direct access, playit and Tailscale use this port.
+  On Cloudflare it is a WebSocket (`wss://<address>/remote`). By default Remote is reachable over every open access path.
+- **Pairing:** tap "Create pairing code" and paste the text you get with "Copy text" into "Add server" in Remote. The
+  code works once and for 10 minutes. The client's key is generated on its own device and stays there; only paired
+  clients can connect. Revoking a client in the list closes its open connection at once.
+- **Only paired clients reach MQTT from the internet** (`remote.onlyPaired`): when on, MQTT is reachable from the
+  internet only through this channel; MQTT's TLS port and `wss://<address>/mqtt` close to the internet (the local
+  network and Tailscale are not affected). The guarantee is the paired key, not the app itself: an unknown key is
+  rejected.
+- **Encryption:** [Noise](https://noiseprotocol.org/) `IK` (`25519`, `ChaChaPoly`, `BLAKE2s`). The end-to-end
+  encryption ends at DroidServer: devices such as ESPs still connect to the broker over the local network. The server's
+  and the clients' keys are kept on the phone, not in the configuration.
+- If MQTT is off, Remote connects but has no devices to show.
+
+```json
+"remote": { "enabled": true, "port": 8885, "onlyPaired": true }
+```
 
 ### Network drive (WebDAV)
 

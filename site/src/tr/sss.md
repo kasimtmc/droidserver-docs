@@ -70,7 +70,7 @@ Hayır. Denemenin başladığı an Google hesabınızla bağlantılı olarak sak
 ### DroidServer nereden kurulur?
 
 DroidServer şimdilik yalnızca [Google Play](https://play.google.com/store/apps/details?id=com.plyg.droidserver)'den dağıtılıyor; güncellemeler ve bileşenler de oradan gelir.
-Eşlik uygulamaları [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) ve [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) ücretsizdir ve GitHub'dan kurulur.
+Eşlik uygulamaları [DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest) , [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest) ve [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest) ücretsizdir ve GitHub'dan kurulur.
 
 ### SIM'den SMS ve Docker container'ları neden doğrudan Play sürümünde yok?
 

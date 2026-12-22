@@ -155,15 +155,19 @@ telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yön
 
 ![Minecraft sunucusu kurulumu](../img/tr/minecraft.jpg)
 
-## 14. DroidServer Player ve Runner
+## 14. DroidServer Player, Runner ve Remote
 
-İki ücretsiz eşlik uygulaması GitHub'dan kurulur:
+Üç ücretsiz eşlik uygulaması GitHub'dan kurulur:
 
 - **[DroidServer Player](https://github.com/kasimtmc/droidserver-player/releases/latest):** DroidServer'ın müziği ve videoları için çalar. Android ve Linux'ta çalışır; arka
   planda çalma, izlemeye devam ve internetsiz dinlemek için indirme.
 - **[DroidServer Runner](https://github.com/kasimtmc/droidserver-runner/releases/latest):** Google Play kurallarının Play uygulamasına izin vermediği iki işi yapar: SIM'den
   kendiliğinden SMS gönderme ve Docker imajlarını container olarak çalıştırma. Runner kuruluysa DroidServer'da SMS ve
   container seçenekleri görünür; kurulu değilse Durum ekranının altında yalnızca bilgi kartı vardır.
+- **[DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest):** evin dışından telefona uçtan uca şifreli bir kanalla bağlanır. Alanım'daki
+  MQTT cihazlarınızı bölümleriyle gösterir ve kontrol eder, mesajları canlı izler. Aradaki Cloudflare ya da playit
+  içeriği göremez. Android ve Linux'ta çalışır. Telefonda Sunucu → **DroidServer Remote**'u açıp "Eşleştirme kodu
+  oluştur"a dokunun, metni Remote'ta "Sunucu ekle"ye yapıştırın; yalnız eşleştirdiğiniz cihazlar bağlanabilir.
 
 ![Uygulama ekle: Runner'da container olarak çalıştırma](../img/tr/container.jpg)
 
