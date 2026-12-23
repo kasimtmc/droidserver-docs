@@ -166,13 +166,13 @@ already writes the file in the current format (noted in the Summary step).
 **Secrets:** API keys and the JWT secret are not kept as plain text in `server.json`. When saving
 (and when upgrading the file version, including history copies), the app encrypts the values with an Android Keystore key and
 moves them to `SecretStore`, writing `"secret:<name>"` to the file; references are resolved at deploy time. To see the key,
-use the wizard's Security step or the **Client access / token** button on the Status screen.
+use Server › Access and security › API keys and authentication or the **Client access / token** button on the Status screen.
 Component environment variables can also hold references; the wizard stores the tunnel token (`TUNNEL_TOKEN`) and the DuckDNS token
 (`access.direct.ddns.token`) this way.
 
 ### Ready-made apps
 
-Wizard → Collections → **Ready-made app** (or Profiles → New profile → Start) sets up a working app
+Server › Data and API › Collections › **Ready-made app** (or Server › Advanced › Profiles › New profile › Start) sets up a working app
 in one tap: collections, relations, rules, optional sample records and a single-page website that uses the API
 (sample data and the site are installed after the deploy).
 
@@ -189,7 +189,7 @@ added only to empty collections; if the site is selected, `files/www/index.html`
 ### Packages
 
 A package carries a ready-made app or an add-on in one file: collections, rules, views, automations, forms, pages,
-dashboards, scripts and sample data. In the app Server → Data and API → **Ready-made setups** (ready-made apps on top, packages below), in the panel Configuration → Packages, on the
+dashboards, scripts and sample data. In the app Server › Data and API › **Ready-made setups** (ready-made apps on top, packages below), in the panel Configuration → Packages, on the
 command line `package install`. Source: a file (`.zip`), an address (`https://…/package.zip`) or a GitHub repository
 (`owner/repo`, branch; the archive's top folder is stripped).
 
@@ -291,10 +291,10 @@ against the current one, and selecting two versions shows the diff between them;
 provides `curl` examples prepared with the real key for each collection and sends test requests from the device.
 If user accounts are enabled, the **Users** screen lists the running server's accounts: search by e-mail, account
 creation, password reset (no e-mail is sent; you pass the new password to the user yourself, and all their sessions are signed out),
-making admin, the verified flag and deletion. If the static site is enabled, a zip is uploaded from the Server → Website → **Static site** screen
+making admin, the verified flag and deletion. If the static site is enabled, a zip is uploaded from the Server › Website › **Static site** screen
 (it replaces the old one, no redeploy needed) or the site is removed. The **Status** screen shows storage usage
 (database, uploaded files, site, free space on the phone). On the **Scripts** screen, .js files under `files/scripts/`
-are written (sample script, syntax check, "Save and deploy"). On the **Backups** screen, backups are taken,
+are written (sample script, syntax check, "Save and apply"). On the **Backups** screen, backups are taken,
 exported and restored, and the folder that backups are automatically copied to is chosen. The Status screen shows a request
 chart for the last hour, the battery state and (if enabled) the web panel pairing code; a notification is sent if the battery exceeds 45 °C.
 
@@ -338,7 +338,7 @@ give the same result (no PostGIS: a latitude/longitude range first, then an appr
 mille up to 1000 km). Points on both sides of the 180th meridian are found. Location fields cannot be used in `sort`,
 `eq` or aggregates, and cannot be unique or indexed. In the panel, Records → **Map** shows located records on an
 OpenStreetMap map; when editing a record, fill it with **pick on map**, **Phone location** (when location is on in the
-phone features) or **This device's location**. In the app: Server → **Map**. Forms show a `lat,lng` text box. The SDKs
+phone features) or **This device's location**. In the app: Server › Data and API › **Map**. Forms show a `lat,lng` text box. The SDKs
 have a `GeoPoint` type.
 
 **Field rules and computed fields:** in the wizard, a field's "Rules and calculation" section takes a format for text
@@ -452,7 +452,7 @@ e-mails an 8-digit, single-use code valid for 10 minutes (the response is the sa
 sign in with `POST /auth/login-code {email, code}`, and the e-mail counts as verified. If `emailLoginUrl` is set, the e-mail
 also includes a `?email=…&code=…` link to your client's page.
 
-**Sign-in by SMS** (`auth.users.smsLogin`; Wizard → Users → Sign-in by SMS): users sign in with their phone number,
+**Sign-in by SMS** (`auth.users.smsLogin`; Server › Data and API › Users › Settings › Sign-in by SMS): users sign in with their phone number,
 without a password. The code is sent through the SMS way set in Phone features (provider, SIM or confirmed SIM), so
 Phone features → **Send SMS** must be on; allowed country codes and the daily SMS limit from there apply.
 
@@ -477,8 +477,8 @@ an authenticator code in addition to the pairing code; the key is generated on t
 ### Linking Telegram, sign-in and messages
 
 A free, automatic way to message your users: no SIM, SMS provider or permission needed (it works in the Play version
-too), and no incoming connection to the phone (the bot is polled). Server → Users → Settings → **Telegram**
-(Server → Messages and notifications → **Telegram** shows the state of both bots and leads to each one's settings):
+too), and no incoming connection to the phone (the bot is polled). Server › Data and API › Users › Settings › **Telegram**
+(Server › Messages and notifications › **Telegram** shows the state of both bots and leads to each one's settings):
 
 1. In Telegram, send `/newbot` to @BotFather and create a new bot. It must be separate from the health alerts bot: only
    one listener can receive a bot's messages at a time, and the same token is rejected by validation.
@@ -518,7 +518,7 @@ Telegram), in automations the `telegram` action. In the client SDKs `auth.telegr
 
 ### Passkey sign-in
 
-Wizard → Security → **Sign in with a passkey** (`auth.passkeys`): sign in with the phone's or computer's lock (fingerprint,
+Server › Access and security › Web panel › **Sign in with a passkey** (`auth.passkeys`): sign in with the phone's or computer's lock (fingerprint,
 face, PIN) or a security key instead of a password. Users add passkeys to their accounts, you add them to the web panel.
 
 - **A domain name is required:** WebAuthn is bound to a domain (`rpId`) and works only over HTTPS; **it doesn't work with a
@@ -555,7 +555,7 @@ await ds.auth.loginWithPasskey();
 
 ### Quotas
 
-`auth.users.quotas` (Users → Quotas in the wizard) puts upper limits on each user; a limit left empty is unlimited,
+`auth.users.quotas` (Server › Data and API › Users › Settings › Quotas) puts upper limits on each user; a limit left empty is unlimited,
 and users with the admin role and API keys are exempt:
 
 | Setting | Meaning | When exceeded |
@@ -617,7 +617,7 @@ subscription events.
 
 ### Views and reports
 
-Publish a read-only list or summary without changing the collection or its rules (Wizard → Collections →
+Publish a read-only list or summary without changing the collection or its rules (Server › Data and API › Collections ›
 **Views and reports**). A view contains selected columns of the collection, one step further over a relation (`customer.name`),
 a fixed condition and a sort order; a report view returns counts, sums and averages (optionally grouped) instead of records.
 Who can see it is chosen in the view: everyone, signed-in users, or the admin (+ selected roles).
@@ -746,7 +746,7 @@ web panel: the **Template** button.
 fields this is one `/batch` request (all or nothing, each record with its own rule); in a collection with file fields
 `/batch` isn't available, so the records are sent one by one.
 
-**Conditional rules:** when a condition is added to a rule (Wizard → Collection → Who can do what? → "condition"), even if the rule
+**Conditional rules:** when a condition is added to a rule (Server › Data and API › Collections › collection › Who can do what? › "condition"), even if the rule
 allows it, only records matching the condition are accessible. The condition uses the list filter syntax, with `&` for AND (except `like`):
 
 ```json
@@ -777,8 +777,8 @@ in full.
 
 ### Custom roles
 
-Define your own roles besides user (`user`) and admin (`admin`): Wizard → Users → **Roles**
-(`auth.users.roles`). You assign a role in Server → Users (or in the panel, or with `PATCH /auth/users/{id} {"role":"editor"}`);
+Define your own roles besides user (`user`) and admin (`admin`): Server › Data and API › Users › Settings › **Roles**
+(`auth.users.roles`). You assign a role in Server › Data and API › Users (or in the panel, or with `PATCH /auth/users/{id} {"role":"editor"}`);
 what it can do is chosen per operation in the collection's rules (**Also:** editor):
 
 ```json
@@ -795,7 +795,7 @@ off. In script endpoints use `routerAdd("GET", "/rapor", fn, "role:editor")` (th
 
 ### Teams
 
-For groups such as a family, a crew or a branch: Wizard → Users → **Teams** (`auth.users.teams`). Users create teams
+For groups such as a family, a crew or a branch: Server › Data and API › Users › Settings › **Teams** (`auth.users.teams`). Users create teams
 (the creator becomes the **owner**; with `allowCreate: false` only the admin can create them), and the owner adds members
 by email. When the **Team members see and edit** preset is chosen on a collection, a `team` relation field is added
 (`teamField`) and the `team` rule applies:
@@ -823,7 +823,7 @@ curl -X DELETE -H "Authorization: Bearer <token>" .../api/teams/1/members/<own i
 
 Team roles are `owner` (adds/removes members, gives roles, renames, deletes) and `member`; the team's last owner can't
 leave. Members see each other's email. In the SDK: `ds.teams.create("Home")`, `ds.teams.addMember(id, { email })`. In the
-app, Server → **Teams** shows all teams as admin. A condition can also be added to the `team` rule (`status=open`).
+app, Server › Data and API › **Teams** shows all teams as admin. A condition can also be added to the `team` rule (`status=open`).
 
 ### Encrypted fields
 
@@ -832,7 +832,7 @@ backups and the live copy, and is returned in plain form by the API (subject to 
 a backup file leaks, data such as national ID numbers, phone numbers and addresses can't be read.
 
 - The key is generated with the first encrypted field and kept in the phone's encrypted storage (`database.fieldKey`: `secret:field_key`);
-  it is **not included in backups**. Save it to a password manager via Wizard → Database → **Field encryption** → *Copy key*;
+  it is **not included in backups**. Save it to a password manager via Server › Advanced › Database › **Field encryption** › *Copy key*;
   when restoring the backup on another phone, use *Enter an existing key* there. A restore with the wrong key is rejected.
 - Encrypted fields can't be filtered, sorted, aggregated or searched; they can't be unique or indexed, or be used in conditions or
   computed fields (the same value encrypts differently every time).
@@ -840,7 +840,7 @@ a backup file leaks, data such as national ID numbers, phone numbers and address
 
 ### Social sign-in (Google, GitHub)
 
-Wizard → Users → Social sign-in: the client ID and secret of your own OAuth app (the secret goes in encrypted storage),
+Server › Data and API › Users › Settings › Social sign-in: the client ID and secret of your own OAuth app (the secret goes in encrypted storage),
 the server's browser-facing address (`publicUrl`, e.g. a DuckDNS + Let's Encrypt address) and the allowed redirect URLs.
 The callback URL to register with the provider is shown in the app: `<publicUrl>/api/auth/oauth/<google|github>/callback`.
 
@@ -860,7 +860,7 @@ in the URL instead of a token. A mobile app can use a custom-scheme URL (`uygula
 
 ### Web push notifications
 
-Wizard → Users → Web push: when turned on, a VAPID key pair is generated on the phone (the private key goes in encrypted storage). When a user
+Server › Messages and notifications › Push notifications: when turned on, a VAPID key pair is generated on the phone (the private key goes in encrypted storage). When a user
 allows notifications in your web app, the browser's subscription is linked to their account; the server sends notifications to
 that browser (even when the tab is closed). The content is encrypted with the browser's key (RFC 8291, `aes128gcm`), and the request is signed with VAPID
 (RFC 8292); the push service (Google, Mozilla, Apple) can't see the content.
@@ -946,7 +946,7 @@ before the server stops (this phone's pg_restore must read it), the app stops, t
 as the app's user, and once the server data and folders are restored the live database is replaced with it. If it fails
 midway the live one is untouched.
 
-- **Scheduled backup** (`backup`; Server › Maintenance and developer › Backups or Wizard → Database): uses the phone's clock; backups go to `files/backups/` and the newest `keep` are retained
+- **Scheduled backup** (`backup`; Server › Maintenance and developer › Backups): uses the phone's clock; backups go to `files/backups/` and the newest `keep` are retained
   (manual and pre-restore backups are not deleted). If you pick a folder in Server › Maintenance and developer › Backups (Drive, SD card …), a copy of
   each backup is written there too.
 - **Restore:** the backup is first validated end to end (format, configuration, record counts, safe file names), a backup
@@ -955,7 +955,7 @@ midway the live one is untouched.
   backup's configuration is saved, but the database setting stays this phone's. When restored to a new phone, secrets
   (API key etc.) are not in the store, so they are regenerated in the Security step.
 
-**Cloud backup** (Server › Maintenance and developer › Backups or Wizard → Database): scheduled (and optionally manual) backups are encrypted on the phone
+**Cloud backup** (Server › Maintenance and developer › Backups): scheduled (and optionally manual) backups are encrypted on the phone
 and uploaded as `.dsbk` to WebDAV (Nextcloud, ownCloud, Synology) or S3-compatible storage (Backblaze B2, Cloudflare R2,
 MinIO, AWS); the last `keep` are kept in the store.
 
@@ -966,7 +966,7 @@ MinIO, AWS); the last `keep` are kept in the store.
   opened. The storage password/secret key and the encryption passphrase are kept in the encrypted store (`secret:` reference).
 - S3 requests are signed with AWS Signature V4 (path-style address: `endpoint/bucket/prefix/name`); WebDAV uses basic
   authentication (an app password is recommended on Nextcloud), and the folder is created if missing.
-- Moving to a new phone: install the app, enter the same cloud settings and encryption passphrase in the Wizard and save,
+- Moving to a new phone: install the app, enter the same cloud settings and encryption passphrase in Server › Maintenance and developer › Backups and save,
   then Server › Maintenance and developer › Backups → **List backups in the cloud** → **Download and restore**. "Test connection" checks the settings right away.
 
 ```json
@@ -1043,11 +1043,11 @@ curl -H "Authorization: Bearer <admin key>" "http://<phone>:8080/api/_audit?acti
 curl -H "Authorization: Bearer <admin key>" -o denetim.csv "http://<phone>:8080/api/_audit?format=csv"
 ```
 
-In the app: Server → **Audit log** (search, CSV sharing); in the panel: the **Audit** tab.
+In the app: Server › Access and security › **Audit log** (search, CSV sharing); in the panel: the **Audit** tab.
 
 ### Health alerts
 
-Wizard → General → **Health alerts** (on by default, with phone notifications). Checked every 30 seconds while the server
+Server › Messages and notifications › **Health alerts** (on by default, with phone notifications). Checked every 30 seconds while the server
 is running:
 
 | Alert | When | Critical |
@@ -1073,7 +1073,7 @@ tap **Find chat**; test right away with **Send test**.
             "quietHours": { "from": "23:00", "to": "07:00" } }
 ```
 
-Ongoing problems and recent alerts: Server → **Health alerts** (test alerts are sent from here too), the top of the
+Ongoing problems and recent alerts: Server › Messages and notifications › **Health alerts** (test alerts are sent from here too), the top of the
 **Metrics** tab in the panel, and `GET /api/_alerts` and `POST /api/_alerts/test` (admin) in the API.
 
 **Management from Telegram:** the same bot accepts commands from the `alerts.telegram.adminChatId` chat (**Admin chat**
@@ -1093,7 +1093,7 @@ down; `/startserver` doesn't work after that.
 
 ### Firewall
 
-Wizard → Security → **Firewall**:
+Server › Access and security › **Firewall**:
 
 - **Blocked addresses**: a single IP or range (`203.0.113.7`, `10.0.0.0/8`, `2001:db8::/32`); requests from these addresses
   get 403.
@@ -1108,7 +1108,7 @@ Wizard → Security → **Firewall**:
 ```
 
 Addresses with too many failed authentication attempts (`server.limits.authFailures`) are banned for a period. Banned
-addresses appear on the Server → **Firewall** screen and in the panel's **Audit** tab; from there a ban can be lifted or an
+addresses appear on the Server › Access and security › **Firewall** screen and in the panel's **Audit** tab; from there a ban can be lifted or an
 address banned manually. Bans survive redeploys, and every ban and unban is written to the audit log.
 
 ```bash
@@ -1175,7 +1175,7 @@ onAfterCreate("orders", (record, ctx) => ctx.jobs.enqueue("fatura", { order: rec
   the same key exists, no new one is added. At most `scripts.jobs.concurrency` (2) jobs run at once, `concurrency` per type.
 - Jobs run **at least once**: if the app closes while a job is running, it is requeued on startup; running the same job
   twice must be harmless. Finished jobs are deleted after `scripts.jobs.keepDays` (7) days.
-- List, rerun, cancel: Server → **Background jobs**, the **Jobs** tab in the panel, or
+- List, rerun, cancel: Server › Maintenance and developer › **Background jobs**, the **Jobs** tab in the panel, or
   `GET /api/_jobs?status=failed`, `POST /api/_jobs` (`{"name":"fatura","data":{…}}`), `POST /api/_jobs/{id}/retry`,
   `POST /api/_jobs/{id}/cancel` (admin; written to the audit log).
 
@@ -1256,7 +1256,7 @@ between connecting and fetching. The Dart and Swift clients are compiled and run
 
 ### E-mail: verification and password reset
 
-With `email.enabled` (Wizard → Users → E-mail sending; presets for Gmail, Outlook, Yandex, iCloud and "Send test"), the
+With `email.enabled` (Server › Messages and notifications › E-mail; presets for Gmail, Outlook, Yandex, iCloud and "Send test"), the
 server sends e-mail over SMTP. It is a small dependency-free SMTP client: encrypted connection via SSL (465) or STARTTLS
 (587), the server certificate and name are verified, and the password is never sent over an unencrypted connection. Gmail
 and Outlook require an **app password**, not the account password.
@@ -1280,7 +1280,7 @@ endpoints. With `requireVerified` on, unverified users cannot sign in (`403`) an
 Scripts can send e-mail with `ctx.mail.send(to, subject, text[, html])` (same limits; 429 when exceeded).
 
 **Templates:** the subject, text and optional HTML of the verification, password reset and login code e-mails can be
-changed (Wizard → Users → E-mail → **Account e-mail templates**, with a preview using sample values). The placeholders are
+changed (Server › Messages and notifications › E-mail › **Account e-mail templates**, with a preview using sample values). The placeholders are
 `{app}` (sender name), `{email}`, `{code}` and `{link}` (`{link}` gives the code when there is no `publicUrl`); values
 written into HTML are escaped. A template with `lang` only goes to clients asking for that language (the first language
 of `Accept-Language`), one without `lang` to everyone else; e-mails without a template use the built-in text.
@@ -1312,7 +1312,7 @@ curl -H "$H" -X POST "$BASE/_broadcast" -H 'Content-Type: application/json' \
 
 ### Named API keys
 
-Wizard → Security → Named keys: a separate key for each client (n8n, a report script, a dashboard, a mobile app's
+Server › Access and security › API keys and authentication › Named keys: a separate key for each client (n8n, a report script, a dashboard, a mobile app's
 backend). Access can be **Full access** (same as the admin key), **Read-only** (reads all collections) or **Specific
 collections** (read or read-write); optional expiry (30 days, 90 days, 1 year). A restricted key bypasses rules on its
 permitted collections (like an admin; including listing, aggregates, export/import, batch operations and realtime
@@ -1324,7 +1324,7 @@ time is shown in the app. The legacy `auth.apiKeys` keep working with full acces
 
 ### Webhooks
 
-Server → Maintenance and developer → Webhooks (or Wizard → Security): when a record is created, changed or deleted, a JSON POST is sent to the address you choose
+Server › Maintenance and developer › Webhooks: when a record is created, changed or deleted, a JSON POST is sent to the address you choose
 (Zapier, n8n, Make, a Discord bridge, your own service). Optional collection and event filters. Body:
 
 ```json
@@ -1336,12 +1336,12 @@ is defined, `X-DroidServer-Signature: sha256=<HMAC-SHA256(secret, "<timestamp>.<
 same value, compare in constant time and reject old timestamps (e.g. older than 5 minutes). The secret is generated in the
 app, stored in the encrypted store and shown once. 2xx means success; otherwise it is retried after 10 s, 1 min and 5 min
 (with the same delivery ID; receivers can deduplicate by ID). Redirects are not followed, 10 s timeout. Pending deliveries
-are kept in memory and are lost if the app closes. Scripts' `ctx.db` writes are delivered too. The Server → Webhooks screen
+are kept in memory and are lost if the app closes. Scripts' `ctx.db` writes are delivered too. The Server › Maintenance and developer › Webhooks screen
 shows the last 200 deliveries and "Test" (a ping event); for admins: `GET /api/_webhooks`, `POST /api/_webhooks/{ad}/test`.
 
 ### Automation rules
 
-Server → Automations: "when this happens, do that" without code. A rule has a trigger, an optional condition and
+Server › Data and API › Automations: "when this happens, do that" without code. A rule has a trigger, an optional condition and
 actions that run in order.
 
 | Part | Options |
@@ -1380,7 +1380,7 @@ For the admin: `GET /api/_automations` and `POST /api/_automations/{name}/run`.
 
 ### Forms
 
-Server → Forms: a public page that adds records to a collection (contact, application, survey). The URL is
+Server › Website › Forms: a public page that adds records to a collection (contact, application, survey). The URL is
 `http://<phone>:8080/forms/<name>`; with a tunnel or direct access it also opens from the internet. The page follows the
 light/dark theme and uses no JavaScript or external resources; inputs match the field type (e-mail, number, date-time,
 select, checkbox, multi-line text) and browser validation (required, length, range, pattern) comes automatically.
@@ -1406,7 +1406,7 @@ rule for the collection under Automations.
 
 ### Pages and dashboards
 
-**Pages** (Server → Pages; in the panel Pages and dashboards; `pages`) publish a collection as a list at
+**Pages** (Server › Website › Pages; in the panel Pages and dashboards; `pages`) publish a collection as a list at
 `/pages/<name>` and a detail page at `/pages/<name>/<id>`. HTML is rendered on the server: no JavaScript, search engines
 can read it, and it looks right on phones and desktops (card or table layout, accent color, light/dark theme).
 
@@ -1420,7 +1420,7 @@ can read it, and it looks right on phones and desktops (card or table layout, ac
 - Images are served from the page's own address (`/pages/<name>/<id>/files/…`, same rule), locations link to
   OpenStreetMap, relations show the target's first text field. Pages load no other resources and cannot be framed.
 
-**Dashboards** (Server → Dashboards; in the panel Pages and dashboards; `dashboards`) are boxes fed by views: **number**
+**Dashboards** (Server › Data and API › Dashboards; in the panel Pages and dashboards; `dashboards`) are boxes fed by views: **number**
 (a value of a report view, e.g. `sum_amount`), **chart** (bar/line chart of a grouped report), **table** (the view's
 first rows) and **map** (a location field in the view). Boxes are ordered by drag and drop in the panel and with up/down
 in the app; width is 1-3 columns. With a `shareToken`, `/dashboards/<name>?token=…` is shared read-only (no login, anyone
@@ -1428,7 +1428,7 @@ with the address can view; charts are SVG, the map is tile images, no scripts). 
 
 ### Payments (Stripe, iyzico, Paddle)
 
-Server → **Payments** (`payments`) connects payment providers; you can enable more than one. The customer pays on
+Server › Data and API › **Payments** (`payments`) connects payment providers; you can enable more than one. The customer pays on
 **the provider's own checkout page**, so card details never pass through the phone. The result arrives as a signed
 notification (webhook) from the provider.
 
@@ -1475,7 +1475,7 @@ copy button).
 
 ### GraphQL
 
-With Wizard → General → **GraphQL** on, `POST /api/graphql` (`{"query", "variables", "operationName"}`) works. The
+With Server › Data and API › API settings › **GraphQL** on, `POST /api/graphql` (`{"query", "variables", "operationName"}`) works. The
 schema is generated from the collections; for each collection:
 
 | Root | What it does |
@@ -1513,7 +1513,7 @@ client.subscribe({ query: 'subscription { tasks(events: ["create"]) { action rec
 
 ### AI (Claude, OpenAI, Gemini) and semantic search
 
-Server → **AI**: your apps use AI through the server. You pick the provider; the API key stays in the encrypted store
+Server › Data and API › **AI**: your apps use AI through the server. You pick the provider; the API key stays in the encrypted store
 on the phone and never reaches clients, and usage is billed to your own account with that provider.
 
 | Provider (`provider`) | Preset models | Notes |
@@ -1592,7 +1592,7 @@ matching options; text is clipped to its length limit.
 
 ### Offline sync
 
-With **Offline sync** on for a collection (Wizard → Collection → History, trash, retention and sync; `sync`) the client
+With **Offline sync** on for a collection (Server › Data and API › Collections › collection › History, trash, retention and sync; `sync`) the client
 SDKs (TypeScript, Kotlin, Dart, Swift) keep the records on the device, read and write them without a connection and sync
 when connected. The server tracks every change with database triggers (API, scripts, imports and cascading deletes
 included): a version per record, the version and time each field last changed, and a mark for deleted records (`keepDays`
@@ -1630,7 +1630,7 @@ Sync happens with the primary (sync requests sent to a copy are forwarded to the
 
 ### Calendar and contacts
 
-With **Calendar** on for a collection (Wizard → Collection → Calendar and contacts; `calendar`) fields map to an event:
+With **Calendar** on for a collection (Server › Data and API › Collections › collection › Calendar and contacts; `calendar`) fields map to an event:
 title (text), start and end (date-time), optional description, location (text or location), all day (yes/no) and
 recurrence (`RRULE` text, e.g. `FREQ=WEEKLY;BYDAY=MO`).
 
@@ -1653,7 +1653,7 @@ recurrence (`RRULE` text, e.g. `FREQ=WEEKLY;BYDAY=MO`).
 
 ### Realtime subscription
 
-With `realtime.enabled` (Wizard → General → Realtime subscription), clients receive record changes instantly:
+With `realtime.enabled` (Server › Data and API › API settings › Realtime subscription), clients receive record changes instantly:
 `GET /api/realtime?collections=todos,notes` returns a **Server-Sent Events** stream. Each event:
 
 ```
@@ -1706,7 +1706,7 @@ is added automatically visible and editable:
 ### WebSocket channels
 
 Realtime subscription (SSE) reports record changes; for **two-way** messaging such as chat, multiplayer games or live
-cursors, use Wizard → General → Realtime subscription → **WebSocket channels** (`realtime.channels`). A channel name is an
+cursors, use Server › Data and API › API settings › Realtime subscription › **WebSocket channels** (`realtime.channels`). A channel name is an
 exact name (`lobby`) or a pattern ending in `*` (`room:*` → `room:42`); for each channel you choose who can join and who can
 send, whether the member list is shared, and how many recent messages are sent to new joiners.
 
@@ -1725,7 +1725,7 @@ memory (use a collection for persistent messages); at most 20 messages per secon
 
 ### Phone features (SMS, location, status)
 
-Wizard → General → **Phone features** (`phone`): each is turned on separately, and the Android permission is requested when it is.
+Server › Messages and notifications › **SMS and phone** (`phone`): each is turned on separately, and the Android permission is requested when it is.
 
 - **Sending SMS**: verification codes, order notifications. Sent only to numbers starting with allowed country codes
   (default `+90`) and with a daily limit (default 20; 429 when exceeded); every send is written to the audit log (number
@@ -1786,7 +1786,7 @@ To manage the server without opening the app:
 
 ### Tasker and automation apps
 
-With Server → IoT / Home automation → **Phone automation** on, Tasker, MacroDroid or Automate can control the server and react
+With Server › IoT / Home automation › **Phone automation** on, Tasker, MacroDroid or Automate can control the server and react
 to server events. The setting is phone-wide; commands and events apply to the active profile.
 
 **Commands** are sent as explicit broadcasts. Each command must carry the secret key from the settings as the `token`
@@ -1819,7 +1819,7 @@ In Tasker: Profile → Event → System → **Intent Received**, Action one of t
 ### Command-line tool (CLI)
 
 A single-file tool with no dependencies to manage the server from your computer (Node.js 18+; Windows, macOS, Linux).
-The server hands it out without authentication; in the app, Server → **Command line (CLI)** shows copyable commands.
+The server hands it out without authentication; in the app, Server › Maintenance and developer › **Command line (CLI)** shows copyable commands.
 
 ```bash
 curl -o droidserver.mjs http://192.168.1.20:8080/api/_cli
@@ -1848,7 +1848,7 @@ node droidserver.mjs api GET /_jobs                              # any endpoint
 
 ### MQTT (IoT)
 
-Sensors, ESP32/Arduino and devices such as Tasmota connect to the phone over MQTT (Server → **MQTT (IoT)**, `mqtt`).
+Sensors, ESP32/Arduino and devices such as Tasmota connect to the phone over MQTT (Server › IoT / Home automation › **MQTT**, `mqtt`).
 The phone has its own MQTT server; no separate broker is needed.
 
 - **Credentials:** a shared username and password for all devices (if the password is left empty one is generated,
@@ -1892,16 +1892,16 @@ The phone has its own MQTT server; no separate broker is needed.
 - **MQTT in automations:** the **Send MQTT message** action (`{field}` in topic and payload, optionally retained); the
   **On an MQTT message** trigger (topic filter): a device message runs the rule without being written to a record; if the
   payload is JSON its fields are `{field}`, plus `{topic}`, `{payload}`. Example: on `home/+/motion` send `home/livingroom/lamp = on`.
-- **Scenes** (`mqtt.scenes`): named groups of messages (e.g. "Evening": lamp on, curtain closed). Run them from the Server → IoT →
+- **Scenes** (`mqtt.scenes`): named groups of messages (e.g. "Evening": lamp on, curtain closed). Run them from the Server › IoT / Home automation › 
   **My area and scenes** screen, the **DroidServer scenes** home screen widget (first four), the panel or `POST /api/_mqtt/scenes/<name>`.
-- **Sensor dashboard** (`sensors`; Server → **Sensor dashboard**, Services in the panel): a 6-hour / 24-hour / 7-day chart
+- **Sensor dashboard** (`sensors`; Server › IoT / Home automation › **Sensor dashboard**, Services in the panel): a 6-hour / 24-hour / 7-day chart
   for a number or yes/no field of a collection; a new value outside `min`/`max` raises a health alert (Telegram, e-mail,
   notification). Controls with **Record history** in My area are charted here too (see below). `GET /api/_sensors?hours=24`.
 - **Home Assistant** (`mqtt.homeAssistant.enabled`; on the MQTT screen): connect Home Assistant's MQTT integration to the phone; sensors are added
   automatically with discovery messages (`homeassistant/sensor/…/config`, retained) and values go to
   `droidserver/<collection>/state` on every new record. A sensor removed from the list disappears from Home Assistant too.
 
-**My area (devices and sections):** Server → IoT → **My area and scenes** (`mqtt.area`) describes the devices in this
+**My area (devices and sections):** Server › IoT / Home automation › **My area and scenes** (`mqtt.area`) describes the devices in this
 server's area: what they are, their functions and how they are controlled. The names are yours; no room or device name
 is assumed. Editing happens only in the app.
 
@@ -1974,7 +1974,7 @@ the same.
 
 ### DroidServer Remote
 
-Server → **DroidServer Remote**: the free [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
+Server › IoT / Home automation › **DroidServer Remote**: the free [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
 app (Android and Linux) connects to the phone from outside your home over an **end-to-end encrypted** channel. It shows
 and controls the devices in My area by section, watches MQTT messages live and sends commands. Cloudflare or playit in
 between cannot read the content. My area needs DroidServer 1.2 and Remote 0.2 or later.
@@ -1999,7 +1999,7 @@ between cannot read the content. My area needs DroidServer 1.2 and Remote 0.2 or
 
 ### Network drive (WebDAV)
 
-Server → **Network drive**: opens folders on the phone as a drive on your computer. You can drag and drop files, edit
+Server › Media services › **Network drive**: opens folders on the phone as a drive on your computer. You can drag and drop files, edit
 them in place and create folders. The address is `http://<phone>:8080/dav` (the path can be changed); the username and
 password are shown on the screen (if the password is left empty a strong one is generated and kept in encrypted storage).
 
@@ -2045,7 +2045,7 @@ Security:
 
 ### Music server (Subsonic)
 
-Server → **Music** lets you listen to the music on the phone at home and over the internet with
+Server › Media services › **Music** lets you listen to the music on the phone at home and over the internet with
 [Subsonic](http://www.subsonic.org/pages/api.jsp) compatible apps (Symfonium, Tempo, DSub, Ultrasonic on Android;
 Amperfy, play:Sub, Substreamer on iPhone; Feishin, Sonixd on desktop). The API lives under `/rest`: Subsonic 1.16.1 and
 OpenSubsonic (`formPost`, `songLyrics`). Files stay where they are and are sent without transcoding.
@@ -2080,7 +2080,7 @@ OpenSubsonic (`formPost`, `songLyrics`). Files stay where they are and are sent 
 
 ### Video
 
-Server → **Video** publishes video folders on the phone to a browser, your own app or Kodi. Files stay where they are
+Server › Media services › **Video** publishes video folders on the phone to a browser, your own app or Kodi. Files stay where they are
 and are sent **without conversion**: the phone's CPU is not used, but a format the player cannot decode will not play
 (for browsers, H.264/AAC `.mp4` is the safest).
 
@@ -2101,7 +2101,7 @@ and are sent **without conversion**: the phone's CPU is not used, but a format t
   log; repeated requests with an invalid token count towards the firewall's failed attempts.
 - **Resume position:** kept per viewer (the key's name; on a public address the `client` given by the app). A video
   watched to 90% counts as watched and drops out of the "continue watching" list.
-- **CORS:** for a player on another site (hls.js), the CORS setting in Server → Data and API → API settings is used. A plain `<video src>`
+- **CORS:** for a player on another site (hls.js), the CORS setting in Server › Data and API › API settings is used. A plain `<video src>`
   does not need CORS; subtitles (`<track>`) and hls.js do.
 - **End of trial (Play):** watching and resume positions keep working; settings and token renewal become read-only.
 - **Panel:** Services → Video: status, scan, folders and public addresses.
@@ -2171,7 +2171,7 @@ TV Shows/Show Name/Season 01/Show Name S01E01.mkv
 
 #### Watching on a smart TV (DLNA)
 
-Turn on **Show on TV** on the Server → Media services → **Smart TV (DLNA)** screen (in the panel: Services → Smart TV); the source folders are chosen on the Music and Video screens. DroidServer announces itself as
+Turn on **Show on TV** on the Server › Media services › **Smart TV (DLNA)** screen (in the panel: Services → Smart TV); the source folders are chosen on the Music and Video screens. DroidServer announces itself as
 a DLNA media server; it appears under its name in the "Sources" or "Media" list of a TV on the same Wi-Fi.
 
 - **Content:** video folders (with subfolders) under Video; Albums, Artists and folders under Music. Use
@@ -2202,7 +2202,7 @@ health alert.
 
 ### Environment and secrets (.env)
 
-Server → **Environment and secrets**: shared environment variables for the whole server (`env`). Scripts read them from
+Server › Apps and games › **Environment and secrets**: shared environment variables for the whole server (`env`). Scripts read them from
 `ctx.env` (script-specific `scripts.env` overrides the same name), your own apps receive them as environment variables, and
 components with "use shared environment" on receive them too. Each variable is either a **secret** (lock icon; the default)
 or plain text:
@@ -2215,12 +2215,12 @@ or plain text:
 - **Import** adds the variables from a `.env` file (new ones are treated as secrets); **Export** writes all values as plain
   text (for moving to a new phone; delete it when done). Since backups don't contain secret values, they must be re-entered
   on the new phone; the missing ones are listed on screen.
-- Saved changes take effect on the next deploy ("Save and deploy" applies them immediately). An unsaved wizard draft is
+- Saved changes take effect on the next deploy ("Save and apply" applies them immediately). An unsaved wizard draft is
   preserved and the same change is applied to it as well.
 
 ### Your own apps
 
-Server → **Apps**: run a server you wrote yourself (Node.js, Python, Java/Kotlin or a compiled binary) on the phone.
+Server › Apps and games › **Apps**: run a server you wrote yourself (Node.js, Python, Java/Kotlin or a compiled binary) on the phone.
 Example: an API written with Express.
 
 1. Install the runtime from Components (e.g. **nodejs**; see Component catalog).
@@ -2433,7 +2433,7 @@ verified. The server owner accepts the Minecraft EULA during setup; `eula.txt` i
 
 ### Server profiles
 
-Server → Profiles: multiple independent servers on the same phone (e.g. "Home", "Test", "Customer A"). Each profile has its
+Server › Advanced › Profiles: multiple independent servers on the same phone (e.g. "Home", "Test", "Customer A"). Each profile has its
 own configuration, port, SQLite database, uploaded files, scripts, static site, backups and history; the existing setup is
 the "Default" profile (its folder layout doesn't change; the others live under `files/profiles/<id>/`). One profile runs at
 a time: switching stops the running server and, if the new profile is set up, starts its server (otherwise the wizard opens).
@@ -2444,10 +2444,10 @@ profiles that use PostgreSQL different database names. Deleting a profile also d
 
 So that data isn't lost and service continues if the primary phone fails, a second phone can keep a **read-only live copy**.
 
-1. On the primary server, Wizard → Database → **This server can be copied** (`replication.source`). A database trigger is
+1. On the primary server, Server › Advanced › Database › **This server can be copied** (`replication.source`). A database trigger is
    installed on every replicated table: every write, including API, scripts, imports, account operations and cascading
    deletes, lands in the `_changes` log with a sequence number (`replication.keepDays`, 7 days).
-2. On the second phone, Wizard → Database → **Make this phone a copy of another server**: **Search the local network** (mDNS) or
+2. On the second phone, Server › Advanced › Database › **Make this phone a copy of another server**: **Search the local network** (mDNS) or
    type the address, enter the primary server's admin key (a named full-access key is recommended), then **Connect and set up as a copy**.
    Collections, rules, user settings and secrets (keys, JWT secret, SMTP…) come from the primary; port, database, access,
    backup and alert settings remain the copy's own. The copy can be PostgreSQL while the primary is SQLite (or vice versa).
@@ -2469,7 +2469,7 @@ primary server (ID counters are advanced, it is written to the audit log) that c
 users' access tokens stay valid (refresh tokens were on the primary: users whose tokens expire sign in again). The copy
 lags by at most `intervalSec`; writes from the last few seconds may be lost.
 
-**Automatic takeover** (on the copy, Wizard → Database → **Take over automatically**, `replication.failover.auto`): if no
+**Automatic takeover** (on the copy, Server › Advanced › Database › **Take over automatically**, `replication.failover.auto`): if no
 response at all comes from the primary for `afterSec` (120) seconds, the copy takes over by itself and sends a critical
 health alert. Any HTTP response (including error codes) counts as the primary being up. So that the disconnected one is not
 this phone, before taking over: the initial copy must be complete, the phone must be connected to a network and, if a
@@ -2522,7 +2522,7 @@ curl "http://<server>:8080/api/_replication/role"     # {"role":"primary|replica
 
 While running, the server is announced on the local network via **mDNS/DNS-SD** (`_droidserver._tcp`; name, port, and in
 TXT `path` = API path, the `https` port with direct access, `v`). Keys and tokens are not announced; to turn it off use
-Access routes › Route settings (or Wizard → Access) → **Be visible on the local network (mDNS)** (`access.discovery: false`).
+Server › Access and security › Access routes › Route settings › **Be visible on the local network (mDNS)** (`access.discovery: false`).
 
 ```bash
 dns-sd -B _droidserver._tcp          # macOS;  Linux: avahi-browse -r _droidserver._tcp
@@ -2571,7 +2571,7 @@ and that `{0}` placeholders match; when adding new strings, add them to all cata
 
 ## Internet access
 
-Chosen in the wizard's **Access** step. For each option the app does what it can itself and explains the rest step by
+Chosen in Server › Access and security › **Access routes**. For each option the app does what it can itself and explains the rest step by
 step; while the server runs, the Status screen shows the addresses and any detected problems.
 
 | Option | What you need | What the app does | Good to know |

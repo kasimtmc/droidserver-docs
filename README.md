@@ -166,13 +166,13 @@ zaten güncel biçimde yazar (Özet adımında belirtilir).
 **Sırlar:** API anahtarları ve JWT sırrı `server.json`'da düz metin durmaz. Uygulama kaydederken
 (ve dosya sürümü yükseltilirken, geçmiş kopyaları dahil) değerleri Android Keystore anahtarıyla şifreleyip
 `SecretStore`'a taşır, dosyaya `"secret:<ad>"` yazar; referanslar deploy anında çözülür. Anahtarı görmek
-için sihirbazın Güvenlik adımını veya Durum ekranındaki **İstemci erişimi / token** düğmesini kullanın.
+için Sunucu › Erişim ve güvenlik › API anahtarları ve kimlik doğrulama'yı veya Durum ekranındaki **İstemci erişimi / token** düğmesini kullanın.
 Bileşen ortam değişkenleri de referans tutabilir; sihirbaz tünel token'ını (`TUNNEL_TOKEN`) ve DuckDNS token'ını
 (`access.direct.ddns.token`) böyle saklar.
 
 ### Hazır uygulamalar
 
-Sihirbaz → Koleksiyonlar → **Hazır uygulama** (veya Profiller → Yeni profil → Başlangıç) tek dokunuşla çalışan bir
+Sunucu › Veri ve API › Koleksiyonlar › **Hazır uygulama** (veya Sunucu › Gelişmiş › Profiller › Yeni profil › Başlangıç) tek dokunuşla çalışan bir
 uygulama kurar: koleksiyonlar, ilişkiler, kurallar, isteğe bağlı örnek kayıtlar ve API'yi kullanan tek sayfalık web sitesi
 (örnek veri ve site deploy'dan sonra kurulur).
 
@@ -189,7 +189,7 @@ boş koleksiyonlara eklenir; site seçilirse `files/www/index.html` yazılır (m
 ### Paketler
 
 Paket, hazır bir uygulamayı ya da eklentiyi tek dosyada taşır: koleksiyonlar, kurallar, görünümler, otomasyonlar,
-formlar, sayfalar, panolar, script'ler ve örnek veri. Uygulamada Sunucu → Veri ve API → **Hazır kurulumlar** (üstte hazır uygulamalar, altta paketler), panelde Konfigürasyon →
+formlar, sayfalar, panolar, script'ler ve örnek veri. Uygulamada Sunucu › Veri ve API › **Hazır kurulumlar** (üstte hazır uygulamalar, altta paketler), panelde Konfigürasyon →
 Paketler, komut satırında `package install`. Kaynak: dosya (`.zip`), adres (`https://…/paket.zip`) veya GitHub deposu
 (`sahip/depo`, dal; arşivdeki üst klasör atılır).
 
@@ -289,10 +289,10 @@ iki sürüm seçilirse birbirleriyle farkı görünür; **Bu sürüme dön** ön
 her koleksiyon için gerçek anahtarla hazırlanmış `curl` örnekleri verir ve cihaz içinden deneme isteği atar.
 Kullanıcı hesapları açıksa **Kullanıcılar** ekranı çalışan sunucunun hesaplarını listeler: e-postada arama, hesap
 açma, parola sıfırlama (e-posta gönderilmez; yeni parolayı kullanıcıya siz iletirsiniz, tüm oturumları kapanır),
-yönetici yapma, doğrulandı işareti ve silme. Statik site açıksa Sunucu → Web sitesi → **Statik site** ekranından zip
+yönetici yapma, doğrulandı işareti ve silme. Statik site açıksa Sunucu › Web sitesi › **Statik site** ekranından zip
 yüklenir (eskisinin yerine geçer, yeniden deploy gerekmez) veya site kaldırılır. **Durum** ekranı depolama kullanımını
 (veritabanı, yüklenen dosyalar, site, telefonda boş alan) gösterir. **Script'ler** ekranında `files/scripts/` altındaki
-.js dosyaları yazılır (örnek script, sözdizimi denetimi, "Kaydet ve deploy et"). **Yedekler** ekranında yedek alınır,
+.js dosyaları yazılır (örnek script, sözdizimi denetimi, "Kaydet ve uygula"). **Yedekler** ekranında yedek alınır,
 dışa aktarılır, geri yüklenir ve yedeklerin otomatik kopyalanacağı klasör seçilir. Durum ekranında son 1 saatin istek
 grafiği, pil durumu ve (açıksa) web paneli eşleştirme kodu görünür; pil 45 °C'yi aşarsa bildirim gelir.
 
@@ -335,7 +335,7 @@ yakından uzağa, `?yer[box]=40.9,28.8,41.1,29.1` kutudakileri getirir; SQLite v
 gerekmez: önce enlem/boylam aralığı, sonra yaklaşık uzaklık; 1000 km'ye kadar hata binde birkaç). 180. boylamın iki
 yanındaki noktalar da bulunur. Konuma göre `sort`, `eq` ve özet yapılmaz; alan benzersiz veya indeksli olamaz. Panelde
 Kayıtlar → **Harita** konumlu kayıtları OpenStreetMap haritasında gösterir; kayıt düzenlerken **haritadan seç**,
-**Telefonun konumu** (telefon özelliklerinde konum açıksa) veya **Bu cihazın konumu** ile doldurulur. Uygulamada Sunucu →
+**Telefonun konumu** (telefon özelliklerinde konum açıksa) veya **Bu cihazın konumu** ile doldurulur. Uygulamada Sunucu › Veri ve API ›
 **Harita**. Formlarda `enlem,boylam` metin kutusu çıkar. SDK'larda `GeoPoint` tipi.
 
 **Alan kuralları ve hesaplanan alanlar:** sihirbazda alanın "Kurallar ve hesaplama" bölümünden metin için biçim
@@ -449,7 +449,7 @@ ve kurduktan sonra kapatamaz. Telefonunu kaybeden kullanıcı için uygulamadaki
 `POST /auth/login-code {email, code}` ile girilir ve e-posta doğrulanmış sayılır. `emailLoginUrl` verilirse e-postaya
 istemcinizin sayfasına `?email=…&code=…` bağlantısı da eklenir.
 
-**SMS ile giriş** (`auth.users.smsLogin`; Sihirbaz → Kullanıcılar → SMS ile giriş): kullanıcı telefon numarasıyla
+**SMS ile giriş** (`auth.users.smsLogin`; Sunucu › Veri ve API › Kullanıcılar › Ayarlar › SMS ile giriş): kullanıcı telefon numarasıyla
 parolasız girer. Kod Telefon özelliklerindeki SMS yoluyla gider (sağlayıcı, SIM ya da onaylı SIM), bu yüzden
 Telefon özellikleri → **SMS gönderme** açık olmalı; izinli ülke kodları ve günlük SMS sınırı oradan geçerlidir.
 
@@ -473,8 +473,8 @@ doğrulayıcı kodu ister; anahtar telefonda üretilir, şifreli depoda durur ("
 ### Telegram ile hesap bağlama, giriş ve mesajlar
 
 Kullanıcılara ücretsiz ve otomatik bir mesaj yolu: SIM, SMS sağlayıcısı veya izin gerekmez (Play sürümünde de çalışır),
-telefona dışarıdan bağlantı da gerekmez (bot uzun yoklamayla dinlenir). Sunucu → Kullanıcılar → Ayarlar → **Telegram**
-(Sunucu → Mesaj ve bildirimler → **Telegram** iki botun durumunu gösterir ve her birinin ayarına götürür):
+telefona dışarıdan bağlantı da gerekmez (bot uzun yoklamayla dinlenir). Sunucu › Veri ve API › Kullanıcılar › Ayarlar › **Telegram**
+(Sunucu › Mesaj ve bildirimler › **Telegram** iki botun durumunu gösterir ve her birinin ayarına götürür):
 
 1. Telegram'da @BotFather'a `/newbot` yazıp yeni bir bot oluşturun. Sağlık uyarılarının botundan ayrı olmalı: bir botun
    mesajlarını aynı anda tek bir dinleyici alabilir, aynı token doğrulamada reddedilir.
@@ -512,7 +512,7 @@ istemci başına saatte 10 istek; hatalı kod girişle aynı deneme sınırına 
 
 ### Passkey ile giriş
 
-Sihirbaz → Güvenlik → **Passkey ile giriş** (`auth.passkeys`): parola yerine telefonun veya bilgisayarın kilidiyle
+Sunucu › Erişim ve güvenlik › Web paneli › **Passkey ile giriş** (`auth.passkeys`): parola yerine telefonun veya bilgisayarın kilidiyle
 (parmak izi, yüz, PIN) ya da bir güvenlik anahtarıyla giriş. Kullanıcılar hesaplarına, siz web paneline passkey eklersiniz.
 
 - **Alan adı gerekir:** WebAuthn bir alan adına (`rpId`) bağlıdır ve yalnızca HTTPS'te çalışır; **yerel IP ile çalışmaz.**
@@ -549,7 +549,7 @@ await ds.auth.loginWithPasskey();
 
 ### Kotalar
 
-`auth.users.quotas` ile (sihirbazda Kullanıcılar → Kotalar) her kullanıcıya üst sınır konur; boş bırakılan sınırsızdır,
+`auth.users.quotas` ile (Sunucu › Veri ve API › Kullanıcılar › Ayarlar › Kotalar) her kullanıcıya üst sınır konur; boş bırakılan sınırsızdır,
 yönetici rolündeki kullanıcılar ve API anahtarları muaftır:
 
 | Ayar | Anlamı | Aşılınca |
@@ -611,7 +611,7 @@ abonelik olayı üretmez.
 
 ### Görünümler ve raporlar
 
-Koleksiyonu ve kurallarını değiştirmeden salt okunur bir liste veya özet yayınlayın (Sihirbaz → Koleksiyonlar →
+Koleksiyonu ve kurallarını değiştirmeden salt okunur bir liste veya özet yayınlayın (Sunucu › Veri ve API › Koleksiyonlar ›
 **Görünümler ve raporlar**). Görünüm koleksiyonun seçilen sütunlarını, ilişki üzerinden bir adım ötesini (`customer.name`),
 sabit bir koşulu ve sıralamayı içerir; rapor görünümü kayıtlar yerine sayı, toplam ve ortalamaları (isteğe bağlı gruplu)
 döndürür. Kimin görebileceği görünümde seçilir: herkes, giriş yapmış kullanıcılar veya yönetici (+ seçilen roller).
@@ -739,7 +739,7 @@ curl -H "$H" "$BASE/collections/notes/import/template?delimiter=semicolon" -o no
 olmayan koleksiyonda tek `/batch` isteğidir (hepsi ya da hiçbiri, her kayıt kendi kuralıyla); dosya alanlı koleksiyonda
 `/batch` kullanılamadığından kayıtlar tek tek gönderilir.
 
-**Koşullu kurallar:** bir kurala koşul eklenince (Sihirbaz → Koleksiyon → Kim neyi yapabilir? → "koşul") kural izin
+**Koşullu kurallar:** bir kurala koşul eklenince (Sunucu › Veri ve API › Koleksiyonlar › koleksiyon › Kim neyi yapabilir? › "koşul") kural izin
 verse de yalnızca koşula uyan kayıtlar erişilir. Koşul liste filtresi sözdizimidir, `&` ile VE (`like` hariç):
 
 ```json
@@ -770,8 +770,8 @@ tamamını görür.
 
 ### Özel roller
 
-Kullanıcı (`user`) ve yönetici (`admin`) dışında kendi rollerinizi tanımlayın: Sihirbaz → Kullanıcılar → **Roller**
-(`auth.users.roles`). Rolü Sunucu → Kullanıcılar'da (veya panelde, ya da `PATCH /auth/users/{id} {"role":"editor"}`
+Kullanıcı (`user`) ve yönetici (`admin`) dışında kendi rollerinizi tanımlayın: Sunucu › Veri ve API › Kullanıcılar › Ayarlar › **Roller**
+(`auth.users.roles`). Rolü Sunucu › Veri ve API › Kullanıcılar'da (veya panelde, ya da `PATCH /auth/users/{id} {"role":"editor"}`
 ile) atarsınız; ne yapabileceğini koleksiyonun kurallarında işlem başına seçersiniz (**Ayrıca:** editör):
 
 ```json
@@ -788,7 +788,7 @@ kapalıdır. Script uçlarında `routerAdd("GET", "/rapor", fn, "role:editor")` 
 
 ### Takımlar
 
-Aile, ekip veya şube gibi gruplar için: Sihirbaz → Kullanıcılar → **Takımlar** (`auth.users.teams`). Kullanıcılar takım
+Aile, ekip veya şube gibi gruplar için: Sunucu › Veri ve API › Kullanıcılar › Ayarlar › **Takımlar** (`auth.users.teams`). Kullanıcılar takım
 kurar (kuran **sahip** olur; `allowCreate: false` ise yalnızca yönetici kurar), sahip e-postayla üye ekler. Koleksiyonda
 **Takım üyeleri görür ve düzenler** hazır kuralı seçilince bir `team` ilişki alanı eklenir (`teamField`) ve `team` kuralı
 uygulanır:
@@ -815,7 +815,7 @@ curl -X DELETE -H "Authorization: Bearer <token>" .../api/teams/1/members/<kendi
 
 Takım rolleri `owner` (üye ekler/çıkarır, rol verir, adı değiştirir, siler) ve `member`; takımın son sahibi ayrılamaz.
 Üyeler birbirinin e-postasını görür. SDK'da `ds.teams.create("Ev")`, `ds.teams.addMember(id, { email })`. Uygulamada
-Sunucu → **Takımlar** tüm takımları yönetici olarak gösterir. `team` kuralına koşul da eklenebilir (`status=open`).
+Sunucu › Veri ve API › **Takımlar** tüm takımları yönetici olarak gösterir. `team` kuralına koşul da eklenebilir (`status=open`).
 
 ### Şifreli alanlar
 
@@ -824,7 +824,7 @@ yedeklerde ve canlı kopyada AES-256-GCM ile şifreli durur, API'de (kurallara g
 yedek dosyası sızsa bile TC kimlik no, telefon, adres gibi bilgiler okunamaz.
 
 - Anahtar ilk şifreli alanda üretilir ve telefonun şifreli deposunda durur (`database.fieldKey`: `secret:field_key`);
-  **yedeklere girmez**. Sihirbaz → Veritabanı → **Alan şifreleme** → *Anahtarı kopyala* ile bir parola yöneticisine
+  **yedeklere girmez**. Sunucu › Gelişmiş › Veritabanı › **Alan şifreleme** › *Anahtarı kopyala* ile bir parola yöneticisine
   kaydedin; yedeği başka telefona yüklerken orada *Var olan anahtarı gir*. Yanlış anahtarla geri yükleme reddedilir.
 - Şifreli alana göre filtrelenemez, sıralanamaz, özetlenemez, aranamaz; benzersiz veya indeksli olamaz, koşulda ve
   hesaplanan alanda kullanılamaz (aynı değer her seferinde farklı şifrelenir).
@@ -832,7 +832,7 @@ yedek dosyası sızsa bile TC kimlik no, telefon, adres gibi bilgiler okunamaz.
 
 ### Sosyal giriş (Google, GitHub)
 
-Sihirbaz → Kullanıcılar → Sosyal giriş: kendi OAuth uygulamanızın istemci kimliği ve sırrı (sır şifreli depoda),
+Sunucu › Veri ve API › Kullanıcılar › Ayarlar › Sosyal giriş: kendi OAuth uygulamanızın istemci kimliği ve sırrı (sır şifreli depoda),
 sunucunun tarayıcıdan erişilen adresi (`publicUrl`, örn. DuckDNS + Let's Encrypt adresi) ve izinli dönüş adresleri.
 Sağlayıcıya kaydedilecek dönüş adresi uygulamada gösterilir: `<publicUrl>/api/auth/oauth/<google|github>/callback`.
 
@@ -852,7 +852,7 @@ yerine 60 sn geçerli tek kullanımlık kod. Mobil uygulama özel şemalı adres
 
 ### Web push bildirimleri
 
-Sihirbaz → Kullanıcılar → Web push: açınca VAPID anahtar çifti telefonda üretilir (özel anahtar şifreli depoda). Kullanıcı
+Sunucu › Mesaj ve bildirimler › Push bildirimleri: açınca VAPID anahtar çifti telefonda üretilir (özel anahtar şifreli depoda). Kullanıcı
 web uygulamanızda bildirime izin verince tarayıcının aboneliği hesabına bağlanır; sunucu bildirimi (sekme kapalıyken de)
 o tarayıcıya gönderir. İçerik tarayıcının anahtarıyla şifrelenir (RFC 8291, `aes128gcm`), istek VAPID ile imzalanır
 (RFC 8292); itme servisi (Google, Mozilla, Apple) içeriği göremez.
@@ -936,7 +936,7 @@ yedek alınırken çalışmaya devam eder.
 (bu telefondaki pg_restore okuyabilmeli), uygulama durur, döküm geçici bir veritabanına uygulamanın kullanıcısıyla
 yüklenir; sunucunun verisi ve klasörler yüklenince canlı veritabanı onunla değiştirilir. Yarıda kalırsa canlıya dokunulmaz.
 
-- **Zamanlanmış yedek** (`backup`; Sunucu › Bakım ve geliştirici › Yedekler veya Sihirbaz → Veritabanı): telefonun saatine göre; yedekler `files/backups/`'ta, en yeni `keep` tanesi kalır (elle ve
+- **Zamanlanmış yedek** (`backup`; Sunucu › Bakım ve geliştirici › Yedekler): telefonun saatine göre; yedekler `files/backups/`'ta, en yeni `keep` tanesi kalır (elle ve
   geri yükleme öncesi alınanlar silinmez). Sunucu › Bakım ve geliştirici › Yedekler'den bir klasör seçilirse (Drive, SD kart …) her yedeğin kopyası
   oraya da yazılır.
 - **Geri yükleme:** önce yedek baştan sona doğrulanır (biçim, konfigürasyon, kayıt sayıları, güvenli dosya adları), mevcut
@@ -945,7 +945,7 @@ yüklenir; sunucunun verisi ve klasörler yüklenince canlı veritabanı onunla 
   telefonunki kalır. Yeni bir telefona yüklenince sırlar (API anahtarı vb.) depoda olmadığı için Güvenlik adımında yeniden
   üretilir.
 
-**Bulut yedeği** (Sunucu › Bakım ve geliştirici › Yedekler veya Sihirbaz → Veritabanı): zamanlanmış (ve isteğe bağlı elle alınan) yedekler telefonda
+**Bulut yedeği** (Sunucu › Bakım ve geliştirici › Yedekler): zamanlanmış (ve isteğe bağlı elle alınan) yedekler telefonda
 şifrelenip WebDAV (Nextcloud, ownCloud, Synology) veya S3 uyumlu bir depoya (Backblaze B2, Cloudflare R2, MinIO, AWS)
 `.dsbk` olarak yüklenir; depoda son `keep` tanesi tutulur.
 
@@ -956,7 +956,7 @@ yüklenir; sunucunun verisi ve klasörler yüklenince canlı veritabanı onunla 
   şifreli depoda durur (`secret:` referansı).
 - S3 istekleri AWS Signature V4 ile imzalanır (yol biçimli adres: `uç/kova/önek/ad`); WebDAV temel kimlik doğrulama
   kullanır (Nextcloud'da uygulama parolası önerilir), klasör yoksa oluşturulur.
-- Yeni telefona taşıma: uygulamayı kurun, Sihirbaz'da aynı bulut ayarını ve şifreleme parolasını girip kaydedin,
+- Yeni telefona taşıma: uygulamayı kurun, Sunucu › Bakım ve geliştirici › Yedekler'de aynı bulut ayarını ve şifreleme parolasını girip kaydedin,
   Sunucu › Bakım ve geliştirici › Yedekler → **Buluttaki yedekleri listele** → **İndir ve geri yükle**. "Bağlantıyı dene" ayarı hemen sınar.
 
 ```json
@@ -1029,11 +1029,11 @@ curl -H "Authorization: Bearer <yönetici anahtarı>" "http://<telefon>:8080/api
 curl -H "Authorization: Bearer <yönetici anahtarı>" -o denetim.csv "http://<telefon>:8080/api/_audit?format=csv"
 ```
 
-Uygulamada Sunucu → **Denetim kaydı** (arama, CSV paylaşımı), panelde **Denetim** sekmesi.
+Uygulamada Sunucu › Erişim ve güvenlik › **Denetim kaydı** (arama, CSV paylaşımı), panelde **Denetim** sekmesi.
 
 ### Sağlık uyarıları
 
-Sihirbaz → Genel → **Sağlık uyarıları** (varsayılan açık, telefon bildirimiyle). Sunucu çalışırken yarım dakikada bir
+Sunucu › Mesaj ve bildirimler › **Sağlık uyarıları** (varsayılan açık, telefon bildirimiyle). Sunucu çalışırken yarım dakikada bir
 denetlenir:
 
 | Uyarı | Ne zaman | Kritik |
@@ -1059,7 +1059,7 @@ dokunun; **Deneme gönder** ile hemen sınayın.
             "quietHours": { "from": "23:00", "to": "07:00" } }
 ```
 
-Süren sorunlar ve son uyarılar: Sunucu → **Sağlık uyarıları** (deneme uyarısı da buradan), panelde **Metrikler**
+Süren sorunlar ve son uyarılar: Sunucu › Mesaj ve bildirimler › **Sağlık uyarıları** (deneme uyarısı da buradan), panelde **Metrikler**
 sekmesinin başı, API'de `GET /api/_alerts` ve `POST /api/_alerts/test` (yönetici).
 
 **Telegram'dan yönetim:** aynı bot, `alerts.telegram.adminChatId` sohbetinden komut kabul eder (sihirbazda **Yönetici
@@ -1078,7 +1078,7 @@ açık kalır (bildirimde "Durduruldu"; uyanma kilidi bırakılır), `/baslat` y
 
 ### Güvenlik duvarı
 
-Sihirbaz → Güvenlik → **Güvenlik duvarı**:
+Sunucu › Erişim ve güvenlik › **Güvenlik duvarı**:
 
 - **Engellenen adresler**: tek IP veya aralık (`203.0.113.7`, `10.0.0.0/8`, `2001:db8::/32`); bu adreslerden gelen
   istekler 403 alır.
@@ -1093,7 +1093,7 @@ Sihirbaz → Güvenlik → **Güvenlik duvarı**:
 ```
 
 Çok sayıda hatalı kimlik denemesi yapan adresler (`server.limits.authFailures`) süreli engellenir. Engelli adresler
-Sunucu → **Güvenlik duvarı** ekranında ve paneldeki **Denetim** sekmesinde görünür; oradan engel kaldırılır veya bir
+Sunucu › Erişim ve güvenlik › **Güvenlik duvarı** ekranında ve paneldeki **Denetim** sekmesinde görünür; oradan engel kaldırılır veya bir
 adres elle engellenir. Engeller yeniden deploy'da sürer, her engel ve kaldırma denetim kaydına yazılır.
 
 ```bash
@@ -1160,7 +1160,7 @@ onAfterCreate("orders", (record, ctx) => ctx.jobs.enqueue("fatura", { order: rec
   iş varsa yenisi eklenmez. Aynı anda en çok `scripts.jobs.concurrency` (2) iş, tür başına `concurrency`.
 - İşler **en az bir kez** çalışır: iş sürerken uygulama kapanırsa açılışta yeniden kuyruğa alınır; aynı işi iki kez
   yapmak zarar vermemeli. Biten işler `scripts.jobs.keepDays` (7) gün sonra silinir.
-- Liste, yeniden çalıştırma, iptal: Sunucu → **Arka plan işleri**, panelde **İşler** sekmesi veya
+- Liste, yeniden çalıştırma, iptal: Sunucu › Bakım ve geliştirici › **Arka plan işleri**, panelde **İşler** sekmesi veya
   `GET /api/_jobs?status=failed`, `POST /api/_jobs` (`{"name":"fatura","data":{…}}`), `POST /api/_jobs/{id}/retry`,
   `POST /api/_jobs/{id}/cancel` (yönetici; denetim kaydına yazılır).
 
@@ -1240,7 +1240,7 @@ gerçek sunucuya karşı derlenip çalıştırılır.
 
 ### E-posta: doğrulama ve parola sıfırlama
 
-`email.enabled` iken (Sihirbaz → Kullanıcılar → E-posta gönderimi; Gmail, Outlook, Yandex, iCloud hazır ayarları ve
+`email.enabled` iken (Sunucu › Mesaj ve bildirimler › E-posta; Gmail, Outlook, Yandex, iCloud hazır ayarları ve
 "Deneme gönder") sunucu SMTP ile e-posta gönderir. Bağımlılıksız küçük bir SMTP istemcisidir: SSL (465) veya STARTTLS
 (587) ile şifreli bağlantı, sunucu sertifikası ve adı doğrulanır, parola şifresiz bağlantıda gönderilmez. Gmail ve
 Outlook'ta hesap parolası değil **uygulama şifresi** gerekir.
@@ -1264,7 +1264,7 @@ istemci uygulama kodu `confirm-*` uçlarına iletir. `requireVerified` açıkken
 (aynı sınırlar; aşılırsa 429).
 
 **Şablonlar:** doğrulama, parola sıfırlama ve giriş kodu e-postalarının konusu, metni ve isteğe bağlı HTML'i
-değiştirilebilir (Sihirbaz → Kullanıcılar → E-posta → **Hesap e-postası şablonları**, örnek değerlerle önizleme).
+değiştirilebilir (Sunucu › Mesaj ve bildirimler › E-posta › **Hesap e-postası şablonları**, örnek değerlerle önizleme).
 Yer tutucular `{app}` (gönderen adı), `{email}`, `{code}` ve `{link}`'tir (`publicUrl` yoksa `{link}` kodu verir); HTML'e
 yazılan değerler kaçışlanır. `lang` verilen şablon yalnızca o dili isteyen istemciye (`Accept-Language`'ın ilk dili) gider,
 dilsiz şablon diğerlerine; şablonu olmayan e-posta yerleşik metinle gider.
@@ -1295,7 +1295,7 @@ curl -H "$H" -X POST "$BASE/_broadcast" -H 'Content-Type: application/json' \
 
 ### Adlandırılmış API anahtarları
 
-Sihirbaz → Güvenlik → Adlandırılmış anahtarlar: her istemciye (n8n, rapor betiği, pano, mobil uygulamanın sunucusu) ayrı
+Sunucu › Erişim ve güvenlik › API anahtarları ve kimlik doğrulama › Adlandırılmış anahtarlar: her istemciye (n8n, rapor betiği, pano, mobil uygulamanın sunucusu) ayrı
 anahtar. Erişim **tam yetki** (yönetici anahtarıyla aynı), **salt okunur** (tüm koleksiyonları okur) veya **belirli
 koleksiyonlar** (okuma ya da okuma-yazma) olabilir; isteğe bağlı son kullanma (30 gün, 90 gün, 1 yıl). Sınırlı anahtar
 izinli koleksiyonlarda kuralları aşar (yönetici gibi; listeleme, özet, dışa/içe aktarma, toplu işlem, canlı abonelik dahil)
@@ -1307,7 +1307,7 @@ iptal edilmiş ya da süresi dolmuş anahtar nedeni yazan bir `401` alır. Son k
 
 ### Webhook'lar
 
-Sunucu → Bakım ve geliştirici → Webhook'lar (veya Sihirbaz → Güvenlik): kayıt eklenince, değişince veya silinince seçtiğiniz adrese (Zapier, n8n, Make,
+Sunucu › Bakım ve geliştirici › Webhook'lar: kayıt eklenince, değişince veya silinince seçtiğiniz adrese (Zapier, n8n, Make,
 Discord köprüsü, kendi servisiniz) JSON POST gider. İsteğe bağlı koleksiyon ve olay filtresi. Gövde:
 
 ```json
@@ -1319,12 +1319,12 @@ tanımlıysa `X-DroidServer-Signature: sha256=<HMAC-SHA256(sır, "<zaman>.<gövd
 zamanlı karşılaştırmalı ve eski zaman damgalarını (örn. 5 dakikadan eski) reddetmelidir. Sır uygulamada üretilir,
 şifreli depoda saklanır ve bir kez gösterilir. 2xx başarıdır; değilse 10 sn, 1 dk ve 5 dk sonra yeniden denenir (aynı
 teslim kimliğiyle; alıcı tekrarları kimlikle ayıklayabilir). Yönlendirme izlenmez, 10 sn zaman aşımı. Bekleyen teslimler
-bellektedir: uygulama kapanırsa kaybolur. Script'lerin `ctx.db` yazmaları da iletilir. Sunucu → Webhook'lar ekranında son
+bellektedir: uygulama kapanırsa kaybolur. Script'lerin `ctx.db` yazmaları da iletilir. Sunucu › Bakım ve geliştirici › Webhook'lar ekranında son
 200 teslim ve "Deneme" (ping olayı); yönetici için `GET /api/_webhooks`, `POST /api/_webhooks/{ad}/test`.
 
 ### Otomasyon kuralları
 
-Sunucu → Otomasyonlar: kod yazmadan "şu olunca şunu yap". Bir kural bir tetikleyici, isteğe bağlı bir koşul ve sırayla
+Sunucu › Veri ve API › Otomasyonlar: kod yazmadan "şu olunca şunu yap". Bir kural bir tetikleyici, isteğe bağlı bir koşul ve sırayla
 çalışan eylemlerden oluşur.
 
 | Parça | Seçenekler |
@@ -1363,7 +1363,7 @@ döngüye girmez. Ekranda son 100 çalışma (başarılı/hatalı ve ne yapıld�
 
 ### Formlar
 
-Sunucu → Formlar: bir koleksiyona kayıt ekleyen herkese açık sayfa (iletişim, başvuru, anket). Adres
+Sunucu › Web sitesi › Formlar: bir koleksiyona kayıt ekleyen herkese açık sayfa (iletişim, başvuru, anket). Adres
 `http://<telefon>:8080/forms/<ad>`; tünel veya doğrudan erişimle internetten de açılır. Sayfa açık/koyu temalıdır,
 JavaScript ve dış kaynak kullanmaz; alan tipine göre giriş kutusu (e-posta, sayı, tarih-saat, seçim, onay kutusu, çok
 satırlı metin) ve tarayıcı doğrulaması (zorunlu, uzunluk, aralık, düzenli ifade) kendiliğinden gelir. Sunucunun
@@ -1388,7 +1388,7 @@ damgası (en az 2 sn doldurma, en çok 2 saat geçerlilik) ve adres başına sı
 
 ### Sayfalar ve panolar
 
-**Sayfalar** (Sunucu → Sayfalar; panelde Sayfalar ve panolar; `pages`) bir koleksiyonu `/pages/<ad>` adresinde liste,
+**Sayfalar** (Sunucu › Web sitesi › Sayfalar; panelde Sayfalar ve panolar; `pages`) bir koleksiyonu `/pages/<ad>` adresinde liste,
 `/pages/<ad>/<id>` adresinde detay olarak yayınlar. HTML sunucuda üretilir: JavaScript yok, arama motorları okur,
 telefonda ve masaüstünde düzgün görünür (kart veya tablo düzeni, tema rengi, açık/koyu tema).
 
@@ -1401,7 +1401,7 @@ telefonda ve masaüstünde düzgün görünür (kart veya tablo düzeni, tema re
 - Görseller sayfanın kendi adresinden (`/pages/<ad>/<id>/files/…`, aynı kural), konum OpenStreetMap bağlantısı, ilişki
   hedefin ilk metin alanıyla gösterilir. Sayfalar başka kaynak yüklemez ve çerçeveye konamaz.
 
-**Panolar** (Sunucu → Panolar; panelde Sayfalar ve panolar; `dashboards`) görünümlerden beslenen kutulardır:
+**Panolar** (Sunucu › Veri ve API › Panolar; panelde Sayfalar ve panolar; `dashboards`) görünümlerden beslenen kutulardır:
 **sayı** (özetli görünümün değeri, örn. `sum_tutar`), **grafik** (gruplu özetin çubuk/çizgi grafiği), **tablo**
 (görünümün ilk satırları) ve **harita** (görünümdeki konum alanı). Kutular panelde sürükle-bırakla, uygulamada
 yukarı/aşağı ile sıralanır; genişlik 1-3 sütun. `shareToken` verilirse `/dashboards/<ad>?token=…` salt okunur olarak
@@ -1410,7 +1410,7 @@ paylaşılır (giriş gerekmez, adresi bilen görür; grafikler SVG, harita karo
 
 ### Ödemeler (Stripe, iyzico, Paddle)
 
-Sunucu → **Ödemeler** (`payments`) ödeme sağlayıcılarını bağlar; birden çok sağlayıcı açılabilir. Müşteri
+Sunucu › Veri ve API › **Ödemeler** (`payments`) ödeme sağlayıcılarını bağlar; birden çok sağlayıcı açılabilir. Müşteri
 **sağlayıcının kendi ödeme sayfasında** öder: kart bilgisi telefondan hiç geçmez. Sonuç sağlayıcının imzalı
 bildirimiyle (webhook) gelir.
 
@@ -1454,7 +1454,7 @@ olarak `<publicUrl>/payments/hook/<stripe|iyzico|paddle>` girilir (ekranda kopya
 
 ### GraphQL
 
-Sihirbaz → Genel → **GraphQL** açıkken `POST /api/graphql` (`{"query", "variables", "operationName"}`) çalışır. Şema
+Sunucu › Veri ve API › API ayarları › **GraphQL** açıkken `POST /api/graphql` (`{"query", "variables", "operationName"}`) çalışır. Şema
 koleksiyonlardan üretilir; her koleksiyon için:
 
 | Kök | Ne yapar |
@@ -1492,7 +1492,7 @@ client.subscribe({ query: 'subscription { tasks(events: ["create"]) { action rec
 
 ### Yapay zekâ (Claude, OpenAI, Gemini) ve anlamsal arama
 
-Sunucu → **Yapay zekâ**: uygulamalarınız yapay zekâyı sunucu üzerinden kullanır. Sağlayıcıyı siz seçersiniz; API
+Sunucu › Veri ve API › **Yapay zekâ**: uygulamalarınız yapay zekâyı sunucu üzerinden kullanır. Sağlayıcıyı siz seçersiniz; API
 anahtarı telefonda şifreli depoda durur, istemcilere hiç gitmez; ücret o sağlayıcıdaki kendi hesabınızdan ödenir.
 
 | Sağlayıcı (`provider`) | Hazır modeller | Notlar |
@@ -1569,7 +1569,7 @@ olmalıdır (sınıflandırma: "öncelik: düşük / yüksek"), çoklu seçimde 
 
 ### Çevrimdışı eşitleme
 
-Koleksiyonda **Çevrimdışı eşitleme** (Sihirbaz → Koleksiyon → Geçmiş, çöp kutusu, saklama ve eşitleme; `sync`) açıkken
+Koleksiyonda **Çevrimdışı eşitleme** (Sunucu › Veri ve API › Koleksiyonlar › koleksiyon › Geçmiş, çöp kutusu, saklama ve eşitleme; `sync`) açıkken
 istemci SDK'ları (TypeScript, Kotlin, Dart, Swift) kayıtları cihazda tutar, bağlantı yokken de okur ve yazar, bağlanınca
 eşitler. Sunucu her değişikliği veritabanı tetikleyicisiyle izler (API, script, içe aktarma ve zincirleme silmeler dahil):
 kayıt başına sürüm, alan başına son değiştiği sürüm ve zaman, silinenler için iz (`keepDays` gün; daha uzun bağlanmayan
@@ -1607,7 +1607,7 @@ gelen eşitleme istekleri ana sunucuya iletilir).
 
 ### Takvim ve kişiler
 
-Koleksiyonda **Takvim** (Sihirbaz → Koleksiyon → Takvim ve kişiler; `calendar`) açıkken alanlar etkinliğe eşlenir:
+Koleksiyonda **Takvim** (Sunucu › Veri ve API › Koleksiyonlar › koleksiyon › Takvim ve kişiler; `calendar`) açıkken alanlar etkinliğe eşlenir:
 başlık (metin), başlangıç ve bitiş (tarih-saat), isteğe bağlı açıklama, yer (metin ya da konum), tüm gün (evet/hayır) ve
 tekrar (`RRULE` metni, örn. `FREQ=WEEKLY;BYDAY=MO`).
 
@@ -1629,7 +1629,7 @@ tekrar (`RRULE` metni, örn. `FREQ=WEEKLY;BYDAY=MO`).
 
 ### Canlı abonelik
 
-`realtime.enabled` iken (Sihirbaz → Genel → Canlı abonelik) istemciler kayıt değişikliklerini anında alır:
+`realtime.enabled` iken (Sunucu › Veri ve API › API ayarları › Canlı abonelik) istemciler kayıt değişikliklerini anında alır:
 `GET /api/realtime?collections=todos,notes` bir **Server-Sent Events** akışı döndürür. Her olay:
 
 ```
@@ -1682,7 +1682,7 @@ görünür ve düzenlenebilir yapar:
 ### WebSocket kanalları
 
 Canlı abonelik (SSE) kayıt değişikliklerini bildirir; sohbet, çok oyunculu oyun veya canlı imleç gibi **iki yönlü**
-mesajlaşma için Sihirbaz → Genel → Canlı abonelik → **WebSocket kanalları** (`realtime.channels`). Kanal adı tam ad
+mesajlaşma için Sunucu › Veri ve API › API ayarları › Canlı abonelik › **WebSocket kanalları** (`realtime.channels`). Kanal adı tam ad
 (`lobby`) ya da sonu `*` olan kalıp (`room:*` → `room:42`); her kanalda kimin katılıp kimin gönderebileceği, bağlı
 olanların listesi ve yeni katılana gönderilecek son ileti sayısı seçilir.
 
@@ -1701,7 +1701,7 @@ tutulur (kalıcı mesajlar için koleksiyon kullanın); bağlantı başına sani
 
 ### Telefon özellikleri (SMS, konum, durum)
 
-Sihirbaz → Genel → **Telefon özellikleri** (`phone`): her biri ayrı açılır, açılınca Android izni istenir.
+Sunucu › Mesaj ve bildirimler › **SMS ve telefon** (`phone`): her biri ayrı açılır, açılınca Android izni istenir.
 
 - **SMS gönderme**: doğrulama kodu, sipariş bildirimi. Yalnızca izinli ülke kodlarıyla başlayan numaralara (varsayılan
   `+90`) ve günlük sınırla (varsayılan 20; aşılınca 429) gönderilir; her gönderim denetim kaydına yazılır (numara
@@ -1758,7 +1758,7 @@ Uygulamayı açmadan yönetim için:
 
 ### Tasker ve otomasyon uygulamaları
 
-Sunucu → IoT / Ev otomasyonu → **Telefon otomasyonu** açıkken Tasker, MacroDroid veya Automate sunucuyu yönetebilir ve sunucu
+Sunucu › IoT / Ev otomasyonu › **Telefon otomasyonu** açıkken Tasker, MacroDroid veya Automate sunucuyu yönetebilir ve sunucu
 olaylarına tepki verebilir. Ayar telefon düzeyindedir; komutlar ve olaylar etkin profile aittir.
 
 **Komutlar** açık (explicit) yayınla gönderilir. Her komutta ayarlardaki gizli anahtar `token` ek değeri olarak
@@ -1791,7 +1791,7 @@ değişkenlerle gelir. Anahtar şifreli depoda durur; **Yenile** ile değiştiri
 ### Komut satırı aracı (CLI)
 
 Sunucuyu bilgisayardan komutlarla yönetmek için tek dosyalık, bağımlılıksız bir araç (Node.js 18+; Windows, macOS,
-Linux). Sunucu onu kimliksiz verir; uygulamada Sunucu → **Komut satırı (CLI)** kopyalanabilir komutları gösterir.
+Linux). Sunucu onu kimliksiz verir; uygulamada Sunucu › Bakım ve geliştirici › **Komut satırı (CLI)** kopyalanabilir komutları gösterir.
 
 ```bash
 curl -o droidserver.mjs http://192.168.1.20:8080/api/_cli
@@ -1820,7 +1820,7 @@ node droidserver.mjs api GET /_jobs                              # herhangi bir 
 
 ### MQTT (IoT)
 
-Sensörler, ESP32/Arduino ve Tasmota gibi cihazlar telefona MQTT ile bağlanır (Sunucu → **MQTT (IoT)**, `mqtt`).
+Sensörler, ESP32/Arduino ve Tasmota gibi cihazlar telefona MQTT ile bağlanır (Sunucu › IoT / Ev otomasyonu › **MQTT**, `mqtt`).
 Telefonun kendi MQTT sunucusu vardır; ayrı bir broker gerekmez.
 
 - **Kimlik:** tüm cihazlar için ortak kullanıcı adı ve parola (parola boş bırakılırsa üretilir, şifreli depoda) ve/veya
@@ -1861,16 +1861,16 @@ Telefonun kendi MQTT sunucusu vardır; ayrı bir broker gerekmez.
 - **Otomasyonda MQTT:** eylem **MQTT mesajı gönder** (konu ve içerikte `{alan}`, isteğe bağlı tutulan); tetikleyici
   **MQTT mesajında** (konu süzgeci): cihaz mesajı kayda yazılmadan kuralı çalıştırır, içerik JSON ise alanları `{alan}`,
   ayrıca `{topic}`, `{payload}`. Örnek: `ev/+/hareket` gelince `ev/salon/lamba = on`.
-- **Sahneler** (`mqtt.scenes`): adlı mesaj grupları (örn. "Akşam": lamba açık, perde kapalı). Sunucu → IoT → **Alanım ve sahneler** ekranından, ana
+- **Sahneler** (`mqtt.scenes`): adlı mesaj grupları (örn. "Akşam": lamba açık, perde kapalı). Sunucu › IoT / Ev otomasyonu › **Alanım ve sahneler** ekranından, ana
   ekrandaki **DroidServer sahneler** widget'ından (ilk dördü), panelden veya `POST /api/_mqtt/scenes/<ad>` ile çalışır.
-- **Sensör panosu** (`sensors`; Sunucu → **Sensör panosu**, panelde Servisler): koleksiyondaki sayı veya evet/hayır alanı
+- **Sensör panosu** (`sensors`; Sunucu › IoT / Ev otomasyonu › **Sensör panosu**, panelde Servisler): koleksiyondaki sayı veya evet/hayır alanı
   için son 6 saat / 24 saat / 7 gün grafiği; `min`/`max` dışındaki yeni değer sağlık uyarısı verir (Telegram, e-posta,
   bildirim). Alanım'da **Geçmişi kaydet** seçilen kontroller de burada çizilir (aşağıda). `GET /api/_sensors?hours=24`.
 - **Home Assistant** (`mqtt.homeAssistant.enabled`; MQTT ekranında): Home Assistant'ın MQTT entegrasyonunu telefona bağlayın; sensörler
   keşif mesajlarıyla (`homeassistant/sensor/…/config`, tutulan) kendiliğinden eklenir, değerler her yeni kayıtta
   `droidserver/<koleksiyon>/state` konusuna gider. Listeden çıkarılan sensör Home Assistant'tan da kalkar.
 
-**Alanım (cihazlar ve bölümler):** Sunucu → IoT → **Alanım ve sahneler** (`mqtt.area`) bu sunucunun alanındaki cihazları
+**Alanım (cihazlar ve bölümler):** Sunucu › IoT / Ev otomasyonu › **Alanım ve sahneler** (`mqtt.area`) bu sunucunun alanındaki cihazları
 tanımlar: ne olduklarını, işlevlerini ve nasıl kontrol edildiklerini. Adlar sizindir; hiçbir oda ya da cihaz adı
 varsayılmaz. Düzenleme yalnız uygulamadan yapılır.
 
@@ -1939,7 +1939,7 @@ Durum: `GET /_mqtt` (bağlı cihazlar, abonelikleri, son mesajlar ve sonuçları
 
 ### DroidServer Remote
 
-Sunucu → **DroidServer Remote**: ücretsiz [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
+Sunucu › IoT / Ev otomasyonu › **DroidServer Remote**: ücretsiz [DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest)
 uygulaması (Android ve Linux) evin dışından telefona **uçtan uca şifreli** bir kanalla bağlanır. Alanım'daki cihazları
 bölümleriyle gösterir ve kontrol eder, MQTT mesajlarını canlı izler, komut gönderir. Aradaki Cloudflare ya da playit
 içeriği göremez. Alanım için DroidServer 1.2 ve Remote 0.2 ya da üstü gerekir.
@@ -1963,7 +1963,7 @@ içeriği göremez. Alanım için DroidServer 1.2 ve Remote 0.2 ya da üstü ger
 
 ### Ağ sürücüsü (WebDAV)
 
-Sunucu → **Ağ sürücüsü**: telefondaki klasörleri bilgisayarda sürücü gibi açar. Dosyaları sürükleyip bırakabilir,
+Sunucu › Medya servisleri › **Ağ sürücüsü**: telefondaki klasörleri bilgisayarda sürücü gibi açar. Dosyaları sürükleyip bırakabilir,
 doğrudan düzenleyebilir, klasör açabilirsiniz. Adres `http://<telefon>:8080/dav` (yol değiştirilebilir); kullanıcı adı
 ve parola ekranda (parola boş bırakılırsa güçlü bir parola üretilir, şifreli depoda durur).
 
@@ -2008,7 +2008,7 @@ Güvenlik:
 
 ### Müzik sunucusu (Subsonic)
 
-Sunucu → **Müzik**, telefondaki müzikleri [Subsonic](http://www.subsonic.org/pages/api.jsp) uyumlu uygulamalarla
+Sunucu › Medya servisleri › **Müzik**, telefondaki müzikleri [Subsonic](http://www.subsonic.org/pages/api.jsp) uyumlu uygulamalarla
 (Android'de Symfonium, Tempo, DSub, Ultrasonic; iPhone'da Amperfy, play:Sub, Substreamer; bilgisayarda Feishin, Sonixd)
 evde ve internetten dinletir. API `/rest` altında, Subsonic 1.16.1 ve OpenSubsonic (`formPost`, `songLyrics`). Dosyalar
 yerinde kalır ve dönüştürülmeden gönderilir.
@@ -2042,7 +2042,7 @@ yerinde kalır ve dönüştürülmeden gönderilir.
 
 ### Video
 
-Sunucu → **Video**, telefondaki video klasörlerini tarayıcıya, kendi uygulamanıza ya da Kodi'ye yayınlar. Dosyalar
+Sunucu › Medya servisleri › **Video**, telefondaki video klasörlerini tarayıcıya, kendi uygulamanıza ya da Kodi'ye yayınlar. Dosyalar
 yerinde kalır ve **dönüştürülmeden** gönderilir: telefonda işlemci harcanmaz, ama oynatıcının çözemediği biçim
 oynamaz (tarayıcılar için en güvenlisi H.264/AAC `.mp4`).
 
@@ -2063,7 +2063,7 @@ oynamaz (tarayıcılar için en güvenlisi H.264/AAC `.mp4`).
   art arda istek güvenlik duvarının hatalı deneme sayacına girer.
 - **Kalınan yer:** izleyici başına saklanır (anahtar adı; herkese açık adreste istemcinin verdiği `client`). %90'ı
   izlenen video "izlendi" sayılır ve "izlemeye devam et" listesinden düşer.
-- **CORS:** başka bir sitedeki oynatıcı (hls.js) için Sunucu → Veri ve API → API ayarları'ndaki CORS ayarı kullanılır. `<video src>` tek
+- **CORS:** başka bir sitedeki oynatıcı (hls.js) için Sunucu › Veri ve API › API ayarları'ndaki CORS ayarı kullanılır. `<video src>` tek
   başına CORS gerektirmez; altyazı (`<track>`) ve hls.js gerektirir.
 - **Deneme sonu (Play):** izleme ve kalınan yer sürer; ayarlar ve belirteç yenileme salt okunur olur.
 - **Panel:** Servisler → Video: durum, tarama, klasörler ve herkese açık adresler.
@@ -2133,7 +2133,7 @@ Diziler/Dizi Adı/Sezon 01/Dizi Adı S01E01.mkv
 
 #### Akıllı TV'de izleme (DLNA)
 
-Sunucu → Medya servisleri → **Akıllı TV (DLNA)** ekranında **TV'de göster**'i açın (panelde Servisler → Akıllı TV); kaynak klasörler Müzik ve Video ekranlarında seçilir. DroidServer bir DLNA medya sunucusu
+Sunucu › Medya servisleri › **Akıllı TV (DLNA)** ekranında **TV'de göster**'i açın (panelde Servisler → Akıllı TV); kaynak klasörler Müzik ve Video ekranlarında seçilir. DroidServer bir DLNA medya sunucusu
 olarak duyurulur; aynı Wi-Fi'daki TV'nin "Kaynaklar" ya da "Medya" listesinde sunucunun adıyla görünür.
 
 - **İçerik:** Video altında video klasörleri (alt klasörleriyle); Müzik altında Albümler, Sanatçılar ve klasörler.
@@ -2163,7 +2163,7 @@ yetmedi, aşırı pil kullanımı, kullanıcı durdurdu…); aynı bilgi Loglar'
 
 ### Ortam ve sırlar (.env)
 
-Sunucu → **Ortam ve sırlar**: tüm sunucu için ortak ortam değişkenleri (`env`). Script'ler `ctx.env`'den okur (script'e
+Sunucu › Uygulamalar ve oyunlar › **Ortam ve sırlar**: tüm sunucu için ortak ortam değişkenleri (`env`). Script'ler `ctx.env`'den okur (script'e
 özel `scripts.env` aynı adı ezer), kendi uygulamalarınıza ortam değişkeni olarak verilir, "ortak ortamı kullan" açık
 bileşenler de alır. Her değişken ya **sır** (kilit simgesi; varsayılan) ya düz metindir:
 
@@ -2175,12 +2175,12 @@ bileşenler de alır. Her değişken ya **sır** (kilit simgesi; varsayılan) ya
 - **İçe aktar** bir `.env` dosyasındaki değişkenleri ekler (yeniler sır sayılır); **Dışa aktar** tüm değerleri düz metin
   yazar (yeni telefona taşımak için; işiniz bitince silin). Yedekte sır değerleri bulunmadığından yeni telefonda yeniden
   girilir; eksik olanlar ekranda listelenir.
-- Kaydedince sonraki deploy'da geçerli olur ("Kaydet ve deploy et" hemen uygular). Kaydedilmemiş sihirbaz taslağı
+- Kaydedince sonraki deploy'da geçerli olur ("Kaydet ve uygula" hemen uygular). Kaydedilmemiş sihirbaz taslağı
   korunur, aynı değişiklik ona da uygulanır.
 
 ### Kendi uygulamalarınız
 
-Sunucu → **Uygulamalar**: kendi yazdığınız sunucuyu (Node.js, Python, Java/Kotlin veya derlenmiş bir ikili) telefonda
+Sunucu › Uygulamalar ve oyunlar › **Uygulamalar**: kendi yazdığınız sunucuyu (Node.js, Python, Java/Kotlin veya derlenmiş bir ikili) telefonda
 çalıştırın. Örnek: Express ile yazılmış bir API.
 
 1. Bileşenler'den çalışma ortamını kurun (örn. **nodejs**; bkz. Bileşen kataloğu).
@@ -2388,7 +2388,7 @@ Sunucu sahibi Minecraft EULA'sını kurulumda kabul eder; `eula.txt` buna göre 
 
 ### Sunucu profilleri
 
-Sunucu → Profiller: aynı telefonda birden çok bağımsız sunucu (örn. "Ev", "Test", "Müşteri A"). Her profilin kendi
+Sunucu › Gelişmiş › Profiller: aynı telefonda birden çok bağımsız sunucu (örn. "Ev", "Test", "Müşteri A"). Her profilin kendi
 konfigürasyonu, portu, SQLite veritabanı, yüklenen dosyaları, script'leri, statik sitesi, yedekleri ve geçmişi vardır;
 mevcut kurulum "Varsayılan" profildir (klasör düzeni değişmez, diğerleri `files/profiles/<id>/` altında). Aynı anda bir
 profil çalışır: geçişte çalışan sunucu durur, yeni profil kuruluysa onun sunucusu başlar (kurulmadıysa sihirbaz açılır).
@@ -2399,10 +2399,10 @@ profillere farklı veritabanı adı verin. Profil silinince verisi de silinir (v
 
 Ana telefon çökerse veriler kaybolmasın ve hizmet sürsün diye ikinci bir telefon **salt okunur canlı kopya** tutabilir.
 
-1. Ana sunucuda Sihirbaz → Veritabanı → **Bu sunucu kopyalanabilir** (`replication.source`). Kopyalanan her tabloya
+1. Ana sunucuda Sunucu › Gelişmiş › Veritabanı › **Bu sunucu kopyalanabilir** (`replication.source`). Kopyalanan her tabloya
    veritabanı tetikleyicisi kurulur: API, script, içe aktarma, hesap işlemleri ve zincirleme silmeler dahil her yazma
    sıra numarasıyla `_changes` günlüğüne düşer (`replication.keepDays`, 7 gün).
-2. İkinci telefonda Sihirbaz → Veritabanı → **Bu telefonu başka bir sunucunun kopyası yap**: **Yerel ağda ara** (mDNS) veya
+2. İkinci telefonda Sunucu › Gelişmiş › Veritabanı › **Bu telefonu başka bir sunucunun kopyası yap**: **Yerel ağda ara** (mDNS) veya
    adresi yazın, ana sunucunun yönetici anahtarını girin (adlandırılmış tam yetkili anahtar önerilir), **Bağlan**.
    Koleksiyonlar, kurallar, kullanıcı ayarları ve sırlar (anahtarlar, JWT sırrı, SMTP…) anadan gelir; port, veritabanı,
    erişim, yedek ve uyarı ayarları kopyanın kendisinin kalır. Kopya PostgreSQL, ana SQLite olabilir (veya tersi).
@@ -2424,7 +2424,7 @@ sayaçları ileri alınır, denetim kaydına yazılır) ve kopyalanabilir kalır
 token'ları geçerli kalır (yenileme token'ları ana sunucudaydı: süresi dolan yeniden giriş yapar). Kopya en fazla
 `intervalSec` kadar geridedir; son saniyelerdeki yazmalar kaybolabilir.
 
-**Otomatik devralma** (kopyada Sihirbaz → Veritabanı → **Otomatik devral**, `replication.failover.auto`): ana sunucudan
+**Otomatik devralma** (kopyada Sunucu › Gelişmiş › Veritabanı › **Otomatik devral**, `replication.failover.auto`): ana sunucudan
 `afterSec` (120) saniye boyunca hiç yanıt gelmezse kopya kendiliğinden devralır ve kritik sağlık uyarısı gönderir. Herhangi
 bir HTTP yanıtı (hata kodu dahil) ana sunucunun ayakta olduğu sayılır. Kopan bu telefon olmasın diye devralmadan önce:
 ilk kopyalama bitmiş olmalı, telefon bir ağa bağlı olmalı ve **tanık adresi** (`witness`, örn. modem `http://192.168.1.1`)
@@ -2475,8 +2475,8 @@ curl "http://<sunucu>:8080/api/_replication/role"     # {"role":"primary|replica
 ### Yerel ağ keşfi ve QR
 
 Sunucu çalışırken yerel ağda **mDNS/DNS-SD** ile duyurulur (`_droidserver._tcp`; ad, port, TXT'de `path` = API yolu,
-doğrudan erişimde `https` portu, `v`). Anahtar veya token duyurulmaz; kapatmak için Erişim yolları › Yol ayarları (ya da
-Sihirbaz → Erişim) → **Yerel ağda görünür ol** (`access.discovery: false`).
+doğrudan erişimde `https` portu, `v`). Anahtar veya token duyurulmaz; kapatmak için Sunucu › Erişim ve güvenlik › Erişim yolları ›
+Yol ayarları › **Yerel ağda görünür ol** (`access.discovery: false`).
 
 ```bash
 dns-sd -B _droidserver._tcp          # macOS;  Linux: avahi-browse -r _droidserver._tcp
@@ -2522,7 +2522,7 @@ tutucularının eşleştiğini denetler; yeni metin eklerken bütün kataloglara
 
 ## İnternetten erişim
 
-Sihirbazın **Erişim** adımında seçilir. Her yolda uygulama yapabileceğini kendisi yapar, yapamadığını adım adım anlatır;
+Sunucu › Erişim ve güvenlik › **Erişim yolları**'nda seçilir. Her yolda uygulama yapabileceğini kendisi yapar, yapamadığını adım adım anlatır;
 sunucu çalışırken Durum ekranı adresleri ve algılanan sorunları gösterir.
 
 | Yol | Ne gerekir | Uygulamanın yaptığı | Bilinmesi gerekenler |
