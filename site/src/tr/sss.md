@@ -15,7 +15,8 @@ seçtiğiniz yerlere gider. Ayrıntılar [gizlilik politikasında](gizlilik.html
 ### İnternet olmadan çalışır mı?
 
 Evet. Sunucu aynı Wi-Fi'daki cihazlara internet bağlantısı olmadan da hizmet verir. İnternetten erişim için Cloudflare
-tüneli, Tailscale veya alan adıyla doğrudan erişim seçilebilir.
+tüneli, Tailscale ya da alan adıyla doğrudan erişim tek tek ya da birlikte açılabilir (**Sunucu › Erişim ve güvenlik ›
+Erişim yolları**).
 
 ### Telefon kapanırsa ne olur?
 
@@ -81,7 +82,7 @@ seçenekleri görünür.
 ### Play sürümünde kullanıcılarıma kodları ücretsiz nasıl gönderirim?
 
 SIM'den SMS için DroidServer Runner'ı kurun (yukarıya bakın). Runner'sız ücretsiz ve otomatik yol Telegram:
-Sihirbaz → Kullanıcılar → **Telegram**'da kendi botunuzu ekleyin; kullanıcılar hesaplarını bir kez bağlar, giriş kodları
+Sunucu › Veri ve API › Kullanıcılar › Ayarlar › **Telegram**'da kendi botunuzu ekleyin; kullanıcılar hesaplarını bir kez bağlar, giriş kodları
 ve bildirimler bu botla gider. E-postayla kod, doğrulayıcı uygulama (iki adımlı doğrulama) ve SMS sağlayıcıları (Netgsm,
 İleti Merkezi, Twilio) da kullanılabilir.
 
@@ -89,7 +90,7 @@ ve bildirimler bu botla gider. E-postayla kod, doğrulayıcı uygulama (iki adı
 
 ### Sunucumu başka telefona nasıl taşırım?
 
-Eski telefonda **Sunucu → Yedekler → Şimdi yedekle** ile bir yedek alıp dışa aktarın, yeni telefonda **Dosyadan geri
+Eski telefonda **Sunucu › Bakım ve geliştirici › Yedekler › Şimdi yedekle** ile bir yedek alıp dışa aktarın, yeni telefonda **Dosyadan geri
 yükle** ile yükleyin. Sırlar güvenlik nedeniyle yedeğe girmez: şifreli alanlarınız varsa alan şifreleme anahtarını,
 **Ortam ve sırlar (.env)** dosyasını ayrıca taşıyın; tünel, Telegram ve yapay zekâ anahtarlarını yeniden girin.
 Ayrıntılar [Nasıl kullanılır?](nasil-kullanilir.html) rehberinde.

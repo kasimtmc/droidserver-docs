@@ -18,24 +18,29 @@ So that the server keeps running with the screen off, keep the phone on the char
 
 After a short introduction comes the **How would you like to start?** page:
 
-- **A ready-made example:** Blog, Shop and orders, Appointment or Task tracking. Collections, access rules, sample
-  records and a simple site are set up for you. This is the quickest way to try it out.
-- **Start empty (wizard):** you choose everything step by step.
+- **A ready-made example:** Blog, Shop and orders, Appointment or Task tracking. The wizard opens with the example; when
+  you save, collections, access rules, sample records and a simple site are set up for you. This is the quickest way to
+  try it out.
+- **Start empty (choose a goal):** the **What do you want to do?** page opens (see below).
 
-## 3. The wizard
+## 3. What do you want to do?
 
-The wizard asks what your server should do in seven steps. Fill in only what you need at each step; you can change
-everything later with **Server → Edit with wizard**.
+On this page you choose what you want to do with your server; each goal asks only its own steps. On a first setup the
+server's name and port (8080 by default) are asked first.
 
-1. **General:** the server's name, port (8080 by default), API path and, if you want, a static site.
-2. **Database:** SQLite (the default, nothing to install) or PostgreSQL; scheduled backups and cloud backup.
-3. **Users:** email and password accounts for your app's users (optional).
-4. **Collections:** the tables and fields of your data; REST and GraphQL endpoints are created for each collection
-   automatically. This is where you choose who can read and write.
-5. **Security:** API key or JWT, the web admin panel, rate limits and the firewall.
-6. **Access:** where the server can be reached from (see "Access from the internet" below).
-7. **Summary and deploy:** a summary of the changes and the schema plan. **Save and deploy** starts the server with the
-   new settings.
+- **Publish a website:** the static site, access and a summary.
+- **API and data for my app:** the database (SQLite or PostgreSQL), collections, users, security, access and a summary.
+  REST and GraphQL endpoints are created for each collection automatically; this is where you choose who can read and
+  write.
+- **Minecraft server**, **Run my own app** and **Move my server** open their own setup flows.
+- **Share music, video, files** and **IoT / Home automation** are a guide that opens the related screens in order.
+- **All settings:** the whole seven-step wizard (General, Database, Users, Collections, Security, Access, Summary and
+  deploy).
+
+In the summary step, **Save and apply** starts the server with the new settings. Later you change every setting in the
+**Server** tab: features sit in groups such as Website, Data and API, Media services, and Access and security, and the
+search on top searches them all. Each feature is edited on its own screen and applied with the **Save and apply** bar at
+the bottom. In this guide, paths are written like **Server › Maintenance and developer › Backups**.
 
 ![Wizard, General step](../img/en/wizard-general.jpg)
 
@@ -64,41 +69,44 @@ curl -H "Authorization: Bearer <key>" http://192.168.1.20:8080/api/collections/t
 ```
 
 To add a record, send JSON to the same address with `POST`. The server describes all its endpoints at
-`/api/_openapi.json`; you can also try requests from inside the app with **Server → API explorer**.
+`/api/_openapi.json`; you can also try requests from inside the app with **Server › Data and API › API explorer**.
 
 ![API explorer](../img/en/api-explorer.jpg)
 
 ## 6. Publishing a site
 
-Put your site's files (`index.html`, CSS, JavaScript, images) in a zip file and pick it with **Server → Static site →
-Upload zip**. Once the upload finishes the site is live; there's no need to restart the server. For no-code list and
-detail pages use **Server → Pages**, and for dashboards with numbers and charts **Server → Dashboards**.
+Put your site's files (`index.html`, CSS, JavaScript, images) in a zip file, turn the site on in **Server › Website ›
+Static site** and save, then pick the zip with **Upload zip**. Once the upload finishes the site is live; there's no need
+to restart the server. For no-code list and detail pages use **Server › Website › Pages**, and for dashboards with
+numbers and charts **Server › Data and API › Dashboards**.
 
-![Server screen with the static site](../img/en/server.jpg)
+![Static site and zip upload](../img/en/server.jpg)
 
 ## 7. The web panel
 
 To manage records, users, logs and settings from a computer's browser:
 
-1. Turn on **Wizard → Security → Web admin panel** and save.
+1. Turn on the panel in **Server › Access and security › Web panel** and tap **Save and apply**.
 2. Open `http://<phone-address>:8080/_admin` in the browser.
 3. On the phone, tap **Status → Web panel → Create pairing code** and enter the code shown in the panel.
 
-If the panel can also be reached from the internet (a tunnel or a domain name), turn on the authenticator code in the
-same wizard step too.
+If the panel can also be reached from the internet (a tunnel or a domain name), turn on the authenticator code on the
+same screen too.
 
 ## 8. Access from the internet
 
-At first the server can only be reached from your home network. In **Wizard → Access**:
+At first the server can only be reached from your home network. In **Server › Access and security › Access routes**
+you can turn on these routes; they can also be on together (for example the site through Cloudflare and the game server
+through an open port). On the same screen you choose which service opens through which route; settings such as the
+port and the tunnel token are in **Route settings**.
 
 - **Cloudflare Tunnel:** the easiest; works on mobile data too, no ports to open on the router. A quick tunnel without
   an account, or a permanent address with your own domain name.
 - **Tailscale (only your own devices):** the server isn't exposed to the internet; only your own devices signed in to
   Tailscale can reach it.
-- **Directly from the internet (IP address):** HTTPS on the phone's internet address; on Wi-Fi a port is opened on the
-  router.
+- **Direct access (open port):** HTTPS on the phone's internet address; on Wi-Fi a port is opened on the router.
 
-![Wizard, Access step](../img/en/wizard-access.jpg)
+![Options for access from the internet](../img/en/wizard-access.jpg)
 
 Before opening the server to the internet, review your collections' access rules and your API key.
 
@@ -112,16 +120,16 @@ version) and manages it together with the server.
 
 ## 10. Backups
 
-**Server → Backups → Back up now** writes the database, uploaded files, scripts and the site into a single zip. In the
-wizard's Database step you can turn on scheduled backups and encrypted cloud backup; the **Automatic copy folder**
-also writes a copy of each backup to a folder you choose (for example Google Drive).
+**Server › Maintenance and developer › Backups › Back up now** writes the database, uploaded files, scripts and the site
+into a single zip. On the same screen you can turn on scheduled backups and encrypted cloud backup; the **Automatic copy
+folder** also writes a copy of each backup to a folder you choose (for example Google Drive).
 
 For security, secrets (passwords, API keys, the tunnel token) aren't included in backups. If you're moving a backup to
 another phone, also keep:
 
-- If you have encrypted fields, **Wizard → Database → Field encryption → Copy key**; on the new phone **Enter an
-  existing key**.
-- **Server → Environment and secrets (.env) → Export**; on the new phone **Import**.
+- If you have encrypted fields, **Server › Advanced › Database › Field encryption › Copy key**; on the new phone **Enter
+  an existing key**.
+- **Server › Apps and games › Environment and secrets (.env) › Export**; on the new phone **Import**.
 - Re-enter the tunnel, Telegram and AI keys on the new phone.
 
 ## 11. Running in the background
@@ -140,17 +148,18 @@ autostart setting yourself.
 
 ## 12. Alerts and remote management
 
-**Wizard → General → Health alerts**: you get a phone notification, an email or a Telegram message when the disk is
+**Server › Messages and notifications › Health alerts**: you get a phone notification, an email or a Telegram message when the disk is
 nearly full, errors increase, the battery gets hot or a backup fails. If you set up an admin chat on Telegram, you can
 manage the server remotely with the bot's `/status`, `/backup`, `/logs`, `/startserver` and `/stopserver` commands.
 
 ## 13. Music, video and games
 
-- **Music:** in Server → **Music**, pick your music folders and add a music user. Listen at home and over the internet
+- **Music:** in Server › Media services › **Music**, pick your music folders and add a music user. Listen at home and over the internet
   with Subsonic-compatible apps such as Symfonium, Tempo or DSub (or with DroidServer Player).
-- **Video:** in Server → **Video**, pick your video folders. Watch in a browser, in Kodi or in DroidServer Player; your
-  position is remembered. Turn on **Show on TV** on the Music or Video screen and smart TVs find DroidServer over DLNA.
-- **Minecraft:** first install Java from Components, then Apps → **Set up a Minecraft server**. Java players connect
+- **Video:** in Server › Media services › **Video**, pick your video folders. Watch in a browser, in Kodi or in
+  DroidServer Player; your position is remembered. Turn on **Show on TV** in Server › Media services › **Smart TV
+  (DLNA)** and smart TVs find DroidServer over DLNA.
+- **Minecraft:** first install Java from Components, then Server › Apps and games › **Minecraft server**. Java players connect
   directly, Bedrock players through Geyser; the world is included in backups.
 
 ![Music screen](../img/en/music.jpg)
@@ -168,8 +177,8 @@ Three free companion apps are installed from GitHub:
   appear in DroidServer; otherwise there is only an info card at the bottom of the Status screen.
 - **[DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest):** connects to the phone from outside your home over an end-to-end encrypted
   channel. It shows and controls your MQTT devices in My area by section and watches messages live. Cloudflare or
-  playit in between cannot read the content. It runs on Android and Linux. On the phone, open Server → **DroidServer
-  Remote**, tap "Create pairing code" and paste the text into "Add server" in Remote; only devices you pair can connect.
+  playit in between cannot read the content. It runs on Android and Linux. On the phone, open Server › IoT / Home automation ›
+  **DroidServer Remote**, tap "Create pairing code" and paste the text into "Add server" in Remote; only devices you pair can connect.
 
 ![Add app: running as a container in Runner](../img/en/container.jpg)
 

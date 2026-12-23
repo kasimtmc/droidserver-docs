@@ -15,7 +15,8 @@ are in the [privacy policy](privacy.html).
 ### Does it work without internet?
 
 Yes. The server serves devices on the same Wi-Fi without an internet connection. For access from the internet you can
-choose a Cloudflare tunnel, Tailscale, or direct access with a domain name.
+turn on a Cloudflare tunnel, Tailscale or direct access with a domain name, alone or together (**Server › Access and
+security › Access routes**).
 
 ### What happens if the phone turns off?
 
@@ -80,7 +81,7 @@ live in DroidServer Runner: once Runner is installed, the SMS and container opti
 ### How do I send codes to my users for free in the Play version?
 
 For SMS from the SIM, install DroidServer Runner (see above). Without Runner, the free, automatic way is Telegram: add
-your own bot in Wizard → Users → **Telegram**; users link their account once, and sign-in codes and notifications go
+your own bot in Server › Data and API › Users › Settings › **Telegram**; users link their account once, and sign-in codes and notifications go
 through this bot. You can also use e-mail codes, an authenticator app (two-step verification) and SMS providers (Netgsm,
 İleti Merkezi, Twilio).
 
@@ -88,7 +89,7 @@ through this bot. You can also use e-mail codes, an authenticator app (two-step 
 
 ### How do I move my server to another phone?
 
-On the old phone, take a backup with **Server → Backups → Back up now** and export it; on the new phone load it with
+On the old phone, take a backup with **Server › Maintenance and developer › Backups › Back up now** and export it; on the new phone load it with
 **Restore from file**. For security, secrets aren't included in backups: if you have encrypted fields, also move the
 field encryption key and the **Environment and secrets (.env)** file, and re-enter the tunnel, Telegram and AI keys.
 Details are in the [How to use](how-to-use.html) guide.

@@ -17,25 +17,29 @@ Sunucunun ekran kapalıyken de çalışabilmesi için telefonu mümkünse şarjd
 
 Kısa tanıtımdan sonra **Nasıl başlamak istersiniz?** sayfası gelir:
 
-- **Hazır bir örnek:** Blog, Mağaza ve sipariş, Randevu veya Görev takibi. Koleksiyonlar, erişim kuralları, örnek
-  kayıtlar ve basit bir site kendiliğinden kurulur. Denemek için en hızlı yol budur.
-- **Boş başla (sihirbaz):** her şeyi adım adım siz seçersiniz.
+- **Hazır bir örnek:** Blog, Mağaza ve sipariş, Randevu veya Görev takibi. Sihirbaz örnekle açılır; kaydedince
+  koleksiyonlar, erişim kuralları, örnek kayıtlar ve basit bir site kendiliğinden kurulur. Denemek için en hızlı yol budur.
+- **Boş başla (amaç seçimi):** **Ne yapmak istiyorsunuz?** sayfası açılır (aşağıda).
 
 ![Karşılama ekranı](../img/01-karsilama.png)
 
-## 3. Sihirbaz
+## 3. Ne yapmak istiyorsunuz?
 
-Sihirbaz sunucunuzun ne yapacağını yedi adımda sorar. Her adımda yalnızca ihtiyacınız olanı doldurun; daha sonra
-**Sunucu → Sihirbazla düzenle** ile her şeyi değiştirebilirsiniz.
+Bu sayfada sunucunuzla ne yapmak istediğinizi seçersiniz; her amaç yalnızca kendi adımlarını sorar. İlk kurulumda önce
+sunucunun adı ve portu (varsayılan 8080) sorulur.
 
-1. **Genel:** sunucunun adı, portu (varsayılan 8080), API yolu ve isterseniz statik site.
-2. **Veritabanı:** SQLite (varsayılan, ek kurulum yok) ya da PostgreSQL; zamanlanmış yedek ve bulut yedeği.
-3. **Kullanıcılar:** uygulamanızın kullanıcıları için e-posta ve parolayla hesaplar (isteğe bağlı).
-4. **Koleksiyonlar:** verilerinizin tabloları ve alanları; her koleksiyon için REST ve GraphQL uçları kendiliğinden
-   oluşur. Kimin okuyup yazabileceğini burada seçersiniz.
-5. **Güvenlik:** API anahtarı veya JWT, web yönetim paneli, hız sınırları ve güvenlik duvarı.
-6. **Erişim:** sunucuya nereden ulaşılacağı (aşağıda "İnternetten erişim").
-7. **Özet ve deploy:** değişikliklerin özeti ve şema planı. **Kaydet ve deploy et** ile sunucu yeni ayarlarla açılır.
+- **Web sitesi yayınla:** statik site, erişim ve özet.
+- **Uygulamam için API ve veri:** veritabanı (SQLite ya da PostgreSQL), koleksiyonlar, kullanıcılar, güvenlik, erişim
+  ve özet. Her koleksiyon için REST ve GraphQL uçları kendiliğinden oluşur; kimin okuyup yazabileceğini burada seçersiniz.
+- **Minecraft sunucusu**, **Kendi uygulamamı çalıştır** ve **Sunucumu taşı** kendi kurulum akışlarını açar.
+- **Müzik, video, dosya paylaş** ve **IoT / Ev otomasyonu** ilgili ekranları sırayla açan bir rehberdir.
+- **Tüm ayarlar:** yedi adımlı sihirbazın tamamı (Genel, Veritabanı, Kullanıcılar, Koleksiyonlar, Güvenlik, Erişim,
+  Özet ve deploy).
+
+Özet adımında **Kaydet ve uygula** ile sunucu yeni ayarlarla açılır. Daha sonra her ayarı **Sunucu** sekmesinde
+değiştirirsiniz: özellikler Web sitesi, Veri ve API, Medya servisleri, Erişim ve güvenlik gibi gruplarda durur, üstteki
+arama hepsinde arar. Her özellik kendi ekranında düzenlenir ve alttaki **Kaydet ve uygula** ile uygulanır. Bu rehberde
+yollar **Sunucu › Bakım ve geliştirici › Yedekler** biçiminde yazılır.
 
 ![Sihirbaz, Genel adımı](../img/tr/sihirbaz-genel.jpg)
 
@@ -64,38 +68,41 @@ curl -H "Authorization: Bearer <anahtar>" http://192.168.1.20:8080/api/collectio
 ```
 
 Kayıt eklemek için aynı adrese `POST` ile JSON gönderin. Sunucu `/api/_openapi.json` adresinde bütün uçların
-açıklamasını verir; **Sunucu → API gezgini** ile istekleri uygulamanın içinden de deneyebilirsiniz.
+açıklamasını verir; **Sunucu › Veri ve API › API gezgini** ile istekleri uygulamanın içinden de deneyebilirsiniz.
 
 ![Durum ekranında Bağlan (QR) ve İstemci erişimi](../img/tr/durum-araclar.jpg)
 
 ## 6. Site yayınlama
 
-Sitenizin dosyalarını (`index.html`, CSS, JavaScript, görseller) bir zip dosyasına sıkıştırın, **Sunucu → Statik site →
-Zip yükle** ile seçin. Yükleme bitince site yayındadır; sunucuyu yeniden başlatmak gerekmez. Kodsuz liste ve detay
-sayfaları için **Sunucu → Sayfalar**, sayı ve grafikli panolar için **Sunucu → Panolar** kullanılabilir.
+Sitenizin dosyalarını (`index.html`, CSS, JavaScript, görseller) bir zip dosyasına sıkıştırın, **Sunucu › Web sitesi ›
+Statik site**'de siteyi açıp kaydedin, sonra **Zip yükle** ile seçin. Yükleme bitince site yayındadır; sunucuyu yeniden
+başlatmak gerekmez. Kodsuz liste ve detay sayfaları için **Sunucu › Web sitesi › Sayfalar**, sayı ve grafikli panolar
+için **Sunucu › Veri ve API › Panolar** kullanılabilir.
 
-![Sunucu ekranında statik site](../img/tr/sunucu.jpg)
+![Statik site ve zip yükleme](../img/tr/sunucu.jpg)
 
 ## 7. Web paneli
 
 Bilgisayarın tarayıcısından kayıtları, kullanıcıları, logları ve ayarları yönetmek için:
 
-1. **Sihirbaz → Güvenlik → Web yönetim paneli**'ni açıp kaydedin.
+1. **Sunucu › Erişim ve güvenlik › Web paneli**'nde paneli açıp **Kaydet ve uygula**'ya dokunun.
 2. Tarayıcıda `http://<telefonun-adresi>:8080/_admin` adresini açın.
 3. Telefonda **Durum → Web paneli → Eşleştirme kodu oluştur**'a dokunup gösterilen kodu panele girin.
 
-Panel internetten de açılabilir durumdaysa (tünel veya alan adı) aynı sihirbaz adımındaki doğrulayıcı kodunu da açın.
+Panel internetten de açılabilir durumdaysa (tünel veya alan adı) aynı ekrandaki doğrulayıcı kodunu da açın.
 
 ## 8. İnternetten erişim
 
-Sunucu başlangıçta yalnızca ev ağınızdan erişilir. **Sihirbaz → Erişim**'de:
+Sunucu başlangıçta yalnızca ev ağınızdan erişilir. **Sunucu › Erişim ve güvenlik › Erişim yolları**'nda şu yollar
+açılabilir; birlikte de açık olabilirler (örneğin site Cloudflare'den, oyun sunucusu port açarak). Hangi hizmetin hangi
+yoldan açılacağını aynı ekranda seçersiniz; port, tünel anahtarı gibi ayarlar **Yol ayarları**'ndadır.
 
 - **Cloudflare Tunnel:** en kolayı; mobil veride de çalışır, modemde port açmak gerekmez. Hesap olmadan hızlı tünel
   ya da kendi alan adınızla kalıcı adres.
 - **Tailscale:** sunucu internete açılmaz; yalnızca Tailscale'e giriş yaptığınız kendi cihazlarınız ulaşır.
-- **İnternetten doğrudan (IP adresi):** telefonun internet adresiyle HTTPS; Wi-Fi'da modemde port açılır.
+- **Doğrudan erişim (port açma):** telefonun internet adresiyle HTTPS; Wi-Fi'da modemde port açılır.
 
-![Sihirbaz, Erişim adımı](../img/tr/sihirbaz-erisim.jpg)
+![İnternetten erişim seçenekleri](../img/tr/sihirbaz-erisim.jpg)
 
 Sunucuyu internete açmadan önce koleksiyonların erişim kurallarını ve API anahtarınızı gözden geçirin.
 
@@ -109,16 +116,16 @@ Play'den) ve sunucuyla birlikte yönetir.
 
 ## 10. Yedekler
 
-**Sunucu → Yedekler → Şimdi yedekle** veritabanını, yüklenen dosyaları, script'leri ve siteyi tek bir zip'e yazar.
-Sihirbazın Veritabanı adımında zamanlanmış yedek ve şifreli bulut yedeği açılabilir; **Otomatik kopya klasörü** her
+**Sunucu › Bakım ve geliştirici › Yedekler › Şimdi yedekle** veritabanını, yüklenen dosyaları, script'leri ve siteyi
+tek bir zip'e yazar. Aynı ekranda zamanlanmış yedek ve şifreli bulut yedeği açılabilir; **Otomatik kopya klasörü** her
 yedeğin bir kopyasını seçtiğiniz klasöre (örneğin Google Drive) de yazar.
 
 Güvenlik için sırlar (parolalar, API anahtarları, tünel anahtarı) yedeğe girmez. Yedeği başka telefona taşıyacaksanız
 şunları ayrıca saklayın:
 
-- Şifreli alanlarınız varsa **Sihirbaz → Veritabanı → Alan şifreleme → Anahtarı kopyala**; yeni telefonda **Var olan
-  anahtarı gir**.
-- **Sunucu → Ortam ve sırlar (.env) → Dışa aktar**; yeni telefonda **İçe aktar**.
+- Şifreli alanlarınız varsa **Sunucu › Gelişmiş › Veritabanı › Alan şifreleme › Anahtarı kopyala**; yeni telefonda
+  **Var olan anahtarı gir**.
+- **Sunucu › Uygulamalar ve oyunlar › Ortam ve sırlar (.env) › Dışa aktar**; yeni telefonda **İçe aktar**.
 - Tünel, Telegram ve yapay zekâ anahtarlarını yeni telefonda yeniden girin.
 
 ## 11. Arka planda çalışma
@@ -137,18 +144,18 @@ kendiniz denetleyin.
 
 ## 12. Uyarılar ve uzaktan yönetim
 
-**Sihirbaz → Genel → Sağlık uyarıları**: disk dolmak üzereyken, hatalar artınca, pil ısınınca veya yedek alınamayınca
+**Sunucu › Mesaj ve bildirimler › Sağlık uyarıları**: disk dolmak üzereyken, hatalar artınca, pil ısınınca veya yedek alınamayınca
 telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yönetici sohbetini ayarlarsanız bottan
 `/durum`, `/yedek`, `/loglar`, `/baslat` ve `/durdur` komutlarıyla sunucuyu uzaktan yönetebilirsiniz.
 
 ## 13. Müzik, video ve oyun
 
-- **Müzik:** Sunucu → **Müzik**'te müzik klasörlerinizi seçin ve bir müzik kullanıcısı ekleyin. Symfonium, Tempo, DSub
+- **Müzik:** Sunucu › Medya servisleri › **Müzik**'te müzik klasörlerinizi seçin ve bir müzik kullanıcısı ekleyin. Symfonium, Tempo, DSub
   gibi Subsonic uyumlu uygulamalarla (ya da DroidServer Player ile) evde ve internetten dinlersiniz.
-- **Video:** Sunucu → **Video**'da video klasörlerinizi seçin. Tarayıcıdan, Kodi'den ya da DroidServer Player'dan
-  izlersiniz; kaldığınız yer hatırlanır. Müzik ya da Video ekranında **TV'de göster** açılırsa akıllı TV'ler
-  DroidServer'ı DLNA ile bulur.
-- **Minecraft:** önce Bileşenler'den Java'yı kurun, sonra Uygulamalar → **Minecraft sunucusu kur**. Java oyuncuları
+- **Video:** Sunucu › Medya servisleri › **Video**'da video klasörlerinizi seçin. Tarayıcıdan, Kodi'den ya da
+  DroidServer Player'dan izlersiniz; kaldığınız yer hatırlanır. Sunucu › Medya servisleri › **Akıllı TV (DLNA)**'da
+  **TV'de göster** açılırsa akıllı TV'ler DroidServer'ı DLNA ile bulur.
+- **Minecraft:** önce Bileşenler'den Java'yı kurun, sonra Sunucu › Uygulamalar ve oyunlar › **Minecraft sunucusu**. Java oyuncuları
   doğrudan, Bedrock oyuncuları Geyser ile bağlanır; dünya yedeklere girer.
 
 ![Müzik ekranı](../img/tr/muzik.jpg)
@@ -166,8 +173,8 @@ telefon bildirimi, e-posta ya da Telegram mesajı alırsınız. Telegram'da yön
   container seçenekleri görünür; kurulu değilse Durum ekranının altında yalnızca bilgi kartı vardır.
 - **[DroidServer Remote](https://github.com/kasimtmc/droidserver-remote/releases/latest):** evin dışından telefona uçtan uca şifreli bir kanalla bağlanır. Alanım'daki
   MQTT cihazlarınızı bölümleriyle gösterir ve kontrol eder, mesajları canlı izler. Aradaki Cloudflare ya da playit
-  içeriği göremez. Android ve Linux'ta çalışır. Telefonda Sunucu → **DroidServer Remote**'u açıp "Eşleştirme kodu
-  oluştur"a dokunun, metni Remote'ta "Sunucu ekle"ye yapıştırın; yalnız eşleştirdiğiniz cihazlar bağlanabilir.
+  içeriği göremez. Android ve Linux'ta çalışır. Telefonda Sunucu › IoT / Ev otomasyonu › **DroidServer Remote**'u açıp
+  "Eşleştirme kodu oluştur"a dokunun, metni Remote'ta "Sunucu ekle"ye yapıştırın; yalnız eşleştirdiğiniz cihazlar bağlanabilir.
 
 ![Uygulama ekle: Runner'da container olarak çalıştırma](../img/tr/container.jpg)
 

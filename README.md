@@ -15,9 +15,10 @@ Bu depo DroidServer'ın belgelerini, web sitesini ve bileşen paketlerini barın
 
 ## Konfigürasyon (`server.json`)
 
-İlk açılışta konfigürasyon yoksa **sihirbaz** açılır (başlangıç taslağı `app/src/main/assets/default-config.json`,
-yer tutucu anahtar yerine yeni üretilmiş bir anahtarla). Sonrasında **Sunucu** sekmesinden sihirbazla veya
-**Gelişmiş (JSON)** ile düzenlenir; ikisi aynı taslağı paylaşır ve taslak `files/config/draft.json`'a kaydedilir
+İlk açılışta (karşılama rehberinden sonra) konfigürasyon yoksa **Ne yapmak istiyorsunuz?** (amaç seçimi; hazır bir
+şablonla başlandıysa sihirbaz) açılır (başlangıç taslağı `app/src/main/assets/default-config.json`,
+yer tutucu anahtar yerine yeni üretilmiş bir anahtarla). Sonrasında **Sunucu** sekmesindeki ekranlardan, sihirbazla (amaç
+seçiminde **Tüm ayarlar**) veya **Gelişmiş (JSON)** ile düzenlenir; sihirbaz ve JSON aynı taslağı paylaşır ve taslak `files/config/draft.json`'a kaydedilir
 (uygulama kapanınca kaybolmaz). Her kayıtta önceki sürüm `files/config/history/` altına yedeklenir (son 20).
 
 ```json
@@ -94,6 +95,7 @@ yer tutucu anahtar yerine yeni üretilmiş bir anahtarla). Sonrasında **Sunucu*
 | `server.limits` | `maxBodyKb` (1024), `requestsPerMinute` (600, 0: sınırsız), `authFailures` (10), `banMinutes` (15) |
 | `env` | Ortak ortam değişkenleri (`{"AD": "değer"}`; sır olanlar `secret:<ad>`): script'ler (`ctx.env`), uygulamalar ve `sharedEnv` açık bileşenler kullanır (bkz. Ortam ve sırlar) |
 | `apps` | Kendi uygulamalarınız: `name`, `runtime`, `command`, `build`, `port`, `path`, `access`, `health`, `env`, `git` … (bkz. Kendi uygulamalarınız) |
+| `domains` | Alan adına göre yönlendirme: `hosts` ve tek hedef: `app`, `folder` (+ `spa`) ya da `redirect` (bkz. Kendi uygulamalarınız → Alan adları) |
 | `components[].sharedEnv` | true: bileşene ortak ortam değişkenleri de verilir (kendi `env`'i önceliklidir) |
 | `components[].ports`, `components[].volumes`, `components[].healthCheck`, `components[].resources` | Uygulamalardaki gibi (bkz. Kendi uygulamalarınız): bileşenin dinlediği portlar (örn. Postgres 5432; çakışma denetimi ve dışarıya açma için), kalıcı klasörler (`.volumes/<bileşen>/<ad>`) ve hazır olma denetimi (paketinkinin yerine geçer; komutta `${DATA}`, `${PKG}` açılır; süre verilmezse 60 sn) |
 | `automations` | Kodsuz otomasyon kuralları: `name`, `trigger` (`collection` + `events` veya `schedule`), `condition`, `actions` (bkz. Otomasyon kuralları) |
@@ -139,7 +141,7 @@ komutlar olmadığından tablo yeniden kurulur, indeksler ve id sayacı korunur)
 **Konfigürasyon sürümü:** konfigürasyona alan eklendiğinde veya çıkarıldığında `version` artar ve
 `ConfigMigrations`'a bir dönüşüm adımıyla kullanıcıya gösterilecek açıklaması eklenir. Etkin dosya eski
 biçimdeyse Durum ekranında "Konfigürasyon sürümü yükseltilsin mi?" kartı (değişikliklerin listesiyle; **Sürümü
-yükselt** / **Şimdi değil**), Sunucu ekranında her zaman **Sürümü yükselt** düğmesi görünür. Yükseltilmeyen dosya
+yükselt** / **Şimdi değil**) görünür; kart kapatılırsa yükseltme sonraki kayıtta kendiliğinden olur. Yükseltilmeyen dosya
 eski uygulama sürümleriyle uyumlu kalır; yükseltmede önceki hali Geçmiş'e yedeklenir. Sihirbazdan kaydetmek dosyayı
 zaten güncel biçimde yazar (Özet adımında belirtilir).
 
@@ -187,7 +189,7 @@ boş koleksiyonlara eklenir; site seçilirse `files/www/index.html` yazılır (m
 ### Paketler
 
 Paket, hazır bir uygulamayı ya da eklentiyi tek dosyada taşır: koleksiyonlar, kurallar, görünümler, otomasyonlar,
-formlar, sayfalar, panolar, script'ler ve örnek veri. Uygulamada Sunucu → **Paketler**, panelde Konfigürasyon →
+formlar, sayfalar, panolar, script'ler ve örnek veri. Uygulamada Sunucu → Veri ve API → **Hazır kurulumlar** (üstte hazır uygulamalar, altta paketler), panelde Konfigürasyon →
 Paketler, komut satırında `package install`. Kaynak: dosya (`.zip`), adres (`https://…/paket.zip`) veya GitHub deposu
 (`sahip/depo`, dal; arşivdeki üst klasör atılır).
 
@@ -221,8 +223,39 @@ node droidserver.mjs package install magaza-1.2.0.zip
 
 İlk açılışta (konfigürasyon yokken) kısa bir **rehber** üç sayfada uygulamayı tanıtır ve başlangıcı sordurur: hazır bir
 örnek proje (Blog, Mağaza, Randevu, Görev takibi; koleksiyonlar, kurallar, örnek kayıtlar ve site deploy'dan sonra kurulur)
-veya boş sihirbaz. **Yardım** (Durum ekranındaki ? simgesi) bu README'nin bölümlerini çevrimdışı ve aranabilir gösterir
+veya boş başlangıç (amaç seçimi). **Yardım** (Durum ekranındaki ? simgesi) bu README'nin bölümlerini çevrimdışı ve aranabilir gösterir
 (derlemede uygulamaya girer; arayüz diline göre Türkçe veya İngilizce).
+
+**Sunucu** sekmesi özelliklere konu gruplarıyla ulaştırır: Web sitesi, Veri ve API, Uygulamalar ve oyunlar (Minecraft
+sunucusu dahil), Medya servisleri, IoT / Ev otomasyonu, Mesaj ve bildirimler, Erişim ve güvenlik,
+Bakım ve geliştirici, Sunucumu taşı (doğrudan taşıma akışını açar), Gelişmiş. Her grup kartı tek satırda durumunu gösterir ("Müzik açık · 3 kapalı"); grubun
+ekranında kapalı özellikler de **Kapalı** etiketiyle listelenir. Üstteki arama tüm öğelerde (ad, açıklama, grup) arar.
+Sunucu ayarları, API ayarları, Statik site, SMS ve telefon, E-posta, Push bildirimleri, API anahtarları ve Web paneli
+kendi ekranlarında düzenlenir: **Kaydet ve uygula** yalnız o ekranın ayarını yazıp deploy eder, sihirbazdaki
+kaydedilmemiş başka değişikliklere dokunmaz; kaydetmeden çıkarken sorulur. Aynı ayarlar sihirbazda da durur.
+Sağlık uyarıları, Webhook'lar, Script'ler, Güvenlik duvarı ve Denetim kaydı ekranlarının üstünde kendi ayarları
+(kanallar ve eşikler, webhook tanımları, script'leri açma, kalıcı izin/engel listeleri, saklama süresi) aynı biçimde
+düzenlenir; **Kullanıcılar** ekranında **Hesaplar** ve **Ayarlar** (kayıt, ek alanlar, roller, takımlar, 2FA, kota,
+sosyal giriş) bölümleri vardır. **Koleksiyonlar** (Veri ve API) ve **Veritabanı** (Gelişmiş) ekranlarında **Kaydet ve
+uygula** önce bir onay sayfası açar: şema planı, kaldırılan koleksiyon uyarıları, veri taşıma ve PostgreSQL parola
+değişikliği gösterilir; engelleyici şema sorunu varsa onaylanamaz. Onaylanınca (seçildiyse) veri taşınır, yalnız o
+ekranın ayarları yazılıp deploy edilir.
+Birleşik öğeler: **Akıllı TV (DLNA)** Medya servislerinde tek ekran; **Alanım ve sahneler** IoT'de MQTT'den ayrı, Home
+Assistant keşfi MQTT ekranında; **Telefon otomasyonu** (Tasker köprüsü) kendi ekranında; **Telegram** iki botun
+durumunu gösterip ayarlarına götürür; **Hazır kurulumlar** hazır uygulamalarla paketleri birleştirir. Sunucunun internet
+adresi **Erişim yolları**'nın üstünde gösterilir; yolların kendi ayarları (port, tünel token'ı, DuckDNS) oradan açılan
+**Yol ayarları** ekranında, sihirbazın Erişim adımıyla aynı bölümlerle düzenlenir. Yükseltme ve Runner kartları
+yalnız Durum'dadır.
+
+**Ne yapmak istiyorsunuz?** (Durum'da **Yeni bir şey ekle**, Sunucu sekmesi, grup ekranlarında **Rehberle kur**, ilk
+açılış) amaç kartlarıyla başlar: **Web sitesi yayınla** (Statik site → Erişim → Özet) ve **Uygulamam için API ve veri**
+(Veritabanı → Koleksiyonlar → Kullanıcılar → Güvenlik → Erişim → Özet) sihirbaz bölümlerini adım adım gösterir; Özet
+yalnız o amacın ayarlarını uygular (API'de plan onayıyla), sihirbazdaki kaydedilmemiş başka değişikliklere dokunmaz.
+Erişim adımı yalnız o hizmetin hangi yollardan açılacağını seçer. **Müzik, video, dosya paylaş** ve **IoT / Ev
+otomasyonu** grubun ekranlarını sırayla açan bir rehberdir (her ekran kendi Kaydet'iyle uygular, sonda Erişim yolları).
+**Minecraft sunucusu**, **Kendi uygulamamı çalıştır** ve **Sunucumu taşı** kendi akışlarını, **Tüm ayarlar** yedi adımlı
+sihirbazı açar. Konfigürasyon yokken amaçtan sonra önce **Temel** (ad, port) sorulur ve Sunucu sekmesindeki bir öğe
+sessizce varsayılan sunucu kurmak yerine o öğenin amacını açar.
 
 Sihirbaz yedi adımdır; adım geçerli değilse **İleri** kapalıdır ve hata ilgili alanın altında görünür
 (`ConfigValidator.validateDetailed()` hataları `collections[0].fields[1].name` gibi alan yollarıyla döndürür).
@@ -244,7 +277,8 @@ Sihirbaz yedi adımdır; adım geçerli değilse **İleri** kapalıdır ve hata 
    Script'ler: açık/kapalı, süre sınırı, `ctx.http`'nin istek atabileceği adresler. Web yönetim paneli açık/kapalı.
    Herkesçe bilinen örnek anahtar (`degistir-beni-…`) kullanılıyorsa uyarı gösterilir; kullanıp kullanmamak
    kullanıcının kararıdır. CORS: kapalı / herkes / host listesi.
-6. **Erişim:** yalnızca yerel ağ, internetten doğrudan (IP), Cloudflare Tunnel veya Tailscale; seçilen yola göre
+6. **Erişim:** yerel ağ her zaman açık; internetten doğrudan (IP), Cloudflare Tunnel ve Tailscale yolları ayrı ayrı
+   açılıp kapanır, biri ötekileri kapatmaz (birlikte açık olabilir). Açık her yolun altında
    uygulamanın yaptıkları, kullanıcının yapması gereken adımlar ve olası sorunlar gösterilir (bkz. İnternetten erişim).
    İnternete açık modda kimlik doğrulama yoksa ya Güvenlik adımında seçilir ya da risk bilerek onaylanır.
 7. **Özet ve deploy:** okunur özet, çalışan veritabanına karşı şema planı ("2 tablo oluşturulacak …");
@@ -255,7 +289,7 @@ iki sürüm seçilirse birbirleriyle farkı görünür; **Bu sürüme dön** ön
 her koleksiyon için gerçek anahtarla hazırlanmış `curl` örnekleri verir ve cihaz içinden deneme isteği atar.
 Kullanıcı hesapları açıksa **Kullanıcılar** ekranı çalışan sunucunun hesaplarını listeler: e-postada arama, hesap
 açma, parola sıfırlama (e-posta gönderilmez; yeni parolayı kullanıcıya siz iletirsiniz, tüm oturumları kapanır),
-yönetici yapma, doğrulandı işareti ve silme. Statik site açıksa Sunucu ekranındaki **Statik site** kartından zip
+yönetici yapma, doğrulandı işareti ve silme. Statik site açıksa Sunucu → Web sitesi → **Statik site** ekranından zip
 yüklenir (eskisinin yerine geçer, yeniden deploy gerekmez) veya site kaldırılır. **Durum** ekranı depolama kullanımını
 (veritabanı, yüklenen dosyalar, site, telefonda boş alan) gösterir. **Script'ler** ekranında `files/scripts/` altındaki
 .js dosyaları yazılır (örnek script, sözdizimi denetimi, "Kaydet ve deploy et"). **Yedekler** ekranında yedek alınır,
@@ -439,7 +473,8 @@ doğrulayıcı kodu ister; anahtar telefonda üretilir, şifreli depoda durur ("
 ### Telegram ile hesap bağlama, giriş ve mesajlar
 
 Kullanıcılara ücretsiz ve otomatik bir mesaj yolu: SIM, SMS sağlayıcısı veya izin gerekmez (Play sürümünde de çalışır),
-telefona dışarıdan bağlantı da gerekmez (bot uzun yoklamayla dinlenir). Sihirbaz → Kullanıcılar → **Telegram**:
+telefona dışarıdan bağlantı da gerekmez (bot uzun yoklamayla dinlenir). Sunucu → Kullanıcılar → Ayarlar → **Telegram**
+(Sunucu → Mesaj ve bildirimler → **Telegram** iki botun durumunu gösterir ve her birinin ayarına götürür):
 
 1. Telegram'da @BotFather'a `/newbot` yazıp yeni bir bot oluşturun. Sağlık uyarılarının botundan ayrı olmalı: bir botun
    mesajlarını aynı anda tek bir dinleyici alabilir, aynı token doğrulamada reddedilir.
@@ -678,7 +713,7 @@ hücre alanı göndermez (yeni kayıtta varsayılan değer, güncellemede deği�
 (büyük/küçük harf duyarsız) ya da `mapping={"Ürün adı":"name","Not":null}` ile eşlenir. `mode=upsert`'te `id`'si olan kayıt
 güncellenir, olmayan eklenir (dışa aktarılan dosyayı düzenleyip geri yüklemek için). JSON'da kayıt dizisi gönderilir.
 İçe aktarılan kayıtlar webhook, canlı abonelik ve script olayı üretmez. En çok 10 000 satır ve 20 MB (genel gövde
-sınırından bağımsız). Uygulamada Sunucu → İçe / dışa aktarma (önizleme ve sütun eşleme), web panelinde kayıt tablosunun
+sınırından bağımsız). Uygulamada Sunucu › Veri ve API › Koleksiyonlar › Kayıtları içe / dışa aktar (önizleme ve sütun eşleme), web panelinde kayıt tablosunun
 üstünde.
 
 Dosya alanları **zip** ile taşınır: `format=zip` dışa aktarmada `data.json` ve kayıtların dosyaları (`files/<id>/<ad>`)
@@ -895,8 +930,14 @@ yazılır: aynı yedek SQLite'a da PostgreSQL'e de yüklenir, Android'in eski SQ
 ek araç gerekmez. Okuma tek işlemde (PostgreSQL'de REPEATABLE READ) yapılır; yedek tutarlı bir anın görüntüsüdür ve sunucu
 yedek alınırken çalışmaya devam eder.
 
-- **Zamanlanmış yedek** (`backup`): telefonun saatine göre; yedekler `files/backups/`'ta, en yeni `keep` tanesi kalır (elle ve
-  geri yükleme öncesi alınanlar silinmez). Sunucu → Yedekler'den bir klasör seçilirse (Drive, SD kart …) her yedeğin kopyası
+**Uygulama veritabanları:** kendi PostgreSQL veritabanı olan uygulamaların (`postgresDatabase`) veritabanı bileşenin
+`pg_dump -Fc`'siyle `apps/<ad>/db.dump` olarak, veri klasörü (`DATA_DIR`) `files/apps/<ad>/data/…` olarak her yedeğe girer
+(veritabanı henüz yoksa döküm atlanır; döküm alınamazsa yedek alınmaz). Geri yüklemede döküm sunucu durmadan önce denetlenir
+(bu telefondaki pg_restore okuyabilmeli), uygulama durur, döküm geçici bir veritabanına uygulamanın kullanıcısıyla
+yüklenir; sunucunun verisi ve klasörler yüklenince canlı veritabanı onunla değiştirilir. Yarıda kalırsa canlıya dokunulmaz.
+
+- **Zamanlanmış yedek** (`backup`; Sunucu › Bakım ve geliştirici › Yedekler veya Sihirbaz → Veritabanı): telefonun saatine göre; yedekler `files/backups/`'ta, en yeni `keep` tanesi kalır (elle ve
+  geri yükleme öncesi alınanlar silinmez). Sunucu › Bakım ve geliştirici › Yedekler'den bir klasör seçilirse (Drive, SD kart …) her yedeğin kopyası
   oraya da yazılır.
 - **Geri yükleme:** önce yedek baştan sona doğrulanır (biçim, konfigürasyon, kayıt sayıları, güvenli dosya adları), mevcut
   durumun yedeği alınır, sunucu durdurulur; veritabanı tek işlemde yedekteki hale gelir (hata olursa hiçbir şey değişmez,
@@ -904,7 +945,7 @@ yedek alınırken çalışmaya devam eder.
   telefonunki kalır. Yeni bir telefona yüklenince sırlar (API anahtarı vb.) depoda olmadığı için Güvenlik adımında yeniden
   üretilir.
 
-**Bulut yedeği** (Sihirbaz → Veritabanı → Bulut yedeği): zamanlanmış (ve isteğe bağlı elle alınan) yedekler telefonda
+**Bulut yedeği** (Sunucu › Bakım ve geliştirici › Yedekler veya Sihirbaz → Veritabanı): zamanlanmış (ve isteğe bağlı elle alınan) yedekler telefonda
 şifrelenip WebDAV (Nextcloud, ownCloud, Synology) veya S3 uyumlu bir depoya (Backblaze B2, Cloudflare R2, MinIO, AWS)
 `.dsbk` olarak yüklenir; depoda son `keep` tanesi tutulur.
 
@@ -916,7 +957,7 @@ yedek alınırken çalışmaya devam eder.
 - S3 istekleri AWS Signature V4 ile imzalanır (yol biçimli adres: `uç/kova/önek/ad`); WebDAV temel kimlik doğrulama
   kullanır (Nextcloud'da uygulama parolası önerilir), klasör yoksa oluşturulur.
 - Yeni telefona taşıma: uygulamayı kurun, Sihirbaz'da aynı bulut ayarını ve şifreleme parolasını girip kaydedin,
-  Sunucu → Yedekler → **Buluttaki yedekleri listele** → **İndir ve geri yükle**. "Bağlantıyı dene" ayarı hemen sınar.
+  Sunucu › Bakım ve geliştirici › Yedekler → **Buluttaki yedekleri listele** → **İndir ve geri yükle**. "Bağlantıyı dene" ayarı hemen sınar.
 
 ```json
 "backup": { "enabled": true, "remote": { "kind": "s3", "url": "https://s3.eu-central-003.backblazeb2.com",
@@ -1266,7 +1307,7 @@ iptal edilmiş ya da süresi dolmuş anahtar nedeni yazan bir `401` alır. Son k
 
 ### Webhook'lar
 
-Sihirbaz → Güvenlik → Webhook'lar: kayıt eklenince, değişince veya silinince seçtiğiniz adrese (Zapier, n8n, Make,
+Sunucu → Bakım ve geliştirici → Webhook'lar (veya Sihirbaz → Güvenlik): kayıt eklenince, değişince veya silinince seçtiğiniz adrese (Zapier, n8n, Make,
 Discord köprüsü, kendi servisiniz) JSON POST gider. İsteğe bağlı koleksiyon ve olay filtresi. Gövde:
 
 ```json
@@ -1672,7 +1713,7 @@ Sihirbaz → Genel → **Telefon özellikleri** (`phone`): her biri ayrı açıl
     [DroidServer Runner](https://github.com/kasimtmc/droidserver-runner) kuruluysa (Play dışından kurulan eşlik
     uygulaması; SMS iznini o taşır, DroidServer'la aynı anahtarla imzalı olmalı). GitHub sürümündeki yerleşik SMS izni
     kaldırıldı; bu ayar açıkken Runner yoksa ana ekranda bir kez bilgi kartı çıkar. Runner
-    kaldırılırsa ayar silinmez; uyarı çıkar, SMS sağlayıcıya düşer. Ana ekranın altındaki ve Ayarlar'ın üstündeki Runner
+    kaldırılırsa ayar silinmez; uyarı çıkar, SMS sağlayıcıya düşer. Ana ekranın (Durum) altındaki Runner
     kartı bağlantıyı ve SMS iznini gösterir.
   - **SIM'den onayınızla** (`confirm`, Play sürümünde de): her SMS için bildirim çıkar; "SMS'i gönder"e dokununca SMS
     uygulamanız numara ve metinle açılır, SMS'i siz gönderirsiniz (Atla ile düşer). İstekler sırayla bekler (en çok
@@ -1717,7 +1758,7 @@ Uygulamayı açmadan yönetim için:
 
 ### Tasker ve otomasyon uygulamaları
 
-Durum → ⚙ Ayarlar → **Tasker ve otomasyon** açıkken Tasker, MacroDroid veya Automate sunucuyu yönetebilir ve sunucu
+Sunucu → IoT / Ev otomasyonu → **Telefon otomasyonu** açıkken Tasker, MacroDroid veya Automate sunucuyu yönetebilir ve sunucu
 olaylarına tepki verebilir. Ayar telefon düzeyindedir; komutlar ve olaylar etkin profile aittir.
 
 **Komutlar** açık (explicit) yayınla gönderilir. Her komutta ayarlardaki gizli anahtar `token` ek değeri olarak
@@ -1820,16 +1861,16 @@ Telefonun kendi MQTT sunucusu vardır; ayrı bir broker gerekmez.
 - **Otomasyonda MQTT:** eylem **MQTT mesajı gönder** (konu ve içerikte `{alan}`, isteğe bağlı tutulan); tetikleyici
   **MQTT mesajında** (konu süzgeci): cihaz mesajı kayda yazılmadan kuralı çalıştırır, içerik JSON ise alanları `{alan}`,
   ayrıca `{topic}`, `{payload}`. Örnek: `ev/+/hareket` gelince `ev/salon/lamba = on`.
-- **Sahneler** (`mqtt.scenes`): adlı mesaj grupları (örn. "Akşam": lamba açık, perde kapalı). MQTT ekranından, ana
+- **Sahneler** (`mqtt.scenes`): adlı mesaj grupları (örn. "Akşam": lamba açık, perde kapalı). Sunucu → IoT → **Alanım ve sahneler** ekranından, ana
   ekrandaki **DroidServer sahneler** widget'ından (ilk dördü), panelden veya `POST /api/_mqtt/scenes/<ad>` ile çalışır.
 - **Sensör panosu** (`sensors`; Sunucu → **Sensör panosu**, panelde Servisler): koleksiyondaki sayı veya evet/hayır alanı
   için son 6 saat / 24 saat / 7 gün grafiği; `min`/`max` dışındaki yeni değer sağlık uyarısı verir (Telegram, e-posta,
   bildirim). Alanım'da **Geçmişi kaydet** seçilen kontroller de burada çizilir (aşağıda). `GET /api/_sensors?hours=24`.
-- **Home Assistant** (`mqtt.homeAssistant.enabled`): Home Assistant'ın MQTT entegrasyonunu telefona bağlayın; sensörler
+- **Home Assistant** (`mqtt.homeAssistant.enabled`; MQTT ekranında): Home Assistant'ın MQTT entegrasyonunu telefona bağlayın; sensörler
   keşif mesajlarıyla (`homeassistant/sensor/…/config`, tutulan) kendiliğinden eklenir, değerler her yeni kayıtta
   `droidserver/<koleksiyon>/state` konusuna gider. Listeden çıkarılan sensör Home Assistant'tan da kalkar.
 
-**Alanım (cihazlar ve bölümler):** MQTT ekranındaki **Alanım** (`mqtt.area`) bu sunucunun alanındaki cihazları
+**Alanım (cihazlar ve bölümler):** Sunucu → IoT → **Alanım ve sahneler** (`mqtt.area`) bu sunucunun alanındaki cihazları
 tanımlar: ne olduklarını, işlevlerini ve nasıl kontrol edildiklerini. Adlar sizindir; hiçbir oda ya da cihaz adı
 varsayılmaz. Düzenleme yalnız uygulamadan yapılır.
 
@@ -2022,7 +2063,7 @@ oynamaz (tarayıcılar için en güvenlisi H.264/AAC `.mp4`).
   art arda istek güvenlik duvarının hatalı deneme sayacına girer.
 - **Kalınan yer:** izleyici başına saklanır (anahtar adı; herkese açık adreste istemcinin verdiği `client`). %90'ı
   izlenen video "izlendi" sayılır ve "izlemeye devam et" listesinden düşer.
-- **CORS:** başka bir sitedeki oynatıcı (hls.js) için Sihirbaz → Erişim'deki CORS ayarı kullanılır. `<video src>` tek
+- **CORS:** başka bir sitedeki oynatıcı (hls.js) için Sunucu → Veri ve API → API ayarları'ndaki CORS ayarı kullanılır. `<video src>` tek
   başına CORS gerektirmez; altyazı (`<track>`) ve hls.js gerektirir.
 - **Deneme sonu (Play):** izleme ve kalınan yer sürer; ayarlar ve belirteç yenileme salt okunur olur.
 - **Panel:** Servisler → Video: durum, tarama, klasörler ve herkese açık adresler.
@@ -2092,7 +2133,7 @@ Diziler/Dizi Adı/Sezon 01/Dizi Adı S01E01.mkv
 
 #### Akıllı TV'de izleme (DLNA)
 
-Müzik ya da Video ekranında **TV'de göster**'i açın (panelde Servisler → Akıllı TV). DroidServer bir DLNA medya sunucusu
+Sunucu → Medya servisleri → **Akıllı TV (DLNA)** ekranında **TV'de göster**'i açın (panelde Servisler → Akıllı TV); kaynak klasörler Müzik ve Video ekranlarında seçilir. DroidServer bir DLNA medya sunucusu
 olarak duyurulur; aynı Wi-Fi'daki TV'nin "Kaynaklar" ya da "Medya" listesinde sunucunun adıyla görünür.
 
 - **İçerik:** Video altında video klasörleri (alt klasörleriyle); Müzik altında Albümler, Sanatçılar ve klasörler.
@@ -2113,7 +2154,7 @@ olarak duyurulur; aynı Wi-Fi'daki TV'nin "Kaynaklar" ya da "Medya" listesinde s
 Sunucuya ulaşılamıyorsa Durum → **Sorun giderici**: konfigürasyonu, sunucunun yanıt verip vermediğini, yerel ağ
 adresini, internet bağlantısını, internetten erişimi (tünel adresi, modem yönlendirmesi, DuckDNS), sertifika süresini,
 bileşenleri, pil optimizasyonunu, bildirim iznini, boş depolamayı ve etkin sağlık uyarılarını tek ekranda denetler.
-Her bulgunun yanında çözüm düğmesi vardır (sunucuyu başlat, ilgili Android ayarı, sihirbazın Erişim adımı, Loglar).
+Her bulgunun yanında çözüm düğmesi vardır (sunucuyu başlat, ilgili Android ayarı, Erişim yolları › Yol ayarları, Loglar).
 
 Uzun süre çalışmayı engelleyenler de burada görünür: uygulamanın pil ayarı **Kısıtlı** ise (Android sunucuyu arka planda
 durdurur), bileşen kullanılırken Android 12+'nın alt süreç kısıtı açıksa (bkz. Bilinen Android kısıtları) ve sistem
@@ -2173,6 +2214,8 @@ Sunucu → **Uygulamalar**: kendi yazdığınız sunucuyu (Node.js, Python, Java
 | `healthCheck` | `health`'in yerine geçer: `{"type": "http", "path": "/saglik"}`, `{"type": "tcp", "port": "game"}` (port bağlantı kabul etmeli) ya da `{"type": "command", "command": ["rcon-cli", "list"]}` (0 ile çıkmalı; uygulamanın klasöründe ve ortamında çalışır). `port` `ports`'taki ad; boşsa HTTP portu ya da ilk TCP portu. UDP portu denetlenemez. `timeoutSec` 5-600 |
 | `resources` | Kaynak ipuçları (Android'de kesin sınır yok; uygulamada Kaynak ipuçları): `{"javaMaxHeapMb": 1024, "memoryAlertMb": 1500, "nice": 5, "maxOpenFiles": 4096}`. `javaMaxHeapMb` `JAVA_TOOL_OPTIONS`'a `-Xmx` ekler; `memoryAlertMb` aşılınca (süreç ve alt süreçlerinin RSS'i) sağlık uyarısı gider, süreç durmaz; `nice` önceliği DroidServer'ınkinden 0-19 düşürür; `maxOpenFiles` `ulimit -n` (telefonun üst sınırını aşamaz, aşarsa süreç yine başlar). `nice` ya da `maxOpenFiles` verilirse komut `sh -c ... exec` ile sarılır (süreç kimliği aynı kalır); hiçbiri yoksa süreç eskisi gibi başlar. Servislerin bellek kullanımı Metrikler'de ve `/api/_metrics`'te (`processes`, `droidserver_process_memory_bytes`) |
 | `env`, `sharedEnv` | Uygulamaya özel değişkenler (düz metin; sırları Ortam ve sırlar'da tutun) ve ortak değişkenlerin verilmesi (varsayılan açık) |
+| `postgresDatabase` | Uygulamanın kendi PostgreSQL veritabanı (uygulamada PostgreSQL veritabanı bölümü; küçük harf, rakam ve `_`, en çok 48). Deploy'da PostgreSQL bileşeninde bu adla bir kullanıcı (parolası üretilip şifreli depoda) ve onun veritabanı yoksa açılır; bu kullanıcı başka veritabanına erişemez, DroidServer'ın yönetici kullanıcısı uygulamaya verilmez. Ortama `DATABASE_URL` (`postgresql://<ad>:<parola>@127.0.0.1:5432/<ad>`), `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JDBC_DATABASE_URL`, `JDBC_DATABASE_USERNAME`, `JDBC_DATABASE_PASSWORD` verilir (`env`'deki aynı adlı değer önce gelir). DroidServer'ın kendi veritabanı SQLite kalabilir: kaydedince bileşen uygulamalar için açılır. PostgreSQL çalışmıyorsa uygulama başlatılmaz; uygulama silinince veritabanı silinmez. Container uygulamalarında da çalışır |
+| `generatedSecrets` | Üretilen sırlar: `env`'de `secret:<ad>` ile başvurulan bu adların değeri depoda yoksa ilk deploy'da 32 bayt rastgele üretilip şifreli depoya kaydedilir, sonra aynı kalır (örn. `"env": {"JWT_SECRET": "secret:api_jwt"}, "generatedSecrets": ["api_jwt"]`) |
 | `restart`, `keepReleases`, `maxBodyMb`, `websockets` | Çökünce (`on_failure`, `always`, `never`), saklanan sürüm (3), istek gövdesi sınırı (10 MB, yüklemeler dahil), WebSocket iletimi |
 | `ports` | Diğer portlar: `[{"name": "game", "protocol": "tcp", "port": 25566, "publicPort": 25565}]` (`http`, `tcp`, `udp`). Her biri `PORT_<AD>` ile verilir (`game` → `PORT_GAME`). Port başka bir servisin, sunucunun ya da MQTT'nin portuyla aynı olamaz. `publicPort` dışarıya açılacak port (aşağıda Dış portlar). TCP ve UDP aynı numarayı ayrı ayrı kullanabilir |
 | `volumes` | Kalıcı klasörler: `[{"name": "world", "backup": true}, {"name": "music", "path": "/storage/…", "readOnly": true}]`. `path` yoksa uygulamanın `volumes/<ad>` klasörü, varsa paylaşılan bir klasör. Yolu `VOLUME_<AD>` ile verilir. `backup: true` ise klasör yedeğe girer (paylaşılan klasör girmez); dosyalar servis çalışırken kopyalanır, tutarlı yedek için servisi önce durdurun. Geri yüklemede servis durdurulur, deploy'da yeniden başlar |
@@ -2182,6 +2225,55 @@ Sunucunun uygulamaya verdikleri: `PORT`, `HOST=127.0.0.1`, `BASE_PATH`, `DATA_DI
 dosyanızı buraya koyun), `HOME`, `TMPDIR`, `DROIDSERVER_APP` ve çalışma ortamının değişkenleri. İstekler akış halinde
 iletilir (SSE, uzun yanıtlar, büyük indirmeler bellekte biriktirilmez); `X-Forwarded-For/Proto/Host/Prefix` eklenir,
 uygulamanın `/login` gibi yönlendirmeleri `/apps/api/login`'e çevrilir.
+
+**Başka sunucudan .env:** uygulama düzenleyicisinde Ortam değişkenleri → **Başka sunucudan .env içe aktar** VPS'teki ya
+da bilgisayarınızdaki `.env`'i okur ve her değişken için bir işlem önerir, nedenini yazar; önizlemede değiştirilebilir:
+**sır** (adı parola, anahtar, token gibiyse ya da adreste parola varsa; şifreli depoya), **düz değer**, **telefona uygun**
+(uygulamanın PostgreSQL veritabanı açıksa `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` uygulamanın veritabanına,
+`DB_PASSWORD` onun parolasına; Docker'daki Redis adresi, Redis bileşeni çalışıyorsa telefondakine), **dosya** (VPS'teki
+bir dosyanın yolu, örn. `GOOGLE_APPLICATION_CREDENTIALS=/app/creds.json`: dosya seçilir, uygulamanın `secrets`
+klasörüne yalnız sahibinin okuyabileceği biçimde yazılır ve yolu verilir; yedeğe girmez) ya da **atla**: Docker servis adı
+gösteren adresler (`http://backend:8080`, `redis://redis:6379`; telefonda çözülmez), DroidServer'ın verdikleri (`PORT`,
+`HOST`, `DATA_DIR`, uygulamanın veritabanı açıksa `DATABASE_URL` ve `PG*`), yalnız Docker'ın okudukları
+(`POSTGRES_PASSWORD`, `COMPOSE_PROJECT_NAME`…), klasör yolları (birim kullanın) ve boş değerler.
+
+**Alan adları:** Uygulamalar → **Alan adları** VPS'teki Caddy ya da Nginx'in işini görür: her kural bir ya da birkaç
+alan adını (`hosts`) bir **uygulamaya** (`app`; yol olduğu gibi gider, `/apps/<ad>` öneki yoktur, `Host` başlığı korunur,
+`Location` yeniden yazılmaz, WebSocket dahil; erişim kuralı aynen geçerlidir), statik site klasörünün altındaki bir
+**klasöre** (`folder`, boş: `files/www`'nin kendisi; `spa`: bulunamayan sayfalar `index.html`'e) ya da başka bir adrese
+**yönlendirmeye** (`redirect`, 301; yol ve sorgu korunur) bağlar. **Caddyfile'dan öner** VPS'teki Caddyfile'ın site
+bloklarından (`reverse_proxy`, `redir`, `root`/`file_server`/`try_files`) kural önerir; anlaşılmayanları yazar. Alan
+adının telefona ulaşması gerekir (Cloudflare tünelinde ad ya da doğrudan erişim adresine DNS). Listede olmayan adlarda
+(yerel adres, IP, diğer adlar) panel, API ve uygulama yolları eskisi gibidir; listedeki adlardan bunlara girilemez.
+Güvenlik duvarı, erişim yolları (hizmet: uygulamanınki ya da `site`) ve dakikalık sınır bu adlarda da geçerlidir;
+uygulamanın kendi 401 yanıtları hatalı kimlik denemesi sayılmaz. Uygulama silinince ona giden kurallar da silinir.
+
+**Sunucunuzu taşıyın:** Sunucu › **Sunucumu taşı** (ya da Uygulamalar ekranındaki düğme), VPS'te ya da kendi bilgisayarınızda çalışan bir sunucuyu
+adım adım bu telefona getirir:
+
+1. **Kaynak:** kodun zip'i ya da Git deposu (GitHub/GitLab adresi; arşivi indirilip çözümlenir, gizli depoda jeton
+   düzenleyicide girilir) ya da Docker imajı (container, DroidServer Runner gerekir); isteğe bağlı `docker-compose.yml`.
+2. **Öneri:** `package.json` (npm start, build betiği, `ws`/`socket.io`), `requirements.txt`/`pyproject.toml` (FastAPI →
+   uvicorn, Flask → gunicorn, bağımlılıklar `.deps`'e), derlenmiş jar ya da `Procfile`'dan çalışma ortamı ve komut; koddan
+   ve `Dockerfile`'ın `EXPOSE`'undan port, `/health` gibi sağlık yolu. Compose'tan ana servisin portu, ortamı ve birimleri;
+   PostgreSQL servisi uygulamanın kendi veritabanına, Redis bileşene, ters vekil Alan adları'na çevrilir; MySQL/MongoDB
+   gibi karşılığı olmayanlar yazılır. Öneri uygulama düzenleyicisinde açılır; ortam değişkenleri .env önizlemesinden
+   geçer (sırlar şifreli depoya, Docker servis adları telefondakine). Kaydedince kod yüklenir ya da Git'ten çekilir ve
+   deploy başlar.
+3. **Veri:** Veri içe aktar ile `pg_dump` dökümü ve klasör arşivleri (aşağıda).
+4. **Alan adları:** alan adlarınızı uygulamaya bağlayın (Caddyfile'dan önerilebilir); DNS'i telefonun erişim yoluna
+   çevirin.
+5. **Denetim:** Loglar'da sağlık denetimini izleyin, alan adınızı tarayıcıda açın.
+
+Uygulamanın `127.0.0.1`'de ve `PORT` ortam değişkenindeki portta dinlemesi gerekir; kod PORT'u okumuyorsa öneride yazılır.
+
+**Başka sunucudan veri:** uygulama kartında **Veri içe aktar** VPS'ten getirilen veriyi yükler: PostgreSQL dökümü
+(`pg_dump -Fc -f veri.dump <veritabanı>` ya da düz SQL, `.sql.gz` dahil) uygulamanın veritabanına (sahiplik ve yetkiler
+atlanır, tablolar uygulamanın kullanıcısına geçer; uygulama hiç başlatılmamışsa kullanıcısı açılır), klasör arşivi (`tar`,
+`tar.gz`, `zip`; `tar czf veri.tgz -C <klasör> .`) uygulamanın veri klasörüne ya da bir birimine (tek üst klasör kök sayılır,
+bağlantılar atlanır, klasör dışına çıkan ad reddedilir). Önizleme onaylanınca önce mevcut durumun yedeği alınır (sunucu
+çalışmıyorsa yüklenmez), uygulama durur, veri değiştirilir, deploy başlar. Döküm önce geçici veritabanına yüklenir; yarıda
+kalırsa canlı veritabanı ve klasör değişmez.
 
 **Sürümler ve geri dönüş:** her yükleme veya Git çekimi yeni bir klasördür (`apps/<ad>/releases/<zaman>`); çalışan
 sürüme dokunulmaz. Deploy'da yeni sürüm başlatılır ve sağlık denetimi beklenir; geçemezse (veya kurulum komutu başarısız
@@ -2257,7 +2349,7 @@ Runner gerekir (Runner GitHub'dan kurulur).
 bağlanabilir (Android'de yerel portlar uygulamalar arası ortaktır); `auth`/`admin` kuralı yalnızca sunucudan gelen
 isteklere uygulanır, hassas işlemlerde kendi kimlik doğrulamanızı da kullanın. Docker yok (root gerekir); imajlar root'suz Container seçeneğiyle çalışır. Normal Linux
 (glibc) ikilileri çalışmaz; Termux derlemeleri veya statik derlenmiş programlar gerekir. Android 12+ alt süreç sayısını
-sınırlar (bkz. Bilinen Android kısıtları). WebSocket alt protokol (Sec-WebSocket-Protocol) seçimi iletilmez. JVM
+sınırlar (bkz. Bilinen Android kısıtları). WebSocket alt protokol (Sec-WebSocket-Protocol) seçimi iletilmez. WebSocket el sıkışması önce uygulamayla yapılır: uygulama reddederse (örn. süresi dolmuş jetonla 401) istemci uygulamanın yanıtını aynen alır, uygulama çalışmıyorsa 502. JVM
 uygulamaları 200-300 MB bellek kullanır; komuta `-Xmx256m` gibi bir sınır ekleyin.
 
 ### Minecraft sunucusu
@@ -2383,8 +2475,8 @@ curl "http://<sunucu>:8080/api/_replication/role"     # {"role":"primary|replica
 ### Yerel ağ keşfi ve QR
 
 Sunucu çalışırken yerel ağda **mDNS/DNS-SD** ile duyurulur (`_droidserver._tcp`; ad, port, TXT'de `path` = API yolu,
-doğrudan erişimde `https` portu, `v`). Anahtar veya token duyurulmaz; kapatmak için Sihirbaz → Erişim → **Yerel ağda
-görünür ol** (`access.discovery: false`).
+doğrudan erişimde `https` portu, `v`). Anahtar veya token duyurulmaz; kapatmak için Erişim yolları › Yol ayarları (ya da
+Sihirbaz → Erişim) → **Yerel ağda görünür ol** (`access.discovery: false`).
 
 ```bash
 dns-sd -B _droidserver._tcp          # macOS;  Linux: avahi-browse -r _droidserver._tcp
@@ -2548,6 +2640,12 @@ seçiminde listelenmeyen, uygulamaların `libraries` ile eklediği kütüphane),
 ortamında PATH'e eklenen klasörler, örn. `${PKG}/bin`), `secrets` (bileşenin ihtiyaç duyduğu sırlar: katalogdan
 çalıştırılınca ortak ortamda yoksa üretilip şifreli depoya eklenir).
 
+**Port:** servisin dinlediği port `readiness.tcpPort`'tur (Redis 6379, PostgreSQL 5432). Aynı telefonda başka bir
+uygulama (başka bir DroidServer, Termux…) bu portu tutuyorsa bileşen açılırken boş bir port seçilir; Bileşenler'de
+**Port → Değiştir** ile de değiştirilir (`components[].port`). Paket komutunda bu numarayla aynı olan argüman ve hazır
+olma denetimi yeni porta çevrilir; DroidServer'ın uygulamalara verdiği veritabanı adresleri (`DATABASE_URL`,
+`PGPORT`…) ve sunucunun kendi PostgreSQL bağlantısı da. Kendi yazdığınız adresleri (örn. `REDIS_URL`) güncelleyin.
+
 ### Play sürümünde bileşenler
 
 Play sürümü (targetSdk 36) uygulama klasörüne indirilen programları çalıştıramaz ve Play dışarıdan çalıştırılabilir
@@ -2658,7 +2756,7 @@ adreste reddedilir; uzak sunucu için `sslmode=verify-full` kullanın. (pgjdbc j
 | Üretici pil yönetimi (Xiaomi, Samsung, Huawei) | — | Ayarlardan otomatik başlatma / kısıtlamasız pil; bkz. dontkillmyapp.com |
 | Phantom process killer (Android 12+) | Supervisor yeniden başlatır | Aşağıdaki ADB komutu veya Geliştirici seçenekleri > "Alt süreç kısıtlamalarını devre dışı bırak" (14+) |
 | 1024 altı portlar | Validator engeller | 8080/8443 kullanın |
-| Mobil veride dışarıdan erişim yok (CGNAT) | Doğrudan erişim IPv6'yı dener; Cloudflare hızlı tüneli hesapsız çalışır | Erişim adımında Cloudflare veya Tailscale |
+| Mobil veride dışarıdan erişim yok (CGNAT) | Doğrudan erişim IPv6'yı dener; Cloudflare hızlı tüneli hesapsız çalışır | Erişim yolları'nda Cloudflare veya Tailscale |
 | Telefonun yerel IP'si değişir | Durum ekranı güncel adresi gösterir; port yönlendirme yeniden yapılır | Modemde DHCP rezervasyonu, Wi-Fi'da "cihaz MAC adresi" |
 
 ```bash

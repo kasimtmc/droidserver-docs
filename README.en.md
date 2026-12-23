@@ -15,9 +15,10 @@ same as the app's **Help** screen.
 
 ## Configuration (`server.json`)
 
-On first launch, if there is no configuration, the **wizard** opens (starting draft `app/src/main/assets/default-config.json`,
-with a freshly generated key instead of the placeholder key). After that it is edited from the **Server** tab with the wizard or
-with **Advanced (JSON)**; both share the same draft, and the draft is saved to `files/config/draft.json`
+On first launch (after the welcome guide), if there is no configuration, **What do you want to do?** (goal selection; the
+wizard if you started from a ready-made template) opens (starting draft `app/src/main/assets/default-config.json`,
+with a freshly generated key instead of the placeholder key). After that it is edited from the screens in the **Server** tab, with the
+wizard (**All settings** in the goal selection) or with **Advanced (JSON)**; the wizard and JSON share the same draft, and the draft is saved to `files/config/draft.json`
 (it is not lost when the app closes). On every save the previous version is backed up under `files/config/history/` (last 20).
 
 ```json
@@ -94,6 +95,7 @@ with **Advanced (JSON)**; both share the same draft, and the draft is saved to `
 | `server.limits` | `maxBodyKb` (1024), `requestsPerMinute` (600, 0: unlimited), `authFailures` (10), `banMinutes` (15) |
 | `env` | Shared environment variables (`{"AD": "değer"}`; secrets as `secret:<name>`): used by scripts (`ctx.env`), apps and components with `sharedEnv` enabled (see Environment and secrets) |
 | `apps` | Your own apps: `name`, `runtime`, `command`, `build`, `port`, `path`, `access`, `health`, `env`, `git` … (see Your own apps) |
+| `domains` | Domain-based routing: `hosts` and one target: `app`, `folder` (+ `spa`) or `redirect` (see Your own apps → Domains) |
 | `automations` | No-code automation rules: `name`, `trigger` (`collection` + `events` or `schedule`), `condition`, `actions` (see Automation rules) |
 | `forms` | Public forms: `name` (URL `/forms/<name>`), `collection`, `title`, `fields`, `successMessage`, `redirect` … (see Forms) |
 | `pages` | No-code pages: `name` (`/pages/<name>`), `collection`, `title`, `fields`, `detailFields`, `filter`, `sort`, `perPage`, `layout` (`cards`/`table`), `detail`, `login`, `accent` (see Pages and dashboards) |
@@ -139,7 +141,7 @@ commands, the table is rebuilt, preserving indexes and the id counter).
 **Configuration version:** when a field is added to or removed from the configuration, `version` is incremented and
 a conversion step is added to `ConfigMigrations`, along with a description to show the user. If the active file is in an old
 format, the Status screen shows an "Upgrade the configuration version?" card (with the list of changes; **Upgrade
-version** / **Not now**), and the Server screen always shows an **Upgrade version** button. A file that is not upgraded
+version** / **Not now**); if the card is dismissed, the upgrade happens on the next save. A file that is not upgraded
 stays compatible with older app versions; on upgrade, the previous state is backed up to History. Saving from the wizard
 already writes the file in the current format (noted in the Summary step).
 
@@ -187,7 +189,7 @@ added only to empty collections; if the site is selected, `files/www/index.html`
 ### Packages
 
 A package carries a ready-made app or an add-on in one file: collections, rules, views, automations, forms, pages,
-dashboards, scripts and sample data. In the app Server → **Packages**, in the panel Configuration → Packages, on the
+dashboards, scripts and sample data. In the app Server → Data and API → **Ready-made setups** (ready-made apps on top, packages below), in the panel Configuration → Packages, on the
 command line `package install`. Source: a file (`.zip`), an address (`https://…/package.zip`) or a GitHub repository
 (`owner/repo`, branch; the archive's top folder is stripped).
 
@@ -223,8 +225,39 @@ node droidserver.mjs package install shop-1.2.0.zip
 
 On first launch (with no configuration) a short **guide** introduces the app in three pages and asks how to start: a
 ready-made sample project (Blog, Shop, Appointments, Task tracking; the collections, rules, sample records and site are set
-up after the deploy) or an empty wizard. **Help** (the ? icon on the Status screen) shows the sections of this README,
+up after the deploy) or an empty start (goal selection). **Help** (the ? icon on the Status screen) shows the sections of this README,
 offline and searchable (it is built into the app; Turkish or English depending on the UI language).
+
+The **Server** tab reaches features through topic groups: Website, Data and API, Apps and games (including Minecraft
+server), Media services, IoT / Home automation, Messages and notifications, Access and security,
+Maintenance and developer, Move my server (opens the move flow directly), Advanced. Each group card shows its state in one line ("Music on · 3 off"); the group's
+screen also lists features that are off, with an **Off** label. The search on top searches all items (name, description, group).
+Server settings, API settings, Static site, SMS and phone, E-mail, Push notifications, API keys and Web panel are edited
+on their own screens: **Save and apply** writes and deploys only that screen's setting and leaves other unsaved changes
+in the wizard alone; leaving without saving asks first. The same settings are also in the wizard.
+Health alerts, Webhooks, Scripts, Firewall and Audit log screens edit their own settings on top in the same way
+(channels and thresholds, webhook definitions, turning scripts on, permanent allow/block lists, retention); the
+**Users** screen has **Accounts** and **Settings** (registration, extra fields, roles, teams, 2FA, quota, social login)
+sections. On the **Collections** (Data and API) and **Database** (Advanced) screens **Save and apply** first opens a
+confirmation page: the schema plan, removed collection warnings, data migration and PostgreSQL password change are
+shown; if there is a blocking schema issue it cannot be confirmed. Once confirmed, the data is migrated (if chosen) and
+only that screen's settings are written and deployed.
+Merged items: **Smart TV (DLNA)** is one screen in Media services; **My area and scenes** is separate from MQTT in IoT,
+with Home Assistant discovery on the MQTT screen; **Phone automation** (the Tasker bridge) has its own screen;
+**Telegram** shows the state of both bots and leads to their settings; **Ready-made setups** combines ready-made apps
+and packages. The server's internet address is shown on top of **Access routes**; the routes' own settings (port,
+tunnel token, DuckDNS) are edited on the **Route settings** screen opened from there, with the same sections as the
+wizard's Access step. The upgrade and Runner cards are only on Status.
+
+**What do you want to do?** (**Add something new** on Status, the Server tab, **Set up with a guide** on group screens,
+first launch) starts with goal cards: **Publish a website** (Static site → Access → Summary) and **API and data for my
+app** (Database → Collections → Users → Security → Access → Summary) show the wizard's sections step by step; the
+Summary applies only that goal's settings (for the API with plan confirmation) and leaves other unsaved changes in the
+wizard alone. The Access step only chooses which routes open that service. **Share music, video, files** and **IoT /
+Home automation** are a guide that opens the group's screens in order (each screen applies with its own Save, Access
+routes at the end). **Minecraft server**, **Run my own app** and **Move my server** open their own flows, **All
+settings** opens the seven-step wizard. With no configuration, **Basics** (name, port) is asked first after the goal,
+and an item on the Server tab opens that item's goal instead of silently creating a default server.
 
 The wizard has seven steps; if a step is not valid, **Next** is disabled and the error appears under the relevant field
 (`ConfigValidator.validateDetailed()` returns errors with field paths like `collections[0].fields[1].name`).
@@ -246,7 +279,8 @@ The wizard has seven steps; if a step is not valid, **Next** is disabled and the
    Scripts: on/off, time limit, addresses `ctx.http` may send requests to. Web admin panel on/off.
    If the publicly known sample key (`degistir-beni-…`) is used, a warning is shown; whether to use it or not is
    the user's decision. CORS: off / everyone / host list.
-6. **Access:** local network only, directly from the internet (IP), Cloudflare Tunnel or Tailscale; depending on the chosen path,
+6. **Access:** the local network is always on; the direct (IP), Cloudflare Tunnel and Tailscale routes are turned on
+   and off separately, and one does not turn off the others (they can be on together). Under each route that is on,
    what the app does, the steps the user must take and possible issues are shown (see Internet access).
    In an internet-facing mode without authentication, either authentication is chosen in the Security step or the risk is explicitly accepted.
 7. **Summary and deploy:** a readable summary, a schema plan against the running database ("2 tables will be created …");
@@ -257,7 +291,7 @@ against the current one, and selecting two versions shows the diff between them;
 provides `curl` examples prepared with the real key for each collection and sends test requests from the device.
 If user accounts are enabled, the **Users** screen lists the running server's accounts: search by e-mail, account
 creation, password reset (no e-mail is sent; you pass the new password to the user yourself, and all their sessions are signed out),
-making admin, the verified flag and deletion. If the static site is enabled, a zip is uploaded from the **Static site** card on the Server screen
+making admin, the verified flag and deletion. If the static site is enabled, a zip is uploaded from the Server → Website → **Static site** screen
 (it replaces the old one, no redeploy needed) or the site is removed. The **Status** screen shows storage usage
 (database, uploaded files, site, free space on the phone). On the **Scripts** screen, .js files under `files/scripts/`
 are written (sample script, syntax check, "Save and deploy"). On the **Backups** screen, backups are taken,
@@ -443,7 +477,8 @@ an authenticator code in addition to the pairing code; the key is generated on t
 ### Linking Telegram, sign-in and messages
 
 A free, automatic way to message your users: no SIM, SMS provider or permission needed (it works in the Play version
-too), and no incoming connection to the phone (the bot is polled). Wizard → Users → **Telegram**:
+too), and no incoming connection to the phone (the bot is polled). Server → Users → Settings → **Telegram**
+(Server → Messages and notifications → **Telegram** shows the state of both bots and leads to each one's settings):
 
 1. In Telegram, send `/newbot` to @BotFather and create a new bot. It must be separate from the health alerts bot: only
    one listener can receive a bot's messages at a time, and the same token is rejected by validation.
@@ -685,7 +720,7 @@ cell doesn't send the field (default value on a new record, unchanged on update)
 (case-insensitive) or are mapped with `mapping={"Ürün adı":"name","Not":null}`. With `mode=upsert`, a record with an `id`
 is updated and one without is added (for editing an exported file and uploading it back). For JSON, send an array of records.
 Imported records don't produce webhook, live subscription or script events. At most 10,000 rows and 20 MB (independent of the
-general body limit). In the app: Server → Import / export (preview and column mapping); in the web panel, above the records
+general body limit). In the app: Server › Data and API › Collections › Import / export records (preview and column mapping); in the web panel, above the records
 table.
 
 File fields travel in a **zip**: `format=zip` export gives `data.json` plus the records' files (`files/<id>/<name>`); the same
@@ -904,8 +939,15 @@ is written record by record: the same backup restores into both SQLite and Postg
 versions, and the PostgreSQL component needs no extra tools. Reading happens in a single transaction (REPEATABLE READ on
 PostgreSQL); the backup is a consistent snapshot and the server keeps running while it is taken.
 
-- **Scheduled backup** (`backup`): uses the phone's clock; backups go to `files/backups/` and the newest `keep` are retained
-  (manual and pre-restore backups are not deleted). If you pick a folder in Server → Backups (Drive, SD card …), a copy of
+**App databases:** for apps with their own PostgreSQL database (`postgresDatabase`), every backup includes the database as
+`apps/<name>/db.dump` (the component's `pg_dump -Fc`) and the data folder (`DATA_DIR`) as `files/apps/<name>/data/…` (the
+dump is skipped if the database does not exist yet; if a dump fails the backup is not taken). On restore the dump is checked
+before the server stops (this phone's pg_restore must read it), the app stops, the dump is loaded into a temporary database
+as the app's user, and once the server data and folders are restored the live database is replaced with it. If it fails
+midway the live one is untouched.
+
+- **Scheduled backup** (`backup`; Server › Maintenance and developer › Backups or Wizard → Database): uses the phone's clock; backups go to `files/backups/` and the newest `keep` are retained
+  (manual and pre-restore backups are not deleted). If you pick a folder in Server › Maintenance and developer › Backups (Drive, SD card …), a copy of
   each backup is written there too.
 - **Restore:** the backup is first validated end to end (format, configuration, record counts, safe file names), a backup
   of the current state is taken and the server is stopped; the database switches to the backed-up state in a single
@@ -913,7 +955,7 @@ PostgreSQL); the backup is a consistent snapshot and the server keeps running wh
   backup's configuration is saved, but the database setting stays this phone's. When restored to a new phone, secrets
   (API key etc.) are not in the store, so they are regenerated in the Security step.
 
-**Cloud backup** (Wizard → Database → Cloud backup): scheduled (and optionally manual) backups are encrypted on the phone
+**Cloud backup** (Server › Maintenance and developer › Backups or Wizard → Database): scheduled (and optionally manual) backups are encrypted on the phone
 and uploaded as `.dsbk` to WebDAV (Nextcloud, ownCloud, Synology) or S3-compatible storage (Backblaze B2, Cloudflare R2,
 MinIO, AWS); the last `keep` are kept in the store.
 
@@ -925,7 +967,7 @@ MinIO, AWS); the last `keep` are kept in the store.
 - S3 requests are signed with AWS Signature V4 (path-style address: `endpoint/bucket/prefix/name`); WebDAV uses basic
   authentication (an app password is recommended on Nextcloud), and the folder is created if missing.
 - Moving to a new phone: install the app, enter the same cloud settings and encryption passphrase in the Wizard and save,
-  then Server → Backups → **List backups in the cloud** → **Download and restore**. "Test connection" checks the settings right away.
+  then Server › Maintenance and developer › Backups → **List backups in the cloud** → **Download and restore**. "Test connection" checks the settings right away.
 
 ```json
 "backup": { "enabled": true, "remote": { "kind": "s3", "url": "https://s3.eu-central-003.backblazeb2.com",
@@ -1282,7 +1324,7 @@ time is shown in the app. The legacy `auth.apiKeys` keep working with full acces
 
 ### Webhooks
 
-Wizard → Security → Webhooks: when a record is created, changed or deleted, a JSON POST is sent to the address you choose
+Server → Maintenance and developer → Webhooks (or Wizard → Security): when a record is created, changed or deleted, a JSON POST is sent to the address you choose
 (Zapier, n8n, Make, a Discord bridge, your own service). Optional collection and event filters. Body:
 
 ```json
@@ -1696,7 +1738,7 @@ Wizard → General → **Phone features** (`phone`): each is turned on separatel
     outside Play; it holds the SMS permission and must be signed with DroidServer's key). The GitHub version's built-in
     SMS permission was removed; if this setting is on and Runner is missing, a one-time card appears on the home screen.
     If Runner is removed the setting is kept; a warning appears and SMS
-    falls back to the provider. The Runner card at the bottom of the home screen and at the top of Settings shows the
+    falls back to the provider. The Runner card at the bottom of the home screen (Status) shows the
     connection and the SMS permission.
   - **From the SIM with your confirmation** (`confirm`, also in the Play version): a notification appears for each SMS;
     tapping "Send SMS" opens your SMS app with the number and text and you send it (Skip drops it). Requests wait in
@@ -1744,7 +1786,7 @@ To manage the server without opening the app:
 
 ### Tasker and automation apps
 
-With Status → ⚙ Settings → **Tasker and automation** on, Tasker, MacroDroid or Automate can control the server and react
+With Server → IoT / Home automation → **Phone automation** on, Tasker, MacroDroid or Automate can control the server and react
 to server events. The setting is phone-wide; commands and events apply to the active profile.
 
 **Commands** are sent as explicit broadcasts. Each command must carry the secret key from the settings as the `token`
@@ -1850,16 +1892,16 @@ The phone has its own MQTT server; no separate broker is needed.
 - **MQTT in automations:** the **Send MQTT message** action (`{field}` in topic and payload, optionally retained); the
   **On an MQTT message** trigger (topic filter): a device message runs the rule without being written to a record; if the
   payload is JSON its fields are `{field}`, plus `{topic}`, `{payload}`. Example: on `home/+/motion` send `home/livingroom/lamp = on`.
-- **Scenes** (`mqtt.scenes`): named groups of messages (e.g. "Evening": lamp on, curtain closed). Run them from the MQTT
-  screen, the **DroidServer scenes** home screen widget (first four), the panel or `POST /api/_mqtt/scenes/<name>`.
+- **Scenes** (`mqtt.scenes`): named groups of messages (e.g. "Evening": lamp on, curtain closed). Run them from the Server → IoT →
+  **My area and scenes** screen, the **DroidServer scenes** home screen widget (first four), the panel or `POST /api/_mqtt/scenes/<name>`.
 - **Sensor dashboard** (`sensors`; Server → **Sensor dashboard**, Services in the panel): a 6-hour / 24-hour / 7-day chart
   for a number or yes/no field of a collection; a new value outside `min`/`max` raises a health alert (Telegram, e-mail,
   notification). Controls with **Record history** in My area are charted here too (see below). `GET /api/_sensors?hours=24`.
-- **Home Assistant** (`mqtt.homeAssistant.enabled`): connect Home Assistant's MQTT integration to the phone; sensors are added
+- **Home Assistant** (`mqtt.homeAssistant.enabled`; on the MQTT screen): connect Home Assistant's MQTT integration to the phone; sensors are added
   automatically with discovery messages (`homeassistant/sensor/…/config`, retained) and values go to
   `droidserver/<collection>/state` on every new record. A sensor removed from the list disappears from Home Assistant too.
 
-**My area (devices and sections):** **My area** on the MQTT screen (`mqtt.area`) describes the devices in this
+**My area (devices and sections):** Server → IoT → **My area and scenes** (`mqtt.area`) describes the devices in this
 server's area: what they are, their functions and how they are controlled. The names are yours; no room or device name
 is assumed. Editing happens only in the app.
 
@@ -2059,7 +2101,7 @@ and are sent **without conversion**: the phone's CPU is not used, but a format t
   log; repeated requests with an invalid token count towards the firewall's failed attempts.
 - **Resume position:** kept per viewer (the key's name; on a public address the `client` given by the app). A video
   watched to 90% counts as watched and drops out of the "continue watching" list.
-- **CORS:** for a player on another site (hls.js), the CORS setting in Wizard → Access is used. A plain `<video src>`
+- **CORS:** for a player on another site (hls.js), the CORS setting in Server → Data and API → API settings is used. A plain `<video src>`
   does not need CORS; subtitles (`<track>`) and hls.js do.
 - **End of trial (Play):** watching and resume positions keep working; settings and token renewal become read-only.
 - **Panel:** Services → Video: status, scan, folders and public addresses.
@@ -2129,7 +2171,7 @@ TV Shows/Show Name/Season 01/Show Name S01E01.mkv
 
 #### Watching on a smart TV (DLNA)
 
-Turn on **Show on TV** on the Music or Video screen (in the panel: Services → Smart TV). DroidServer announces itself as
+Turn on **Show on TV** on the Server → Media services → **Smart TV (DLNA)** screen (in the panel: Services → Smart TV); the source folders are chosen on the Music and Video screens. DroidServer announces itself as
 a DLNA media server; it appears under its name in the "Sources" or "Media" list of a TV on the same Wi-Fi.
 
 - **Content:** video folders (with subfolders) under Video; Albums, Artists and folders under Music. Use
@@ -2150,7 +2192,7 @@ a DLNA media server; it appears under its name in the "Sources" or "Media" list 
 If the server is unreachable, Status → **Troubleshooter** checks on a single screen: the configuration, whether the server
 responds, the local network address, internet connectivity, access from the internet (tunnel address, router forwarding,
 DuckDNS), certificate validity, components, battery optimization, notification permission, free storage and active health alerts.
-Each finding has a fix button next to it (start the server, the relevant Android setting, the wizard's Access step, Logs).
+Each finding has a fix button next to it (start the server, the relevant Android setting, Access routes › Route settings, Logs).
 
 What prevents long-running operation shows up here too: the app's battery setting is **Restricted** (Android stops the
 server in the background), Android 12+'s child process restrictions are on while components are in use (see Known Android
@@ -2212,6 +2254,8 @@ Example: an API written with Express.
 | `healthCheck` | Replaces `health`: `{"type": "http", "path": "/health"}`, `{"type": "tcp", "port": "game"}` (the port must accept connections) or `{"type": "command", "command": ["rcon-cli", "list"]}` (must exit with 0; runs in the app's folder and environment). `port` is a name from `ports`; if empty, the HTTP port or the first TCP port. A UDP port cannot be checked. `timeoutSec` 5-600 |
 | `resources` | Resource hints (Android has no hard limits; Resource hints in the app): `{"javaMaxHeapMb": 1024, "memoryAlertMb": 1500, "nice": 5, "maxOpenFiles": 4096}`. `javaMaxHeapMb` adds `-Xmx` to `JAVA_TOOL_OPTIONS`; when `memoryAlertMb` is exceeded (RSS of the process and its children) a health alert is sent, the process keeps running; `nice` lowers the priority 0-19 below DroidServer's; `maxOpenFiles` is `ulimit -n` (cannot exceed the phone's limit; if it does, the process still starts). If `nice` or `maxOpenFiles` is given, the command is wrapped in `sh -c ... exec` (the process ID stays the same); with neither, the process starts as before. Services' memory use is shown in Metrics and in `/api/_metrics` (`processes`, `droidserver_process_memory_bytes`) |
 | `env`, `sharedEnv` | App-specific variables (plain text; keep secrets in Environment and secrets) and whether shared variables are passed (on by default) |
+| `postgresDatabase` | The app's own PostgreSQL database (PostgreSQL database section in the app; lowercase letters, digits and `_`, at most 48). On deploy, a user with this name (password generated and kept in the encrypted store) and its database are created in the PostgreSQL component if missing; this user cannot access other databases and DroidServer's admin user is never given to the app. The environment gets `DATABASE_URL` (`postgresql://<name>:<password>@127.0.0.1:5432/<name>`), `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JDBC_DATABASE_URL`, `JDBC_DATABASE_USERNAME`, `JDBC_DATABASE_PASSWORD` (a value with the same name in `env` takes precedence). DroidServer's own database can stay SQLite: saving turns the component on for apps. If PostgreSQL is not running the app is not started; deleting the app does not delete the database. Works for container apps too |
+| `generatedSecrets` | Generated secrets: if the store has no value for these names referenced in `env` as `secret:<name>`, 32 random bytes are generated on the first deploy and saved to the encrypted store, then stay the same (e.g. `"env": {"JWT_SECRET": "secret:api_jwt"}, "generatedSecrets": ["api_jwt"]`) |
 | `restart`, `keepReleases`, `maxBodyMb`, `websockets` | On crash (`on_failure`, `always`, `never`), releases kept (3), request body limit (10 MB, including uploads), WebSocket forwarding |
 | `ports` | Other ports: `[{"name": "game", "protocol": "tcp", "port": 25566, "publicPort": 25565}]` (`http`, `tcp`, `udp`). Each is passed as `PORT_<NAME>` (`game` → `PORT_GAME`). A port cannot equal another service's, the server's or MQTT's port. `publicPort` is the port to open to the outside (see External ports below). TCP and UDP can use the same number separately |
 | `volumes` | Persistent folders: `[{"name": "world", "backup": true}, {"name": "music", "path": "/storage/…", "readOnly": true}]`. Without `path`, the app's `volumes/<name>` folder; with it, a shared folder. Its path is passed as `VOLUME_<NAME>`. With `backup: true` the folder is included in backups (shared folders are not); files are copied while the service runs, so stop it first for a consistent backup. On restore the service is stopped and starts again on deploy |
@@ -2221,6 +2265,58 @@ What the server gives the app: `PORT`, `HOST=127.0.0.1`, `BASE_PATH`, `DATA_DIR`
 put your SQLite file here), `HOME`, `TMPDIR`, `DROIDSERVER_APP` and the runtime's variables. Requests are proxied as
 streams (SSE, long responses and large downloads are not buffered in memory); `X-Forwarded-For/Proto/Host/Prefix` are added,
 and the app's redirects such as `/login` are rewritten to `/apps/api/login`.
+
+**.env from another server:** in the app editor, Environment variables → **Import .env from another server** reads the
+`.env` from your VPS or computer and suggests an action for each variable with the reason; it can be changed in the
+preview: **secret** (if the name looks like a password, key or token, or the address contains a password; goes to the
+encrypted store), **plain value**, **adapted for the phone** (if the app's PostgreSQL database is on, `DB_HOST`, `DB_PORT`,
+`DB_DATABASE`, `DB_USERNAME` point to the app's database and `DB_PASSWORD` to its password; a Redis address in Docker
+points to the phone's Redis component if it runs), **file** (the path of a file on the VPS, e.g.
+`GOOGLE_APPLICATION_CREDENTIALS=/app/creds.json`: you pick the file, it is written to the app's `secrets` folder readable
+only by its owner, and its path is passed; not included in backups) or **skip**: addresses naming a Docker service
+(`http://backend:8080`, `redis://redis:6379`; they do not resolve on the phone), what DroidServer provides (`PORT`, `HOST`,
+`DATA_DIR`, and `DATABASE_URL` and `PG*` when the app's database is on), variables only Docker reads
+(`POSTGRES_PASSWORD`, `COMPOSE_PROJECT_NAME`…), folder paths (use a volume) and empty values.
+
+**Domains:** Apps → **Domains** does the job of Caddy or Nginx on your VPS: each rule binds one or more domain names
+(`hosts`) to an **app** (`app`; the path goes as is, without the `/apps/<name>` prefix, the `Host` header is kept,
+`Location` is not rewritten, WebSocket included; the access rule still applies), to a **folder** inside the static site
+folder (`folder`, empty: `files/www` itself; `spa`: missing pages go to `index.html`) or to a **redirect** to another
+address (`redirect`, 301; path and query are kept). **Suggest from Caddyfile** suggests rules from the site blocks of the
+Caddyfile on your VPS (`reverse_proxy`, `redir`, `root`/`file_server`/`try_files`) and lists what it did not understand.
+The domain must reach the phone (a name on the Cloudflare tunnel, or DNS pointing at the direct access address). On names
+not in the list (local address, IP, other names) the panel, API and app paths work as before; they cannot be reached from
+the listed names. The firewall, access routes (service: the app's or `site`) and the per-minute limit apply to these
+names too; the app's own 401 responses do not count as failed login attempts. Deleting an app also deletes the rules
+pointing to it.
+
+**Move your server:** Server › **Move my server** (or the button on the Apps screen) brings a server running on your VPS or your own computer to this
+phone step by step:
+
+1. **Source:** a zip of the code or a Git repository (GitHub/GitLab address; its archive is downloaded and analyzed, for a
+   private repo enter the token in the editor) or a Docker image (container, requires DroidServer Runner); optionally a
+   `docker-compose.yml`.
+2. **Suggestion:** the runtime and command from `package.json` (npm start, build script, `ws`/`socket.io`),
+   `requirements.txt`/`pyproject.toml` (FastAPI → uvicorn, Flask → gunicorn, dependencies into `.deps`), a built jar or a
+   `Procfile`; the port from the code and the `Dockerfile`'s `EXPOSE`, a health path such as `/health`. From compose: the
+   main service's port, environment and volumes; a PostgreSQL service becomes the app's own database, Redis the
+   component, a reverse proxy Domains; services without an equivalent (MySQL/MongoDB) are listed. The suggestion opens
+   in the app editor; environment variables go through the .env preview (secrets into the encrypted store, Docker
+   service names to the phone's). On save the code is uploaded or pulled from Git and a deploy starts.
+3. **Data:** Import data for `pg_dump` dumps and folder archives (below).
+4. **Domains:** point your domains to the app (can be suggested from a Caddyfile); point DNS to the phone's access path.
+5. **Check:** watch the health check in Logs and open your domain in a browser.
+
+The app must listen on `127.0.0.1` and the port in the `PORT` environment variable; if the code does not read PORT, the
+suggestion says so.
+
+**Data from another server:** **Import data** on the app card loads data brought from a VPS: a PostgreSQL dump
+(`pg_dump -Fc -f data.dump <database>` or plain SQL, `.sql.gz` included) into the app's database (ownership and privileges
+are skipped, tables go to the app's user; if the app never ran, its user is created), a folder archive (`tar`, `tar.gz`,
+`zip`; `tar czf data.tgz -C <folder> .`) into the app's data folder or one of its volumes (a single top folder becomes the
+root, links are skipped, names leaving the folder are rejected). After you confirm the preview, the current state is backed
+up first (nothing is loaded if the server is not running), the app stops, the data is replaced and a deploy starts. The dump
+is loaded into a temporary database first; if it fails midway the live database and folder do not change.
 
 **Releases and rollback:** every upload or Git pull is a new folder (`apps/<name>/releases/<time>`); the running release
 is not touched. On deploy the new release is started and the health check is awaited; if it fails (or the build command
@@ -2298,7 +2394,7 @@ phones only; the Play version needs Runner too (Runner is installed from GitHub)
 directly (on Android local ports are shared between apps); `auth`/`admin` rules apply only to requests coming through the
 server, so use your own authentication for sensitive operations as well. No Docker (requires root); images run rootless with the Container option. Regular Linux (glibc)
 binaries don't run; you need Termux builds or statically compiled programs. Android 12+ limits the number of child
-processes (see Known Android limitations). WebSocket subprotocol (Sec-WebSocket-Protocol) negotiation is not forwarded. JVM
+processes (see Known Android limitations). WebSocket subprotocol (Sec-WebSocket-Protocol) negotiation is not forwarded. The WebSocket handshake is done with the app first: if the app rejects it (e.g. 401 for an expired token) the client gets the app's response as is; if the app is not running, 502. JVM
 apps use 200-300 MB of memory; add a limit such as `-Xmx256m` to the command.
 
 ### Minecraft server
@@ -2426,7 +2522,7 @@ curl "http://<server>:8080/api/_replication/role"     # {"role":"primary|replica
 
 While running, the server is announced on the local network via **mDNS/DNS-SD** (`_droidserver._tcp`; name, port, and in
 TXT `path` = API path, the `https` port with direct access, `v`). Keys and tokens are not announced; to turn it off use
-Wizard → Access → **Be visible on the local network (mDNS)** (`access.discovery: false`).
+Access routes › Route settings (or Wizard → Access) → **Be visible on the local network (mDNS)** (`access.discovery: false`).
 
 ```bash
 dns-sd -B _droidserver._tcp          # macOS;  Linux: avahi-browse -r _droidserver._tcp
@@ -2711,7 +2807,7 @@ warning for this class in the pgjdbc jar is suppressed in `app/lint.xml` for tha
 | Vendor battery management (Xiaomi, Samsung, Huawei) | — | Autostart / unrestricted battery in settings; see dontkillmyapp.com |
 | Phantom process killer (Android 12+) | The supervisor restarts it | The ADB command below or Developer options > "Disable child process restrictions" (14+) |
 | Ports below 1024 | Blocked by the validator | Use 8080/8443 |
-| No inbound access on mobile data (CGNAT) | Direct access tries IPv6; the Cloudflare quick tunnel works without an account | Cloudflare or Tailscale in the Access step |
+| No inbound access on mobile data (CGNAT) | Direct access tries IPv6; the Cloudflare quick tunnel works without an account | Cloudflare or Tailscale in Access routes |
 | The phone's local IP changes | The Status screen shows the current address; port forwarding is redone | DHCP reservation on the router, "device MAC address" on Wi-Fi |
 
 ```bash
