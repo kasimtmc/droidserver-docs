@@ -21,7 +21,7 @@ Kısa tanıtımdan sonra **Nasıl başlamak istersiniz?** sayfası gelir:
   koleksiyonlar, erişim kuralları, örnek kayıtlar ve basit bir site kendiliğinden kurulur. Denemek için en hızlı yol budur.
 - **Boş başla (amaç seçimi):** **Ne yapmak istiyorsunuz?** sayfası açılır (aşağıda).
 
-![Karşılama ekranı](../img/01-karsilama.png)
+![Nasıl başlamak istersiniz?](../img/tr/karsilama.jpg)
 
 ## 3. Ne yapmak istiyorsunuz?
 
@@ -41,7 +41,7 @@ değiştirirsiniz: özellikler Web sitesi, Veri ve API, Medya servisleri, Erişi
 arama hepsinde arar. Her özellik kendi ekranında düzenlenir ve alttaki **Kaydet ve uygula** ile uygulanır. Bu rehberde
 yollar **Sunucu › Bakım ve geliştirici › Yedekler** biçiminde yazılır.
 
-![Sihirbaz, Genel adımı](../img/tr/sihirbaz-genel.jpg)
+![Ne yapmak istiyorsunuz?](../img/tr/amaclar.jpg)
 
 ## 4. Sunucuyu başlatma
 
@@ -102,7 +102,7 @@ yoldan açılacağını aynı ekranda seçersiniz; port, tünel anahtarı gibi a
 - **Tailscale:** sunucu internete açılmaz; yalnızca Tailscale'e giriş yaptığınız kendi cihazlarınız ulaşır.
 - **Doğrudan erişim (port açma):** telefonun internet adresiyle HTTPS; Wi-Fi'da modemde port açılır.
 
-![İnternetten erişim seçenekleri](../img/tr/sihirbaz-erisim.jpg)
+![İnternetten erişim seçenekleri](../img/tr/erisim.jpg)
 
 Sunucuyu internete açmadan önce koleksiyonların erişim kurallarını ve API anahtarınızı gözden geçirin.
 

@@ -42,7 +42,7 @@ In the summary step, **Save and apply** starts the server with the new settings.
 search on top searches them all. Each feature is edited on its own screen and applied with the **Save and apply** bar at
 the bottom. In this guide, paths are written like **Server › Maintenance and developer › Backups**.
 
-![Wizard, General step](../img/en/wizard-general.jpg)
+![What do you want to do?](../img/en/goals.jpg)
 
 ## 4. Starting the server
 
@@ -106,7 +106,7 @@ port and the tunnel token are in **Route settings**.
   Tailscale can reach it.
 - **Direct access (open port):** HTTPS on the phone's internet address; on Wi-Fi a port is opened on the router.
 
-![Options for access from the internet](../img/en/wizard-access.jpg)
+![Options for access from the internet](../img/en/access.jpg)
 
 Before opening the server to the internet, review your collections' access rules and your API key.
 
