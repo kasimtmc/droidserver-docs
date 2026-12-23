@@ -3,9 +3,9 @@
     {
       "id": "cloudflared",
       "version": "2026.10.0",
-      "description": "Cloudflare tüneli: sunucuyu router'da port açmadan internete HTTPS ile yayınlar. Sihirbaz → Erişim'den yönetilir.",
+      "description": "Cloudflare tüneli: sunucuyu router'da port açmadan internete HTTPS ile yayınlar. Sunucu › Erişim ve güvenlik › Erişim yolları'ndan yönetilir.",
       "descriptions": {
-        "en": "Cloudflare Tunnel: publishes the server to the internet over HTTPS without opening a port on the router. Managed from Wizard → Access."
+        "en": "Cloudflare Tunnel: publishes the server to the internet over HTTPS without opening a port on the router. Managed from Server › Access and security › Access routes."
       },
       "builds": {
         "arm64-v8a": {
@@ -30,9 +30,9 @@
     {
       "id": "postgres",
       "version": "18.6",
-      "description": "PostgreSQL veritabanı: eşzamanlı yazma ve büyük veri için. Yalnızca telefonun içinden erişilir (127.0.0.1); Sihirbaz → Veritabanı'ndan yönetilir.",
+      "description": "PostgreSQL veritabanı: eşzamanlı yazma ve büyük veri için. Yalnızca telefonun içinden erişilir (127.0.0.1); Sunucu › Gelişmiş › Veritabanı'ndan yönetilir.",
       "descriptions": {
-        "en": "PostgreSQL database: for concurrent writes and large data. Reachable only from the phone itself (127.0.0.1); managed from Wizard → Database."
+        "en": "PostgreSQL database: for concurrent writes and large data. Reachable only from the phone itself (127.0.0.1); managed from Server › Advanced › Database."
       },
       "builds": {
         "arm64-v8a": {
