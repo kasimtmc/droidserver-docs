@@ -2340,6 +2340,12 @@ Container'ın ağı DroidServer'ın arkasındadır: dinlemek istediği her port 
 açamaz), yayın, HTTPS, güvenlik duvarı ve dış portlar sıradan uygulamalardaki gibi DroidServer üzerinden olur. İnternet
 ve DNS çalışır. Ortam değişkenleri (`PORT`, `BASE_PATH`, `PORT_<AD>`, `VOLUME_<AD>` container içindeki değerlerle,
 `env` ve ortak değişkenler) container'a verilir. Durdurmada imajın ana sürecine SIGTERM, süre dolunca SIGKILL gider.
+**Yalıtım (Runner 0.4.1):** container telefonda (`127.0.0.1`) yalnız kendi portlarına, bağlı olduğu uygulamanınkilere,
+DroidServer'ın sunucu ve MQTT portlarına ve paylaştığı ortam değişkenleri ya da kendi veritabanı varsa bileşenlerin
+portlarına bağlanabilir; başka servislerin iç portlarına (örn. kimlik doğrulamasız bir veritabanı) bağlantı reddedilir.
+Eski Runner listeyi yok sayar. Runner, DroidServer'dan 60 sn haber alamazsa kendi container'larını durdurur. Uygulama
+kartında **Loglar** uygulamanın kendi çıktısını canlı gösterir; çalışan container'da **Terminal** aynı ortam ve
+birimlerle bir kabuk (`sh`) açar. HTTP'siz container'lar port tanımlamadan kaydedilebilir.
 `runtime`, `build`, `libraries`, `git`, `resources` ve komutla sağlık denetimi container'da kullanılmaz; zip yükleme ve
 sürüm listesi yoktur, sürüm imajın kimliğidir. Kısıtlar: PRoot sistem çağrılarını izlediği için yavaştır; root ya da
 çekirdek özelliği isteyen imajlar (systemd, iptables, FUSE) çalışmaz; yalnızca arm64 telefonlarda; Play sürümünde de
@@ -2363,15 +2369,26 @@ Sunucu sahibi Minecraft EULA'sını kurulumda kabul eder; `eula.txt` buna göre 
   (`apps/<ad>/volumes/server`) kalır ve yedeğe girer. Sürüm klasöründe yalnızca jar'lar ve `start.sh` bulunur; yeni
   sürüm dünyaya dokunmaz. Kendi eklentilerinizi birimdeki `plugins` klasörüne koyabilirsiniz.
 - **Portlar:** Paper `127.0.0.1:25566`'da dinler; DroidServer 25565'i dışarıya açıp aktarır (güvenlik duvarı ve
-  engeller geçerli). Bu yüzden oyunda bütün Java oyuncularının adresi `127.0.0.1` görünür; adres engellerini
-  DroidServer'da yapın.
+  engeller geçerli). Oyun portunda PROXY protocol açıktır (`ports[].proxyProtocol`): aracı katman her bağlantının
+  başında oyuncunun gerçek adresini gönderir, Paper ve Geyser onu kullanır; oyundaki IP yasakları çalışır. Eski
+  sürümle kurulmuş sunucuların kartında **Gerçek adreslere geçir** çıkar: yalnız `start.sh` yenilenir, indirme yok,
+  dünya değişmez.
 - **Bedrock (isteğe bağlı):** [Geyser](https://geysermc.org) ve Floodgate eklentileri kurulur; telefon, tablet ve konsol
   oyuncuları aynı dünyaya Java hesabı olmadan katılır. Bedrock artık NetherNet (WebRTC) ile bağlandığından ve bu bağlantı
   aktarıcı arkasında çalışmadığından Geyser 19132'yi (UDP oyun, TCP sinyal) kendisi bütün adreslerde dinler; DroidServer
   bu portu yalnızca modemde açar. Doğrudan IP ile bağlanan oyuncu ilk girişte sunucuya güvenip güvenmediği sorusunu
   görebilir. NetherNet'in yerel kütüphanesi Geyser'in jar'ında Android için yok; Bileşenler'deki `nethernet`
   kütüphanesi (libdatachannel-java'nın Android derlemesi, `tools/package-nethernet.sh`) gerekir, kurulum ekranı bunu
-  ister. Geyser kütüphaneyi `java.library.path`'te bulur.
+  ister. Geyser kütüphaneyi `java.library.path`'te bulur. Yalnız Java ile kurulmuş sunucunun kartındaki **Bedrock
+  desteği ekle** Geyser ve Floodgate'i sonradan indirip ekler (yaklaşık 60 MB; Paper ve dünya değişmez).
+- **playit.gg (port açmadan):** kurulumda ve düzenlemede İnternetten erişim'de playit.gg seçilebilir; operatör CGNAT
+  kullansa da oyuncular bağlanır. [playit.gg](https://playit.gg) ayrı bir hizmettir, hesabı ve tüneli onun sitesinde
+  açarsınız. Ajan (`ghcr.io/playit-cloud/playit-agent`) DroidServer Runner'da container olarak çalışır, Minecraft'a
+  bağlıdır (`boundTo`): onunla başlar ve durur; anahtar şifreli depoda saklanır. **playit'i ayarla** penceresi adımları
+  sırayla gösterir: ajan anahtarı (Agents › Add Agent › Docker, `SECRET_KEY`), kaydetme, playit.gg'de tünel ve
+  oyunculara verilecek adres. Tünelin yerel adresi `127.0.0.1:25566`'dır (playit'in önerdiği 25565 değil: o DroidServer'ın
+  dış portu, ajan oraya bağlanamaz); Java tünelinde Proxy Protocol "Proxy Protocol Version 2" olmalıdır. Bedrock için
+  UDP `127.0.0.1:19132` tüneli açılabilir; ancak Bedrock'un NetherNet bağlantısı aktarıcı arkasında çalışmayabilir.
 - **Oyuncular:** yeni Minecraft sürümleri izin listesi açık başlar; ilk kurulumda kimse giremez. Uygulamalar ekranındaki
   **Oyuncular** (birimde `server.properties` olan her uygulamada) listeyi açıp kapatır, oyuncu ekler ve kaldırır;
   komutlar çalışan sunucunun konsoluna yazılır. Java oyuncusu adıyla eklenir. Bedrock oyuncusu adıyla ancak GeyserMC'nin
@@ -2380,8 +2397,8 @@ Sunucu sahibi Minecraft EULA'sını kurulumda kabul eder; `eula.txt` buna göre 
 - **Bellek ve kapanış:** Java belleği (`resources.javaMaxHeapMb`) telefon belleğinin dörtte biri önerilir (512-4096 MB);
   bellek uyarısı bunun 1,5 katında. İlk başlangıçta Paper oyunun kendisini indirip dünyayı oluşturur; sağlık denetimi
   10 dakika bekler. Durdururken dünyanın kaydedilmesi için 60 sn beklenir (`stopTimeoutSec`).
-- **Kısıtlar:** Cloudflare tüneli oyun trafiğini taşımaz; doğrudan erişim ya da modemde elle yönlendirme gerekir.
-  Operatör CGNAT kullanıyorsa dışarıdan bağlanılamaz. Uzun süre çalışan ağır bir süreç telefonu ısıtır ve pili tüketir;
+- **Kısıtlar:** Cloudflare tüneli oyun trafiğini taşımaz; doğrudan erişim, modemde elle yönlendirme ya da playit.gg
+  gerekir. Operatör CGNAT kullanıyorsa dışarıdan yalnız playit.gg ile bağlanılır. Uzun süre çalışan ağır bir süreç telefonu ısıtır ve pili tüketir;
   Android belleği azalınca süreci kapatabilir (yeniden başlatma politikası onu yeniden açar). DroidServer'ı pil
   optimizasyonundan muaf tutun: yoksa ekran kapalıyken ya da başka bir uygulama (örn. oyunun kendisi) öndeyken Android
   sunucuyu dondurabilir, Paper da donunca kendini kapatır.

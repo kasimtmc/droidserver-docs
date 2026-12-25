@@ -2385,7 +2385,12 @@ The container's network sits behind DroidServer: every port it listens on is rew
 own port on the local network); publishing, HTTPS, the firewall and public ports go through DroidServer as for regular
 apps. Internet and DNS work. Environment variables (`PORT`, `BASE_PATH`, `PORT_<NAME>`, `VOLUME_<NAME>` with the values
 inside the container, `env` and shared variables) are passed to the container. Stopping sends SIGTERM to the image's main
-process, then SIGKILL when the timeout runs out. `runtime`, `build`, `libraries`, `git`, `resources` and command health
+process, then SIGKILL when the timeout runs out. **Isolation (Runner 0.4.1):** on the phone (`127.0.0.1`) a container can
+only reach its own ports, its bound app's ports, DroidServer's server and MQTT ports, and component ports when it shares
+environment variables or has its own database; connections to other services' internal ports (such as a database without
+authentication) are refused. Older Runners ignore the list. Runner stops its own containers if it hears nothing from
+DroidServer for 60 s. **Logs** on the app card shows the app's own live output; a running container has a **Terminal**
+that opens a shell (`sh`) with the same environment and volumes. HTTP-less containers can be saved without ports. `runtime`, `build`, `libraries`, `git`, `resources` and command health
 checks aren't used in containers; there is no zip upload or release list, the version is the image ID. Limitations: PRoot
 traces system calls, so it is slow; images that need root or kernel features (systemd, iptables, FUSE) don't work; arm64
 phones only; the Play version needs Runner too (Runner is installed from GitHub).
@@ -2408,15 +2413,27 @@ verified. The server owner accepts the Minecraft EULA during setup; `eula.txt` i
   (`apps/<name>/volumes/server`) and are included in backups. The release folder holds only the jars and `start.sh`; a new
   release does not touch the world. You can put your own plugins in the volume's `plugins` folder.
 - **Ports:** Paper listens on `127.0.0.1:25566`; DroidServer opens 25565 to the outside and forwards it (the firewall and
-  blocks apply). Because of this, every Java player's address appears as `127.0.0.1` in the game; do address blocks in
-  DroidServer.
+  blocks apply). PROXY protocol is on for the game port (`ports[].proxyProtocol`): the relay sends each player's real
+  address at the start of the connection and Paper and Geyser use it, so in-game IP bans work. Servers installed with an
+  older version show **Switch to real addresses** on their card: only `start.sh` is replaced, nothing is downloaded and
+  the world is unchanged.
 - **Bedrock (optional):** the [Geyser](https://geysermc.org) and Floodgate plugins are installed; players on phones,
   tablets and consoles join the same world without a Java account. Since Bedrock now connects over NetherNet (WebRTC) and
   that connection does not work behind a forwarder, Geyser listens on 19132 (UDP game, TCP signaling) on all addresses
   itself; DroidServer only opens this port on the router. A player connecting by IP may be asked on first join whether to
   trust the server. NetherNet's native library is not in Geyser's jar for Android; the `nethernet` library in Components
   (an Android build of libdatachannel-java, `tools/package-nethernet.sh`) is required, and the setup screen asks for it.
-  Geyser finds the library on `java.library.path`.
+  Geyser finds the library on `java.library.path`. **Add Bedrock support** on the card of a Java-only server downloads and adds
+  Geyser and Floodgate later (about 60 MB; Paper and the world are unchanged).
+- **playit.gg (no port forwarding):** pick playit.gg under internet access when installing or editing; players connect
+  even if the carrier uses CGNAT. [playit.gg](https://playit.gg) is a separate service: you create the account and the
+  tunnel on its website. The agent (`ghcr.io/playit-cloud/playit-agent`) runs as a container in DroidServer Runner and is
+  bound to Minecraft (`boundTo`): it starts and stops with it; the key is kept in the encrypted store. The **Set up
+  playit** window shows the steps in order: agent key (Agents › Add Agent › Docker, `SECRET_KEY`), saving, the tunnel on
+  playit.gg and the address for players. The tunnel's local address is `127.0.0.1:25566` (not the 25565 playit suggests:
+  that is DroidServer's outside port and the agent can't connect to it); set Proxy Protocol to "Proxy Protocol Version 2"
+  on the Java tunnel. A UDP `127.0.0.1:19132` tunnel can be added for Bedrock, but Bedrock's NetherNet connection may not
+  work behind a relay.
 - **Players:** new Minecraft versions start with the allow list (whitelist) on; right after setup nobody can join.
   **Players** on the Apps screen (for every app whose volume has a `server.properties`) turns the list on and off, adds and
   removes players; the commands are written to the running server's console. A Java player is added by name. A Bedrock
@@ -2425,8 +2442,8 @@ verified. The server owner accepts the Minecraft EULA during setup; `eula.txt` i
 - **Memory and shutdown:** a quarter of the phone's memory is suggested for Java (`resources.javaMaxHeapMb`, 512-4096 MB);
   the memory alert is at 1.5 times that. On first start Paper downloads the game itself and creates the world; the health
   check waits 10 minutes. When stopping, 60 s are allowed for the world to be saved (`stopTimeoutSec`).
-- **Limitations:** the Cloudflare tunnel does not carry game traffic; direct access or manual forwarding on the router is
-  needed. If the carrier uses CGNAT, outside connections are not possible. A heavy process running for a long time heats
+- **Limitations:** the Cloudflare tunnel does not carry game traffic; direct access, manual forwarding on the router or
+  playit.gg is needed. If the carrier uses CGNAT, outside players can only connect through playit.gg. A heavy process running for a long time heats
   the phone and drains the battery; Android may kill it when memory runs low (the restart policy starts it again). Exempt
   DroidServer from battery optimization: otherwise Android may freeze the server while the screen is off or another app
   (such as the game itself) is in front, and Paper shuts itself down after a freeze.
